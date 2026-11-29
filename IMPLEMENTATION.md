@@ -14,7 +14,7 @@ One modular React app with role-gated routes. Business rules and permissions com
 
 **Tasks**
 - React + Vite + TypeScript, Tailwind + shadcn/ui **defaults only** (no custom design until v0.5). `BarangayLayout`, `LguLayout`, `SuperadminLayout`; generated API client; token handling.
-- **Barangay:** pending residency queue, resident detail with ID image, **Approve / Reject / Request Correction**. Applications list with **Clear review** and **Escalate** (remark required).
+- **Barangay:** pending residency queue, resident detail with ID image, **Approve / Reject / Request Correction**. The Barangay applications list becomes read-only. The LGU Select button only shows a generic 409 message. Re-add the full guard UI in web v0.2.0.
 - **LGU:** program create and edit. Applicant table showing the barangay review state. **Select / Not select** buttons that surface the backend's `409` reason when the guard blocks. Distribution recording form. Stale-version `409` shows a "record changed, reload" message.
 - **Superadmin:** LGU and barangay account provisioning only.
 
