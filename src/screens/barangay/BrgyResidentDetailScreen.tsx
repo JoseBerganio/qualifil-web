@@ -154,16 +154,16 @@ export function BrgyResidentDetailScreen({ residentId }: { residentId: string })
               </View>
               <Divider style={{ marginVertical: SPACING.base }} />
               <View style={styles.infoGrid}>
-                <InfoRow label="Birthdate" value={formatDate(resident.birthdate)} />
-                <InfoRow label="Civil status" value={resident.civil_status} />
-                <InfoRow label="Contact" value={resident.contact_number || '—'} />
-                <InfoRow label="Email" value={resident.email || '—'} />
-                <InfoRow label="Household size" value={`${resident.household_size} members`} />
-                <InfoRow label="Monthly income" value={currency(resident.monthly_income)} />
-                <InfoRow label="Occupation" value={resident.occupation || '—'} />
-                <InfoRow label="Barangay" value={resident.barangay_name ?? '—'} />
+                <InfoRow layout="stacked" style={styles.infoCell} label="Birthdate" value={formatDate(resident.birthdate)} />
+                <InfoRow layout="stacked" style={styles.infoCell} label="Civil status" value={resident.civil_status} />
+                <InfoRow layout="stacked" style={styles.infoCell} label="Contact" value={resident.contact_number || '—'} />
+                <InfoRow layout="stacked" style={styles.infoCell} label="Email" value={resident.email || '—'} />
+                <InfoRow layout="stacked" style={styles.infoCell} label="Household size" value={`${resident.household_size} members`} />
+                <InfoRow layout="stacked" style={styles.infoCell} label="Monthly income" value={currency(resident.monthly_income)} />
+                <InfoRow layout="stacked" style={styles.infoCell} label="Occupation" value={resident.occupation || '—'} />
+                <InfoRow layout="stacked" style={styles.infoCell} label="Barangay" value={resident.barangay_name ?? '—'} />
                 <View style={{ width: '100%' }}>
-                  <InfoRow label="Address" value={resident.address} />
+                  <InfoRow layout="stacked" label="Address" value={resident.address} />
                 </View>
               </View>
             </Card>
@@ -473,6 +473,12 @@ const styles = StyleSheet.create({
   infoGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+  },
+  infoCell: {
+    flexBasis: '50%',
+    flexGrow: 1,
+    minWidth: 240,
+    paddingRight: SPACING.md,
   },
   docRow: {
     flexDirection: 'row',

@@ -60,7 +60,7 @@ export function BrgyApplicationsScreen() {
     {
       key: 'ref',
       label: 'Reference',
-      flex: 0.9,
+      flex: 0.8,
       render: (app) => (
         <View style={{ gap: 3, width: '100%' }}>
           <View style={styles.refPill}>
@@ -73,7 +73,7 @@ export function BrgyApplicationsScreen() {
     {
       key: 'resident',
       label: 'Resident',
-      flex: 1.25,
+      flex: 1.35,
       render: (app) => (
         <View style={styles.personCell}>
           <Avatar name={app.resident.full_name} size={34} />
@@ -87,7 +87,7 @@ export function BrgyApplicationsScreen() {
     {
       key: 'program',
       label: 'Program',
-      flex: 1.45,
+      flex: 1.6,
       render: (app) => (
         <View style={{ minWidth: 0, width: '100%' }}>
           <Text style={styles.name} numberOfLines={1}>{app.program.title}</Text>
@@ -98,7 +98,7 @@ export function BrgyApplicationsScreen() {
     {
       key: 'rules',
       label: 'Eligibility',
-      flex: 0.85,
+      flex: 0.75,
       render: (app) => {
         const total = app.match_summary.total || 1;
         return (
@@ -112,7 +112,7 @@ export function BrgyApplicationsScreen() {
     {
       key: 'docs',
       label: 'Documents',
-      flex: 0.8,
+      flex: 0.6,
       render: (app) => {
         const needsAttention = app.document_counts.flagged + app.document_counts.escalated;
         return (
@@ -143,7 +143,8 @@ export function BrgyApplicationsScreen() {
     {
       key: 'action',
       label: '',
-      flex: 0.55,
+      flex: 0,
+      minWidth: 128,
       align: 'right',
       render: (app) => (
         <Button label="Review" variant="secondary" size="sm" iconRight="arrow-forward" onPress={() => navigate(`/brgy/applications/${app.id}`)} />

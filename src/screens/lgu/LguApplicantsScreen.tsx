@@ -119,7 +119,7 @@ export function LguApplicantsScreen() {
     {
       key: 'guard',
       label: 'Selection guard',
-      flex: 1.25,
+      flex: 1.2,
       render: (app) => {
         const state = readiness(app);
         return (
@@ -139,7 +139,7 @@ export function LguApplicantsScreen() {
     {
       key: 'docs',
       label: 'Docs',
-      flex: 0.55,
+      flex: 0.4,
       render: (app) => (
         <Text style={[styles.cellText, app.document_counts.escalated ? { color: COLORS.crimson } : null]}>
           {app.document_counts.verified}/{app.document_counts.total}
@@ -149,13 +149,14 @@ export function LguApplicantsScreen() {
     {
       key: 'status',
       label: 'Stage',
-      flex: 0.85,
+      flex: 1,
       render: (app) => <StatusBadge state={app.stage} size="sm" />,
     },
     {
       key: 'action',
       label: '',
-      flex: 0.6,
+      flex: 0,
+      minWidth: 128,
       align: 'right',
       render: (app) => (
         <Button label="Evaluate" variant="secondary" size="sm" iconRight="arrow-forward" onPress={() => navigate(`/lgu/applicants/${app.id}`)} />
@@ -323,10 +324,6 @@ const styles = StyleSheet.create({
     gap: 5,
     width: '100%',
   },
-  guardText: {
-    flex: 1,
-    minWidth: 0,
-  },
   errorCard: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -376,6 +373,7 @@ const styles = StyleSheet.create({
     ...withFont({ fontSize: 10.5, fontWeight: '600', lineHeight: 14 }),
     color: COLORS.textSecondary,
     flex: 1,
+    minWidth: 0,
   },
   mobileFooter: {
     flexDirection: 'row',
