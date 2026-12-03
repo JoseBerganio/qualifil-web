@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Qualifil",
+    "slug": "qualifil-web",
+    "version": "1.0.0",
+    "orientation": "landscape",
+    "userInterfaceStyle": "light",
+    "scheme": "qualifil",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#2562dd",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "Qualifil Web Portal",
+      "shortName": "Qualifil",
+      "themeColor": "#2562dd",
+      "backgroundColor": "#f6f8fc"
+    }
+  }
+}
