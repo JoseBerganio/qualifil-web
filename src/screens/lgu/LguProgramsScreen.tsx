@@ -12,7 +12,6 @@ import { StatusBadge } from '../../components/shared/StatusBadge';
 import { errorMessage } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { useAsync } from '../../hooks/useAsync';
-import { useBreakpoint } from '../../hooks/useBreakpoint';
 import { api } from '../../lib/api';
 import { currency, daysUntil, formatDate } from '../../lib/format';
 import { useRouter } from '../../lib/router';
@@ -23,7 +22,6 @@ import { ProgramCreateDialog } from './ProgramCreateDialog';
 export function LguProgramsScreen() {
   const { navigate } = useRouter();
   const { showToast } = useToast();
-  const { isMobile } = useBreakpoint();
   const { data, loading, error, reload } = useAsync(() => api.programs(), []);
   const [status, setStatus] = useState('ALL');
   const [query, setQuery] = useState('');
@@ -87,8 +85,8 @@ export function LguProgramsScreen() {
         }
       />
 
-      <View style={[styles.toolbar, isMobile && styles.toolbarMobile]}>
-        <SearchField value={query} onChangeText={setQuery} placeholder="Search program title or category" style={{ flex: 1 }} />
+      <View style={styles.toolbar}>
+        <SearchField value={query} onChangeText={setQuery} placeholder="Search program title or category" />
         <FilterTabs options={tabs} value={status} onChange={setStatus} />
       </View>
 
@@ -103,7 +101,7 @@ export function LguProgramsScreen() {
       {loading && !programs.length ? (
         <Text style={styles.muted}>Loading programs…</Text>
       ) : filtered.length ? (
-        <View style={[styles.grid, isMobile && styles.gridMobile]}>
+        <View style={styles.grid}>
           {filtered.map((program) => (
             <ProgramCard
               key={program.id}
@@ -199,27 +197,20 @@ function ProgramCard({ program, onPress }: { program: Program; onPress: () => vo
 
 const styles = StyleSheet.create({
   toolbar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.base,
-    flexWrap: 'wrap',
-  },
-  toolbarMobile: {
     flexDirection: 'column',
     alignItems: 'stretch',
+    gap: SPACING.md,
   },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: SPACING.base,
   },
-  gridMobile: {
-    flexDirection: 'column',
-  },
   card: {
-    flexBasis: '48%',
+    flexBasis: 320,
     flexGrow: 1,
     minWidth: 280,
+    maxWidth: 640,
     backgroundColor: COLORS.surface,
     borderRadius: RADII.card,
     borderWidth: 1,

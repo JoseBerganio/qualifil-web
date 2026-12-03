@@ -41,7 +41,7 @@ export function ResponsiveDataView<T>({
   onEmptyAction,
   style,
 }: ResponsiveDataViewProps<T>) {
-  const { isMobile } = useBreakpoint();
+  const { isDesktop } = useBreakpoint();
 
   if (!rows.length) {
     return (
@@ -55,7 +55,9 @@ export function ResponsiveDataView<T>({
     );
   }
 
-  if (isMobile) {
+  // Tables only on desktop. Tablet and mobile share the stacked action cards so no
+  // column is ever clipped at narrower widths.
+  if (!isDesktop) {
     return <View style={[styles.cardList, style]}>{rows.map((row) => <React.Fragment key={keyExtractor(row)}>{renderCard(row)}</React.Fragment>)}</View>;
   }
 

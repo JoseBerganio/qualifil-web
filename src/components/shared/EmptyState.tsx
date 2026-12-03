@@ -56,24 +56,32 @@ export function InfoRow({
   label,
   value,
   valueColor,
+  layout = 'inline',
+  style,
 }: {
   icon?: keyof typeof Ionicons.glyphMap;
   label: string;
   value: React.ReactNode;
   valueColor?: string;
+  layout?: 'inline' | 'stacked';
+  style?: ViewStyle;
 }) {
+  const stacked = layout === 'stacked';
   return (
-    <View style={styles.infoRow}>
-      <View style={styles.infoLabelWrap}>
+    <View style={[styles.infoRow, stacked && styles.infoRowStacked, style]}>
+      <View style={[styles.infoLabelWrap, stacked && styles.infoLabelWrapStacked]}>
         {icon ? <Ionicons name={icon} size={14} color={COLORS.textMuted} /> : null}
         <Text style={styles.infoLabel}>{label}</Text>
       </View>
       {typeof value === 'string' || typeof value === 'number' ? (
-        <Text style={[styles.infoValue, valueColor ? { color: valueColor } : null]} numberOfLines={2}>
+        <Text
+          style={[styles.infoValue, stacked && styles.infoValueStacked, valueColor ? { color: valueColor } : null]}
+          numberOfLines={2}
+        >
           {value}
         </Text>
       ) : (
-        <View style={styles.infoValueNode}>{value}</View>
+        <View style={[styles.infoValueNode, stacked && styles.infoValueNodeStacked]}>{value}</View>
       )}
     </View>
   );
@@ -139,12 +147,21 @@ const styles = StyleSheet.create({
     gap: SPACING.md,
     paddingVertical: 9,
   },
+  infoRowStacked: {
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    gap: 3,
+    paddingVertical: 7,
+  },
   infoLabelWrap: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 7,
     flexShrink: 0,
     minWidth: 110,
+  },
+  infoLabelWrapStacked: {
+    minWidth: 0,
   },
   infoLabel: {
     ...withFont(TYPOGRAPHY.caption),
@@ -155,9 +172,18 @@ const styles = StyleSheet.create({
     flex: 1,
     textAlign: 'right',
   },
+  infoValueStacked: {
+    flex: 0,
+    width: '100%',
+    textAlign: 'left',
+  },
   infoValueNode: {
     flex: 1,
     alignItems: 'flex-end',
+  },
+  infoValueNodeStacked: {
+    flex: 0,
+    alignItems: 'flex-start',
   },
   link: {
     flexDirection: 'row',

@@ -226,14 +226,14 @@ function Bubble({ message, own }: { message: CaseMessage; own: boolean }) {
       <View style={styles.bubbleMeta}>
         <Text style={styles.sender}>{message.sender_name}</Text>
         <Text style={styles.senderRole}>{message.sender_role}</Text>
+        {message.language !== 'en' ? (
+          <Text style={styles.langTag}>{message.language.toUpperCase()}</Text>
+        ) : null}
         <Text style={styles.time}>{timeAgo(message.created_at)}</Text>
       </View>
       <View style={[styles.bubble, own ? styles.bubbleOwn : styles.bubbleOther]}>
         <Text style={[styles.bubbleText, own && { color: COLORS.white }]}>{message.body}</Text>
       </View>
-      {message.language !== 'en' ? (
-        <Text style={[styles.langTag, own && { textAlign: 'right' }]}>{message.language.toUpperCase()}</Text>
-      ) : null}
     </View>
   );
 }

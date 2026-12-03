@@ -23,7 +23,10 @@ export function MobileFloatingNav({ path }: { path: string }) {
 
   return (
     <>
-      <View style={[styles.bar, { bottom: SPACING.navBottom + insets.bottom }]}>
+      <View
+        style={[styles.bar, { bottom: SPACING.navBottom + insets.bottom }]}
+        accessibilityLabel="Primary navigation"
+      >
         {primary.map((item) => (
           <NavPill
             key={item.key}

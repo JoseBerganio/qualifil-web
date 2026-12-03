@@ -11,7 +11,6 @@ import { ResponsiveDataView, Column } from '../../components/shared/ResponsiveDa
 import { SearchField } from '../../components/shared/SearchField';
 import { StatusBadge } from '../../components/shared/StatusBadge';
 import { useAsync } from '../../hooks/useAsync';
-import { useBreakpoint } from '../../hooks/useBreakpoint';
 import { api } from '../../lib/api';
 import { formatDateTime, timeAgo, titleCase } from '../../lib/format';
 import { COLORS, RADII, SPACING, TYPOGRAPHY, withFont } from '../../theme/tokens';
@@ -27,7 +26,6 @@ const ENTITY_TABS = [
 ];
 
 export function LguAuditLogScreen() {
-  const { isMobile } = useBreakpoint();
   const [entity, setEntity] = useState('ALL');
   const [query, setQuery] = useState('');
   const { data, loading, error, reload } = useAsync(() => api.auditLogs(), []);
@@ -140,8 +138,8 @@ export function LguAuditLogScreen() {
         }
       />
 
-      <View style={[styles.toolbar, isMobile && styles.toolbarMobile]}>
-        <SearchField value={query} onChangeText={setQuery} placeholder="Search actor, action, entity or remark" style={{ flex: 1 }} />
+      <View style={styles.toolbar}>
+        <SearchField value={query} onChangeText={setQuery} placeholder="Search actor, action, entity or remark" />
         <FilterTabs options={tabs} value={entity} onChange={setEntity} />
       </View>
 
@@ -200,14 +198,9 @@ export function LguAuditLogScreen() {
 
 const styles = StyleSheet.create({
   toolbar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.base,
-    flexWrap: 'wrap',
-  },
-  toolbarMobile: {
     flexDirection: 'column',
     alignItems: 'stretch',
+    gap: SPACING.md,
   },
   immutablePill: {
     flexDirection: 'row',

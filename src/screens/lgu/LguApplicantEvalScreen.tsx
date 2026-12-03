@@ -167,16 +167,35 @@ export function LguApplicantEvalScreen({ applicationId }: { applicationId: strin
               </View>
               <Divider style={{ marginVertical: SPACING.base }} />
               <View style={styles.infoGrid}>
-                <InfoRow label="Program" value={app.program.title} />
-                <InfoRow label="Category" value={app.program.category} />
-                <InfoRow label="Aid amount" value={currency(app.program.aid_amount)} />
-                <InfoRow label="Submitted" value={formatDate(app.submitted_at)} />
-                <InfoRow label="Monthly income" value={currency(Number(snapshotResident.monthly_income ?? app.resident.monthly_income))} />
-                <InfoRow label="Household size" value={`${snapshotResident.household_size ?? app.resident.household_size} members`} />
-                <InfoRow label="Occupation" value={String(snapshotResident.occupation ?? app.resident.occupation ?? '—')} />
-                <InfoRow label="Resident ID" value={app.resident.id.toUpperCase()} />
+                <InfoRow layout="stacked" style={styles.infoCell} label="Program" value={app.program.title} />
+                <InfoRow layout="stacked" style={styles.infoCell} label="Category" value={app.program.category} />
+                <InfoRow layout="stacked" style={styles.infoCell} label="Aid amount" value={currency(app.program.aid_amount)} />
+                <InfoRow layout="stacked" style={styles.infoCell} label="Submitted" value={formatDate(app.submitted_at)} />
+                <InfoRow
+                  layout="stacked"
+                  style={styles.infoCell}
+                  label="Monthly income"
+                  value={currency(Number(snapshotResident.monthly_income ?? app.resident.monthly_income))}
+                />
+                <InfoRow
+                  layout="stacked"
+                  style={styles.infoCell}
+                  label="Household size"
+                  value={`${snapshotResident.household_size ?? app.resident.household_size} members`}
+                />
+                <InfoRow
+                  layout="stacked"
+                  style={styles.infoCell}
+                  label="Occupation"
+                  value={String(snapshotResident.occupation ?? app.resident.occupation ?? '—')}
+                />
+                <InfoRow layout="stacked" style={styles.infoCell} label="Resident ID" value={app.resident.id.toUpperCase()} />
                 <View style={{ width: '100%' }}>
-                  <InfoRow label="Address" value={String(snapshotResident.address ?? app.resident.address)} />
+                  <InfoRow
+                    layout="stacked"
+                    label="Address"
+                    value={String(snapshotResident.address ?? app.resident.address)}
+                  />
                 </View>
               </View>
             </Card>
@@ -479,6 +498,12 @@ const styles = StyleSheet.create({
   infoGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+  },
+  infoCell: {
+    flexBasis: '50%',
+    flexGrow: 1,
+    minWidth: 240,
+    paddingRight: SPACING.md,
   },
   ruleList: {
     marginTop: SPACING.base,

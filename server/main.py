@@ -689,10 +689,7 @@ def get_application(application_id: str, authorization: str = Header(default="")
         if not row:
             raise HTTPException(status_code=404, detail={"code": "NOT_FOUND", "message": "Application not found."})
         app_scope(user, row)
-        data = application_dict(conn, row)
-        data["threads"] = thread_dict(conn, application_id)
-        data["selection_guard"] = selection_guard(conn, row, user)
-        data["allowed_channels"] = ["RESIDENT_BRGY", "BRGY_LGU"] if user["role"] == "BARANGAY" else ["BRGY_LGU"]
+        data = application_payload(conn, row, user)
     return data
 
 
@@ -719,6 +716,19 @@ def selection_guard(conn, row: Any, user: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def application_payload(conn, row: Any, user: Dict[str, Any]) -> Dict[str, Any]:
+    """Full application payload shared by every read and mutation endpoint.
+
+    Keeping the shape identical means the UI can replace its local record after any
+    transition without losing derived data such as the selection guard or threads.
+    """
+    data = application_dict(conn, row)
+    data["threads"] = thread_dict(conn, row["id"])
+    data["selection_guard"] = selection_guard(conn, row, user)
+    data["allowed_channels"] = ["RESIDENT_BRGY", "BRGY_LGU"] if user["role"] == "BARANGAY" else ["BRGY_LGU"]
+    return data
+
+
 @app.post("/api/v1/applications/{application_id}/clear")
 def clear_application(application_id: str, authorization: str = Header(default="")) -> Dict[str, Any]:
     user = auth_user(authorization)
@@ -742,14 +752,14 @@ def clear_application(application_id: str, authorization: str = Header(default="
                 },
             )
         if row["barangay_review"] == "CLEARED":
-            return {"application": application_dict(conn, row), "already_cleared": True}
+            return {"application": application_payload(conn, row, user), "already_cleared": True}
         conn.execute(
             "UPDATE applications SET stage = 'BRGY_CLEARED', barangay_review = 'CLEARED', version = version + 1, updated_at = ? WHERE id = ?",
             (now_iso(), application_id),
         )
         audit(conn, user, "APPLICATION_CLEARED", "APPLICATION", application_id, "PENDING", "CLEARED", "All documents verified.")
         updated = conn.execute("SELECT * FROM applications WHERE id = ?", (application_id,)).fetchone()
-        data = application_dict(conn, updated)
+        data = application_payload(conn, updated, user)
     return {"application": data}
 
 
@@ -776,7 +786,7 @@ def escalate_application(
         )
         audit(conn, user, "APPLICATION_ESCALATED", "APPLICATION", application_id, previous, "ESCALATED", remark)
         updated = conn.execute("SELECT * FROM applications WHERE id = ?", (application_id,)).fetchone()
-        data = application_dict(conn, updated)
+        data = application_payload(conn, updated, user)
     return {"application": data}
 
 
@@ -839,7 +849,7 @@ def review_document(
         audit(conn, user, f"DOCUMENT_{action}", "DOCUMENT", document_id, previous, mapping[action], remark or None)
         updated = conn.execute("SELECT * FROM application_documents WHERE id = ?", (document_id,)).fetchone()
         app_updated = conn.execute("SELECT * FROM applications WHERE id = ?", (doc["application_id"],)).fetchone()
-        data = application_dict(conn, app_updated)
+        data = application_payload(conn, app_updated, user)
     return {"document": document_dict(updated), "application": data}
 
 
@@ -878,7 +888,7 @@ def select_application(
         )
         audit(conn, user, "APPLICANT_SELECTED", "APPLICATION", application_id, row["stage"], "LGU_SELECTED", remark)
         updated = conn.execute("SELECT * FROM applications WHERE id = ?", (application_id,)).fetchone()
-        data = application_dict(conn, updated)
+        data = application_payload(conn, updated, user)
     return {"application": data}
 
 
@@ -903,7 +913,7 @@ def deselect_application(
         )
         audit(conn, user, "APPLICANT_NOT_SELECTED", "APPLICATION", application_id, row["stage"], "BRGY_CLEARED", remark)
         updated = conn.execute("SELECT * FROM applications WHERE id = ?", (application_id,)).fetchone()
-        data = application_dict(conn, updated)
+        data = application_payload(conn, updated, user)
     return {"application": data}
 
 
@@ -993,7 +1003,7 @@ def walk_in_assist(body: Dict[str, Any] = Body(...), authorization: str = Header
             )
         audit(conn, user, "WALK_IN_SUBMITTED", "APPLICATION", application_id, None, "SUBMITTED", f"Walk-in intake for {reference}.")
         row = conn.execute("SELECT * FROM applications WHERE id = ?", (application_id,)).fetchone()
-        data = application_dict(conn, row)
+        data = application_payload(conn, row, user)
     return {"application": data}
 
 
@@ -1272,7 +1282,7 @@ def record_distribution(application_id: str, body: Dict[str, Any] = Body(default
         )
         audit(conn, user, "DISTRIBUTION_RECORDED", "DISTRIBUTION", distribution_id, "LGU_SELECTED", "DISTRIBUTED", f"{method} — {reference}")
         updated = conn.execute("SELECT * FROM applications WHERE id = ?", (application_id,)).fetchone()
-        data = application_dict(conn, updated)
+        data = application_payload(conn, updated, user)
     return {"application": data, "distribution_id": distribution_id, "reference": reference}
 
 

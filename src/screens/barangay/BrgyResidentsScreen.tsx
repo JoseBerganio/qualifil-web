@@ -10,7 +10,6 @@ import { PageHeader } from '../../components/shared/PageHeader';
 import { ResponsiveDataView, Column } from '../../components/shared/ResponsiveDataView';
 import { SearchField } from '../../components/shared/SearchField';
 import { StatusBadge } from '../../components/shared/StatusBadge';
-import { useBreakpoint } from '../../hooks/useBreakpoint';
 import { useAsync } from '../../hooks/useAsync';
 import { api } from '../../lib/api';
 import { formatDate, maskId } from '../../lib/format';
@@ -21,7 +20,6 @@ import type { Resident } from '../../types/domain';
 
 export function BrgyResidentsScreen() {
   const { navigate } = useRouter();
-  const { isMobile } = useBreakpoint();
   const [status, setStatus] = useState('ALL');
   const [query, setQuery] = useState('');
   const { data, loading, error, reload } = useAsync(() => api.residents(), []);
@@ -112,7 +110,8 @@ export function BrgyResidentsScreen() {
     {
       key: 'action',
       label: '',
-      flex: 0.55,
+      flex: 0,
+      minWidth: 128,
       align: 'right',
       render: (resident) => (
         <Button
@@ -142,12 +141,11 @@ export function BrgyResidentsScreen() {
         }
       />
 
-      <View style={[styles.toolbar, isMobile && styles.toolbarMobile]}>
+      <View style={styles.toolbar}>
         <SearchField
           value={query}
           onChangeText={setQuery}
           placeholder="Search name, resident ID or address"
-          style={{ flex: 1 }}
         />
         <FilterTabs options={tabs} value={status} onChange={setStatus} />
       </View>
@@ -209,14 +207,9 @@ export function BrgyResidentsScreen() {
 
 const styles = StyleSheet.create({
   toolbar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.base,
-    flexWrap: 'wrap',
-  },
-  toolbarMobile: {
     flexDirection: 'column',
     alignItems: 'stretch',
+    gap: SPACING.md,
   },
   personCell: {
     flexDirection: 'row',
