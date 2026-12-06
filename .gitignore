@@ -31,6 +31,9 @@ web-build/
 .metro-health-check*
 *.tsbuildinfo
 
+# Generated verification artifacts (headless browser screenshots)
+scripts/screenshots/
+
 # ------------------------------------------------------------------------------
 # Python backend (FastAPI / Uvicorn)
 # ------------------------------------------------------------------------------

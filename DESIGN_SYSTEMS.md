@@ -69,7 +69,7 @@ All color tokens are shared verbatim with `qualifil-mobile/src/theme/tokens.ts` 
 When a Barangay worker or LGU officer opens `qualifil-web` in a mobile browser:
 1. **Navigation Shell:**
    - The `260px` left sidebar unmounts completely.
-   - `MobileTopHeader` renders at the top with the `38px` circular `"logo"`, current scope label (e.g., `Brgy. Cabug` or `CSWDO • LGU`), and a compact **Role Switcher Pill** (`BRGY` / `LGU`) so switching views works on mobile browsers too.
+   - `MobileTopHeader` renders at the top with the `38px` circular `"logo"`, current scope label (e.g., `Brgy. Hawaiian` or `CSWDO Silay`), and a compact **Role Switcher Pill** (`ADMIN` / `BARANGAY` / `LGU`) so switching views works on mobile browsers too.
    - `MobileFloatingNav` floats at `bottom: 20` (`left: 24`, `right: 24`, `borderRadius: 33`) with 4 primary destinations per role:
      - **Barangay Tabs:** `Overview` (`/brgy/dashboard`), `Residency` (`/brgy/residents`), `Applications` (`/brgy/applications`), `Walk-In` (`/brgy/assist`).
      - **LGU Tabs:** `Overview` (`/lgu/dashboard`), `Programs` (`/lgu/programs`), `Applicants` (`/lgu/applicants`), `More` (opens sheet for `Distributions` `/lgu/distributions` & `Audit Log` `/lgu/audit`).
@@ -125,9 +125,10 @@ When a Barangay worker or LGU officer opens `qualifil-web` in a mobile browser:
 ### 5.2 Persistent Role Switcher (`RoleSwitcherPill`)
 * Rendered in `TopUtilityBar` (desktop/tablet) and `MobileTopHeader` (mobile).
 * Displays current active role and scope:
-  * **Barangay Mode:** `#2562dd` badge (`BARANGAY • Brgy. Cabug`)
-  * **LGU Mode:** `#f8ba09` fill with `#0f172a` bold text (`LGU • CSWDO`)
-* Tapping opens a compact popover/modal allowing instant one-click switching between provisioned demo accounts (`Brgy. Cabug Staff`, `Brgy. Jaro Proper Staff`, `CSWDO LGU Officer`) via `POST /api/v1/auth/switch-role`, immediately re-routing to the corresponding dashboard while keeping all SQLite changes intact.
+  * **Barangay Mode:** `#2562dd` badge (`BARANGAY • Brgy. Hawaiian`)
+  * **LGU Mode:** `#f8ba09` fill with `#0f172a` bold text (`LGU • CSWDO Silay`)
+  * **Admin Mode:** `#475569` fill with white text (`ADMIN • System Administration`)
+* Tapping opens a compact popover/modal allowing instant one-click switching between provisioned demo accounts (`System Administrator`, `Brgy. Hawaiian Treasurer`, `CSWDO Silay Personnel`) via `POST /api/v1/auth/switch-role`, immediately re-routing to the corresponding dashboard while keeping all SQLite changes intact.
 
 ### 5.3 Global Document & OCR Inspector (`DocumentOcrInspector`)
 * **Desktop (`>= 768px`):** Centered modal or wide split-drawer (`maxWidth: 1040px`) divided 50/50:

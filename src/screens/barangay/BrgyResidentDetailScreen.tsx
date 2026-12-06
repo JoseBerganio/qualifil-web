@@ -114,7 +114,7 @@ export function BrgyResidentDetailScreen({ residentId }: { residentId: string })
   if (error || !resident) {
     return (
       <Card style={styles.errorCard}>
-        <Ionicons name="alert-circle-outline" size={22} color={COLORS.crimson} />
+        <Ionicons name="alert-circle-outline" size={25} color={COLORS.crimson} />
         <Text style={styles.errorText}>{error ?? 'Resident not found.'}</Text>
         <Button label="Back to residents" variant="secondary" onPress={() => navigate('/brgy/residents')} />
       </Card>
@@ -140,7 +140,7 @@ export function BrgyResidentDetailScreen({ residentId }: { residentId: string })
           <>
             <Card>
               <View style={[styles.profileHead, isMobile && styles.profileHeadMobile]}>
-                <Avatar name={resident.full_name} size={60} tone={resident.duplicate_flag ? 'crimson' : 'primary'} />
+                <Avatar name={resident.full_name} size={63} tone={resident.duplicate_flag ? 'crimson' : 'primary'} />
                 <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
                   <Text style={styles.profileName}>{resident.full_name}</Text>
                   <Text style={styles.profileMeta}>
@@ -172,7 +172,7 @@ export function BrgyResidentDetailScreen({ residentId }: { residentId: string })
               <SectionHeader title="Identity document" subtitle="Submitted proof of identity and residency" />
               <View style={styles.docRow}>
                 <View style={styles.docIcon}>
-                  <Ionicons name="card-outline" size={20} color={COLORS.primary} />
+                  <Ionicons name="card-outline" size={22} color={COLORS.primary} />
                 </View>
                 <View style={{ flex: 1, minWidth: 0 }}>
                   <Text style={styles.docType}>{resident.id_document_type || 'Valid Government ID'}</Text>
@@ -181,7 +181,7 @@ export function BrgyResidentDetailScreen({ residentId }: { residentId: string })
                 <StatusBadge state={resident.residency_status === 'VERIFIED' ? 'VERIFIED' : 'PENDING_REVIEW'} size="sm" label={resident.residency_status === 'VERIFIED' ? 'On file' : 'Needs review'} />
               </View>
               <View style={styles.scanTile}>
-                <Ionicons name="scan-outline" size={26} color={COLORS.textMuted} />
+                <Ionicons name="scan-outline" size={29} color={COLORS.textMuted} />
                 <Text style={styles.scanText}>Document scan preview is available inside application review.</Text>
               </View>
             </Card>
@@ -230,7 +230,7 @@ export function BrgyResidentDetailScreen({ residentId }: { residentId: string })
                       <Text style={styles.appMeta}>Submitted {formatDate(app.submitted_at)}</Text>
                     </View>
                     <StatusBadge state={app.stage} size="sm" />
-                    <Ionicons name="chevron-forward" size={16} color={COLORS.textMuted} />
+                    <Ionicons name="chevron-forward" size={18} color={COLORS.textMuted} />
                   </Pressable>
                 ))
               ) : (
@@ -246,7 +246,7 @@ export function BrgyResidentDetailScreen({ residentId }: { residentId: string })
               <View style={[styles.decisionState, isVerified && styles.decisionStateVerified]}>
                 <Ionicons
                   name={isVerified ? 'shield-checkmark' : resident.residency_status === 'NEEDS_CORRECTION' ? 'alert-circle' : 'time'}
-                  size={20}
+                  size={22}
                   color={isVerified ? COLORS.success : resident.residency_status === 'NEEDS_CORRECTION' ? COLORS.crimson : COLORS.goldDark}
                 />
                 <View style={{ flex: 1 }}>
@@ -366,7 +366,7 @@ function DuplicateCard({
       <View style={styles.reasonList}>
         {flag.reasons.map((reason) => (
           <View key={reason} style={styles.reasonRow}>
-            <Ionicons name="alert-circle" size={14} color={COLORS.crimson} />
+            <Ionicons name="alert-circle" size={16} color={COLORS.crimson} />
             <Text style={styles.reasonText}>{reason}</Text>
           </View>
         ))}
@@ -463,7 +463,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   profileName: {
-    ...withFont({ fontSize: 19, fontWeight: '800', lineHeight: 25, letterSpacing: -0.3 }),
+    ...withFont({ fontSize: 23, fontWeight: '800', lineHeight: 27, letterSpacing: -0.3 }),
     color: COLORS.textPrimary,
   },
   profileMeta: {
@@ -500,11 +500,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   docType: {
-    ...withFont({ fontSize: 13, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 17, fontWeight: '700', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   docMeta: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 18 }),
     color: COLORS.textMuted,
   },
   scanTile: {
@@ -520,13 +520,13 @@ const styles = StyleSheet.create({
     backgroundColor: '#fbfcfe',
   },
   scanText: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 18 }),
     color: COLORS.textMuted,
     textAlign: 'center',
     maxWidth: 260,
   },
   countText: {
-    ...withFont({ fontSize: 11, fontWeight: '600', lineHeight: 15 }),
+    ...withFont({ fontSize: 15, fontWeight: '600', lineHeight: 19 }),
     color: COLORS.textMuted,
   },
   appRow: {
@@ -548,15 +548,15 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primaryLight,
   },
   appRefText: {
-    ...withFont({ fontSize: 9, fontWeight: '800', lineHeight: 12 }),
+    ...withFont({ fontSize: 13, fontWeight: '800', lineHeight: 16 }),
     color: COLORS.primary,
   },
   appTitle: {
-    ...withFont({ fontSize: 12.5, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '700', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   appMeta: {
-    ...withFont({ fontSize: 10, fontWeight: '500', lineHeight: 13 }),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 17 }),
     color: COLORS.textMuted,
   },
   decisionState: {
@@ -572,11 +572,11 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.successLight,
   },
   decisionLabel: {
-    ...withFont({ fontSize: 9.5, fontWeight: '800', lineHeight: 12, letterSpacing: 0.6 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '800', lineHeight: 16, letterSpacing: 0.6 }),
     color: COLORS.textMuted,
   },
   decisionValue: {
-    ...withFont({ fontSize: 13.5, fontWeight: '800', lineHeight: 18 }),
+    ...withFont({ fontSize: 17.5, fontWeight: '800', lineHeight: 22 }),
     color: COLORS.textPrimary,
     textTransform: 'capitalize',
   },
@@ -598,7 +598,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
   },
   noteText: {
-    ...withFont({ fontSize: 12.5, fontWeight: '500', lineHeight: 18 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '500', lineHeight: 22 }),
     color: COLORS.textSecondary,
   },
   scorePill: {
@@ -608,7 +608,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.crimsonLight,
   },
   scoreText: {
-    ...withFont({ fontSize: 10.5, fontWeight: '800', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '800', lineHeight: 18 }),
     color: COLORS.crimson,
   },
   reasonList: {
@@ -621,7 +621,7 @@ const styles = StyleSheet.create({
     gap: 7,
   },
   reasonText: {
-    ...withFont({ fontSize: 12, fontWeight: '500', lineHeight: 17 }),
+    ...withFont({ fontSize: 16, fontWeight: '500', lineHeight: 21 }),
     color: COLORS.textSecondary,
     flex: 1,
   },
@@ -644,7 +644,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.surface,
   },
   segmentText: {
-    ...withFont({ fontSize: 11.5, fontWeight: '600', lineHeight: 15 }),
+    ...withFont({ fontSize: 15.5, fontWeight: '600', lineHeight: 19 }),
     color: COLORS.textMuted,
   },
   segmentTextActive: {
@@ -676,11 +676,11 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.sm,
   },
   compareTitle: {
-    ...withFont({ fontSize: 11, fontWeight: '800', lineHeight: 15 }),
+    ...withFont({ fontSize: 15, fontWeight: '800', lineHeight: 19 }),
     color: COLORS.textPrimary,
   },
   compareId: {
-    ...withFont({ fontSize: 9, fontWeight: '700', lineHeight: 12 }),
+    ...withFont({ fontSize: 13, fontWeight: '700', lineHeight: 16 }),
     color: COLORS.textMuted,
   },
   dupeActions: {

@@ -245,7 +245,7 @@ export interface AuditLog {
 }
 
 export interface DashboardSummary {
-  role: 'BARANGAY' | 'LGU';
+  role: 'ADMIN' | 'BARANGAY' | 'LGU';
   scope: Record<string, string>;
   kpis: Record<string, number>;
   closing_soon?: { id: string; title: string; deadline: string; category?: string; status?: string }[];
@@ -258,5 +258,7 @@ export interface DashboardSummary {
     program_title: string;
     submitted_at: string;
   }[];
+  recent_audit?: AuditLog[];
+  settings?: Record<string, string>;
   by_barangay?: { name: string; c: number }[];
 }

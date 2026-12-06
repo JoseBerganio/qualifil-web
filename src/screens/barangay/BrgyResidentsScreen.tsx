@@ -55,10 +55,10 @@ export function BrgyResidentsScreen() {
     {
       key: 'resident',
       label: 'Resident',
-      flex: 1.5,
+      flex: 1.9,
       render: (resident) => (
         <View style={styles.personCell}>
-          <Avatar name={resident.full_name} size={36} tone={resident.duplicate_flag ? 'crimson' : 'primary'} />
+          <Avatar name={resident.full_name} size={39} tone={resident.duplicate_flag ? 'crimson' : 'primary'} />
           <View style={{ flex: 1, minWidth: 0 }}>
             <Text style={styles.name} numberOfLines={1}>
               {resident.full_name}
@@ -72,23 +72,18 @@ export function BrgyResidentsScreen() {
     },
     {
       key: 'address',
-      label: 'Barangay / address',
-      flex: 1.5,
+      label: 'Address',
+      flex: 1.2,
       render: (resident) => (
-        <View style={{ minWidth: 0, width: '100%' }}>
-          <Text style={styles.cellText} numberOfLines={1}>
-            {resident.barangay_name ?? '—'}
-          </Text>
-          <Text style={styles.meta} numberOfLines={1}>
-            {resident.address}
-          </Text>
-        </View>
+        <Text style={styles.meta} numberOfLines={1}>
+          {resident.address}
+        </Text>
       ),
     },
     {
       key: 'submitted',
       label: 'Submitted',
-      flex: 0.85,
+      flex: 0.75,
       render: (resident) => (
         <View style={{ width: '100%' }}>
           <Text style={styles.cellText}>{formatDate(resident.submitted_at)}</Text>
@@ -152,7 +147,7 @@ export function BrgyResidentsScreen() {
 
       {error ? (
         <Card style={styles.errorCard}>
-          <Ionicons name="cloud-offline-outline" size={18} color={COLORS.crimson} />
+          <Ionicons name="cloud-offline-outline" size={20} color={COLORS.crimson} />
           <Text style={styles.errorText}>{error}</Text>
           <Button label="Retry" size="sm" variant="secondary" onPress={() => void reload()} />
         </Card>
@@ -177,7 +172,7 @@ export function BrgyResidentsScreen() {
                 <StatusBadge state={resident.residency_status} size="sm" />
               </View>
               <View style={styles.personCell}>
-                <Avatar name={resident.full_name} size={40} tone={resident.duplicate_flag ? 'crimson' : 'primary'} />
+                <Avatar name={resident.full_name} size={43} tone={resident.duplicate_flag ? 'crimson' : 'primary'} />
                 <View style={{ flex: 1, minWidth: 0 }}>
                   <Text style={styles.mobileName} numberOfLines={1}>
                     {resident.full_name}
@@ -194,7 +189,7 @@ export function BrgyResidentsScreen() {
                 <Text style={styles.meta}>Submitted {formatDate(resident.submitted_at)}</Text>
                 <View style={styles.mobileReview}>
                   <Text style={styles.mobileReviewText}>Review</Text>
-                  <Ionicons name="arrow-forward" size={14} color={COLORS.primary} />
+                  <Ionicons name="arrow-forward" size={16} color={COLORS.primary} />
                 </View>
               </View>
             </Pressable>
@@ -219,15 +214,15 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   name: {
-    ...withFont({ fontSize: 13.5, fontWeight: '700', lineHeight: 18 }),
+    ...withFont({ fontSize: 17.5, fontWeight: '700', lineHeight: 22 }),
     color: COLORS.textPrimary,
   },
   cellText: {
-    ...withFont({ fontSize: 12.5, fontWeight: '600', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '600', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   meta: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 18 }),
     color: COLORS.textMuted,
   },
   errorCard: {
@@ -238,7 +233,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.crimsonLight,
   },
   errorText: {
-    ...withFont({ fontSize: 12.5, fontWeight: '600', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '600', lineHeight: 21 }),
     color: COLORS.crimson,
     flex: 1,
   },
@@ -256,15 +251,15 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   mobileId: {
-    ...withFont({ fontSize: 9.5, fontWeight: '800', lineHeight: 12, letterSpacing: 0.6 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '800', lineHeight: 16, letterSpacing: 0.6 }),
     color: COLORS.textMuted,
   },
   mobileName: {
-    ...withFont({ fontSize: 15, fontWeight: '700', lineHeight: 20 }),
+    ...withFont({ fontSize: 19, fontWeight: '700', lineHeight: 24 }),
     color: COLORS.textPrimary,
   },
   mobileAddress: {
-    ...withFont({ fontSize: 12, fontWeight: '400', lineHeight: 17 }),
+    ...withFont({ fontSize: 16, fontWeight: '400', lineHeight: 21 }),
     color: COLORS.textSecondary,
   },
   mobileCardFooter: {
@@ -281,7 +276,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   mobileReviewText: {
-    ...withFont({ fontSize: 12, fontWeight: '700', lineHeight: 16 }),
+    ...withFont({ fontSize: 16, fontWeight: '700', lineHeight: 20 }),
     color: COLORS.primary,
   },
 });

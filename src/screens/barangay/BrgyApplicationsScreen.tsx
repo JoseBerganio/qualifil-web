@@ -6,7 +6,6 @@ import { Avatar } from '../../components/shared/Avatar';
 import { Button } from '../../components/shared/Button';
 import { Card } from '../../components/shared/Card';
 import { FilterTabs } from '../../components/shared/FilterTabs';
-import { ProgressBar } from '../../components/shared/EmptyState';
 import { PageHeader } from '../../components/shared/PageHeader';
 import { ResponsiveDataView, Column } from '../../components/shared/ResponsiveDataView';
 import { SearchField } from '../../components/shared/SearchField';
@@ -61,6 +60,7 @@ export function BrgyApplicationsScreen() {
       key: 'ref',
       label: 'Reference',
       flex: 0.8,
+      minWidth: 122,
       render: (app) => (
         <View style={{ gap: 3, width: '100%' }}>
           <View style={styles.refPill}>
@@ -72,59 +72,38 @@ export function BrgyApplicationsScreen() {
     },
     {
       key: 'resident',
-      label: 'Resident',
-      flex: 1.35,
+      label: 'Resident / program',
+      flex: 2,
       render: (app) => (
         <View style={styles.personCell}>
-          <Avatar name={app.resident.full_name} size={34} />
+          <Avatar name={app.resident.full_name} size={37} />
           <View style={{ flex: 1, minWidth: 0 }}>
             <Text style={styles.name} numberOfLines={1}>{app.resident.full_name}</Text>
-            <Text style={styles.meta} numberOfLines={1}>{app.barangay_name}</Text>
+            <Text style={styles.meta} numberOfLines={1}>{app.program.title}</Text>
           </View>
         </View>
       ),
     },
     {
-      key: 'program',
-      label: 'Program',
-      flex: 1.6,
-      render: (app) => (
-        <View style={{ minWidth: 0, width: '100%' }}>
-          <Text style={styles.name} numberOfLines={1}>{app.program.title}</Text>
-          <Text style={styles.meta} numberOfLines={1}>{app.program.category}</Text>
-        </View>
-      ),
-    },
-    {
-      key: 'rules',
-      label: 'Eligibility',
-      flex: 0.75,
+      key: 'checks',
+      label: 'Checks',
+      flex: 0.95,
       render: (app) => {
         const total = app.match_summary.total || 1;
-        return (
-          <View style={{ gap: 4, width: '100%' }}>
-            <Text style={styles.cellText}>{app.match_summary.label}</Text>
-            <ProgressBar value={app.match_summary.met / total} height={5} color={app.match_summary.met === total ? COLORS.success : COLORS.primary} />
-          </View>
-        );
-      },
-    },
-    {
-      key: 'docs',
-      label: 'Documents',
-      flex: 0.6,
-      render: (app) => {
         const needsAttention = app.document_counts.flagged + app.document_counts.escalated;
         return (
-          <View style={styles.docsCell}>
-            <Ionicons
-              name={needsAttention ? 'alert-circle' : 'checkmark-circle'}
-              size={14}
-              color={needsAttention ? COLORS.crimson : COLORS.success}
-            />
-            <Text style={[styles.cellText, needsAttention ? { color: COLORS.crimson } : null]}>
-              {app.document_counts.verified}/{app.document_counts.total}
-            </Text>
+          <View style={{ gap: 4, width: '100%' }}>
+            <Text style={styles.cellText}>{app.match_summary.met}/{total} rules</Text>
+            <View style={styles.docsCell}>
+              <Ionicons
+                name={needsAttention ? 'alert-circle' : 'checkmark-circle'}
+                size={15}
+                color={needsAttention ? COLORS.crimson : COLORS.success}
+              />
+              <Text style={[styles.meta, needsAttention ? { color: COLORS.crimson } : null]}>
+                {app.document_counts.verified}/{app.document_counts.total} docs
+              </Text>
+            </View>
           </View>
         );
       },
@@ -170,7 +149,7 @@ export function BrgyApplicationsScreen() {
             onPress={() => setFlaggedOnly((value) => !value)}
             style={[styles.flagToggle, flaggedOnly && styles.flagToggleActive]}
           >
-            <Ionicons name="alert-circle-outline" size={15} color={flaggedOnly ? COLORS.white : COLORS.crimson} />
+            <Ionicons name="alert-circle-outline" size={17} color={flaggedOnly ? COLORS.white : COLORS.crimson} />
             <Text style={[styles.flagText, flaggedOnly && { color: COLORS.white }]}>Flagged {flaggedCount ? `(${flaggedCount})` : ''}</Text>
           </Pressable>
         </View>
@@ -179,7 +158,7 @@ export function BrgyApplicationsScreen() {
 
       {error ? (
         <Card style={styles.errorCard}>
-          <Ionicons name="cloud-offline-outline" size={18} color={COLORS.crimson} />
+          <Ionicons name="cloud-offline-outline" size={20} color={COLORS.crimson} />
           <Text style={styles.errorText}>{error}</Text>
           <Button label="Retry" size="sm" variant="secondary" onPress={() => void reload()} />
         </Card>
@@ -209,13 +188,13 @@ export function BrgyApplicationsScreen() {
                 <Text style={styles.mobileProgram} numberOfLines={2}>{app.program.title}</Text>
                 <View style={styles.mobileStats}>
                   <View style={styles.mobileStat}>
-                    <Ionicons name="checkmark-done-outline" size={14} color={COLORS.primary} />
+                    <Ionicons name="checkmark-done-outline" size={16} color={COLORS.primary} />
                     <Text style={styles.meta}>{app.match_summary.label}</Text>
                   </View>
                   <View style={styles.mobileStat}>
                     <Ionicons
                       name={needsAttention ? 'alert-circle' : 'document-text-outline'}
-                      size={14}
+                      size={16}
                       color={needsAttention ? COLORS.crimson : COLORS.textMuted}
                     />
                     <Text style={[styles.meta, needsAttention ? { color: COLORS.crimson } : null]}>
@@ -226,7 +205,7 @@ export function BrgyApplicationsScreen() {
                 </View>
                 <View style={styles.mobileReview}>
                   <Text style={styles.mobileReviewText}>Review application</Text>
-                  <Ionicons name="arrow-forward" size={14} color={COLORS.primary} />
+                  <Ionicons name="arrow-forward" size={16} color={COLORS.primary} />
                 </View>
               </Pressable>
             );
@@ -266,7 +245,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.crimson,
   },
   flagText: {
-    ...withFont({ fontSize: 12, fontWeight: '700', lineHeight: 16 }),
+    ...withFont({ fontSize: 16, fontWeight: '700', lineHeight: 20 }),
     color: COLORS.crimson,
   },
   refPill: {
@@ -277,7 +256,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primaryLight,
   },
   refText: {
-    ...withFont({ fontSize: 9.5, fontWeight: '800', lineHeight: 12, letterSpacing: 0.2 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '800', lineHeight: 16, letterSpacing: 0.2 }),
     color: COLORS.primary,
   },
   personCell: {
@@ -288,15 +267,15 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   name: {
-    ...withFont({ fontSize: 12.5, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '700', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   cellText: {
-    ...withFont({ fontSize: 11.5, fontWeight: '700', lineHeight: 15 }),
+    ...withFont({ fontSize: 15.5, fontWeight: '700', lineHeight: 19 }),
     color: COLORS.textPrimary,
   },
   meta: {
-    ...withFont({ fontSize: 10, fontWeight: '500', lineHeight: 13 }),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 17 }),
     color: COLORS.textMuted,
   },
   docsCell: {
@@ -306,7 +285,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   escalatedHint: {
-    ...withFont({ fontSize: 9.5, fontWeight: '600', lineHeight: 12 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '600', lineHeight: 16 }),
     color: COLORS.goldDark,
   },
   errorCard: {
@@ -317,7 +296,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.crimsonLight,
   },
   errorText: {
-    ...withFont({ fontSize: 12.5, fontWeight: '600', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '600', lineHeight: 21 }),
     color: COLORS.crimson,
     flex: 1,
   },
@@ -336,11 +315,11 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   mobileName: {
-    ...withFont({ fontSize: 15, fontWeight: '800', lineHeight: 20 }),
+    ...withFont({ fontSize: 19, fontWeight: '800', lineHeight: 24 }),
     color: COLORS.textPrimary,
   },
   mobileProgram: {
-    ...withFont({ fontSize: 12, fontWeight: '500', lineHeight: 17 }),
+    ...withFont({ fontSize: 16, fontWeight: '500', lineHeight: 21 }),
     color: COLORS.textSecondary,
   },
   mobileStats: {
@@ -365,7 +344,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   mobileReviewText: {
-    ...withFont({ fontSize: 12, fontWeight: '700', lineHeight: 16 }),
+    ...withFont({ fontSize: 16, fontWeight: '700', lineHeight: 20 }),
     color: COLORS.primary,
   },
 });

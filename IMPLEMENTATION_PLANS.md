@@ -10,10 +10,11 @@
 
 This implementation connects Barangay and LGU workflows through a shared SQLite-backed REST API (`server/main.py`) with zero dead ends:
 
-1. **Flow 1 — Staff Authentication & Instant BRGY ↔ LGU Role Switching:**
-   - `/login` renders the circular `"logo"`, credential inputs, and 1-click demo role launchers (`Brgy. Cabug Staff`, `Brgy. Jaro Proper Staff`, `CSWDO LGU Officer`).
+1. **Flow 1 — Staff Authentication, Sign Up & Instant ADMIN ↔ BRGY ↔ LGU Role Switching:**
+   - `/login` renders the circular `"logo"`, credential inputs, and 1-click demo role launchers (`System Administrator`, `Brgy. Hawaiian Treasurer`, `CSWDO Silay Personnel`), plus a link to `/signup`.
+   - `/signup` submits a pending access request (`POST /api/v1/auth/signup`); the Admin approves or declines it from `/admin/personnel` before the account can sign in (`403 PENDING_APPROVAL` until then).
    - Once authenticated, `TopUtilityBar` (desktop/tablet) and `MobileTopHeader` (mobile browser) expose the persistent **Role Switcher Pill**, calling `POST /api/v1/auth/switch-role` to swap active role/scope while preserving all database mutations.
-   - Unauthorized routes (e.g., `BARANGAY` visiting `/lgu/*` or `LGU` visiting `/brgy/*`) render `UnauthorizedScreen` (`/403`).
+   - Unauthorized routes (e.g., `BARANGAY` visiting `/lgu/*` or `/admin/*`) render `UnauthorizedScreen` (`/403`).
 2. **Flow 2 — Barangay Residency Verification & Duplicate Resolution:**
    - Barangay staff open `/brgy/residents`, filter by `PENDING_REVIEW`, `NEEDS_CORRECTION`, `VERIFIED`, `REJECTED`, or `DUPLICATE_FLAGGED`, and inspect `/brgy/residents/:id`.
    - Side-by-side (desktop) or tabbed (mobile) duplicate comparison resolves `DuplicateFlag` alerts without auto-blocking residents.
@@ -43,11 +44,11 @@ This implementation connects Barangay and LGU workflows through a shared SQLite-
   * `server/requirements.txt`: `fastapi`, `uvicorn`, `pydantic`.
   * `server/database.py`: Creates `server/qualifil_web.db` with tables `lgus`, `barangays`, `staff_users`, `residents`, `duplicate_flags`, `programs`, `program_rules`, `applications`, `application_documents`, `case_threads`, `case_messages`, `distributions`, and `audit_logs` (with SQLite `BEFORE UPDATE` and `BEFORE DELETE` `ABORT` triggers on `audit_logs`).
   * `server/seed.py`: Idempotently populates:
-    * 1 LGU (`lgu-cswdo` — *CSWDO • Social Welfare & Development Office*) and 2 Barangays (`brgy-cabug` — *Brgy. Cabug*, `brgy-jaro` — *Brgy. Jaro Proper*).
-    * 3 demo staff accounts (`brgy.cabug@qualifil.gov.ph`, `brgy.jaro@qualifil.gov.ph`, `lgu.cswdo@qualifil.gov.ph`).
-    * 6 residents across both barangays (covering `VERIFIED`, `PENDING_REVIEW`, `NEEDS_CORRECTION`, and 1 active `DuplicateFlag` pair).
-    * 4 LGU programs (*AICS Medical & Hospitalization Aid*, *Tertiary Educational Subsidy*, *Senior Citizen Social Pension Plus*, *Micro-Enterprise Livelihood Starter Kit*) with deterministic rule JSON and `CURRENT` / `STALE` RAG index statuses.
-    * 6 applications (`QF-2026-8841`, `QF-2026-7120`, `QF-2026-9012`, etc.) spanning `SUBMITTED` (with `FLAGGED_FOR_REVIEW` OCR docs), `BRGY_CLEARED`, `ESCALATED`, `LGU_SELECTED`, and `DISTRIBUTED`, plus seeded `RESIDENT_BRGY` and `BRGY_LGU` case messages.
+    * 1 LGU (`lgu-cswdo-silay` — *City Social Welfare and Development Office – Silay City*) and 1 Barangay (`brgy-hawaiian` — *Brgy. Hawaiian, Silay City*).
+    * 3 demo staff accounts (`admin@qualifil.gov.ph`, `brgy.hawaiian@qualifil.gov.ph`, `lgu.cswdo@qualifil.gov.ph`) plus 2 pending sign-up requests for the Admin approval queue.
+    * 12 residents, all living in Brgy. Hawaiian (address recorded as `Brgy. Hawaiian, Silay City`, never a house or street number), covering `VERIFIED`, `PENDING_REVIEW`, `NEEDS_CORRECTION`, and 1 active `DuplicateFlag` pair.
+    * 6 real CSWDO/DSWD programs (*AICS*, *Social Pension for Indigent Senior Citizens*, *Educational Financial Assistance*, *PWD Assistive Device & Medical Assistance*, *Solo Parent Welfare Assistance*, *Sustainable Livelihood Program*) with deterministic rule JSON and `CURRENT` / `STALE` / `INDEXING` RAG index statuses.
+    * 9 applications (`QF-2026-8841`, `QF-2026-7120`, `QF-2026-9012`, etc.) spanning `SUBMITTED` (with `FLAGGED_FOR_REVIEW` OCR docs), `BRGY_CLEARED`, `ESCALATED`, `LGU_SELECTED`, and `DISTRIBUTED`, plus seeded `RESIDENT_BRGY` and `BRGY_LGU` case messages.
   * `server/rules.py`: Pure Python deterministic rule evaluator (`MET` / `UNMET` / `UNKNOWN`) powering the LGU Rule Simulator.
   * `server/main.py`: FastAPI REST endpoints (`/api/v1/auth/login`, `/api/v1/auth/switch-role`, `/api/v1/dashboard/summary`, `/api/v1/residents/*`, `/api/v1/applications/*`, `/api/v1/documents/*`, `/api/v1/brgy/walk-in-assist`, `/api/v1/programs/*`, `/api/v1/distributions/*`, `/api/v1/threads/*`, `/api/v1/audit-logs`, `/api/v1/exports/applicants`, `/api/v1/dev/reset`) with CORS enabled for Expo Web.
 
@@ -118,7 +119,7 @@ npx expo start --web
 
 | Test Case | Viewport | Steps & Expected Result |
 | :--- | :--- | :--- |
-| **1. Role Switcher Continuity** | Desktop (`1280×800`) | Sign in as `Brgy. Cabug Staff` → approve a `PENDING_REVIEW` resident → click top-bar **Switch to LGU View** → open `/lgu/applicants` → confirm resident now shows `VERIFIED` and `AuditLog` recorded both the approval and role context. |
+| **1. Role Switcher Continuity** | Desktop (`1280×800`) | Sign in as `Brgy. Hawaiian Treasurer` → approve a `PENDING_REVIEW` resident → click top-bar **Switch Role** → pick the CSWDO Silay account → open `/lgu/applicants` → confirm resident now shows `VERIFIED` and `AuditLog` recorded both the approval and role context. |
 | **2. OCR Flag & Clearance Gate** | Desktop (`1280×800`) | In `BARANGAY` view, open an application with a `FLAGGED_FOR_REVIEW` document → confirm `Clear Application` button is disabled → open `DocumentOcrInspector` → verify or request replacement → once all docs are `BRGY_VERIFIED`, confirm `Clear Application` succeeds (`BRGY_CLEARED`). |
 | **3. Escalation → LGU Selection Guard** | Desktop (`1280×800`) | Escalate a flagged document with a remark (`ESCALATED`) → switch to `LGU` view → confirm `/lgu/applicants` shows the selection button locked (`409` guard) → open `/lgu/applicants/:id` → adjudicate doc to `LGU_VERIFIED` → confirm `Select Applicant (LGU_SELECTED)` unlocks and succeeds. |
 | **4. Distribution Payout Loop** | Desktop (`1280×800`) | In `LGU` view, open `/lgu/distributions` → record payout for an `LGU_SELECTED` beneficiary → verify state transitions to `DISTRIBUTED` and appears in `/lgu/audit`. |

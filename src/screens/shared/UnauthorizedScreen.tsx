@@ -11,14 +11,19 @@ import { COLORS, RADII, SHADOWS, SPACING, TYPOGRAPHY, withFont } from '../../the
 export function UnauthorizedScreen() {
   const { user, logout } = useAuth();
   const { navigate } = useRouter();
-  const home = user?.role === 'LGU' ? '/lgu/dashboard' : '/brgy/dashboard';
+  const home =
+    user?.role === 'ADMIN'
+      ? '/admin/dashboard'
+      : user?.role === 'LGU'
+        ? '/lgu/dashboard'
+        : '/brgy/dashboard';
 
   return (
     <View style={styles.root}>
       <View style={styles.card}>
-        <LogoCircle size={56} />
+        <LogoCircle size={59} />
         <View style={styles.iconWrap}>
-          <Ionicons name="shield-half-outline" size={26} color={COLORS.crimson} />
+          <Ionicons name="shield-half-outline" size={29} color={COLORS.crimson} />
         </View>
         <Text style={styles.title}>You are outside your workspace</Text>
         <Text style={styles.message}>
@@ -91,11 +96,11 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   scopeLabel: {
-    ...withFont({ fontSize: 9, fontWeight: '800', lineHeight: 12, letterSpacing: 0.8 }),
+    ...withFont({ fontSize: 13, fontWeight: '800', lineHeight: 16, letterSpacing: 0.8 }),
     color: COLORS.textMuted,
   },
   scopeValue: {
-    ...withFont({ fontSize: 12.5, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '700', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   actions: {

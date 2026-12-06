@@ -13,33 +13,33 @@ import { COLORS, RADII, SHADOWS, SPACING, TYPOGRAPHY, withFont } from '../../the
 
 const DEMO_ACCOUNTS = [
   {
-    id: 'brgy-cabug',
-    email: 'brgy.cabug@qualifil.gov.ph',
+    id: 'admin',
+    email: 'admin@qualifil.gov.ph',
     password: 'qualifil123',
-    name: 'Brgy. Cabug Staff',
-    person: 'Marisol F. Aragon',
-    role: 'BARANGAY' as const,
-    scope: 'Brgy. Cabug',
-    icon: 'business-outline' as const,
+    name: 'System Administrator',
+    person: 'Eduardo S. Villamor',
+    role: 'ADMIN' as const,
+    scope: 'System configuration',
+    icon: 'settings-outline' as const,
   },
   {
-    id: 'brgy-jaro',
-    email: 'brgy.jaro@qualifil.gov.ph',
+    id: 'brgy-hawaiian',
+    email: 'brgy.hawaiian@qualifil.gov.ph',
     password: 'qualifil123',
-    name: 'Brgy. Jaro Proper Staff',
-    person: 'Danilo P. Escobar',
+    name: 'Brgy. Hawaiian Treasurer',
+    person: 'Maria Fe D. Salazar',
     role: 'BARANGAY' as const,
-    scope: 'Brgy. Jaro Proper',
+    scope: 'Barangay Hawaiian Hall',
     icon: 'business-outline' as const,
   },
   {
     id: 'lgu-cswdo',
     email: 'lgu.cswdo@qualifil.gov.ph',
     password: 'qualifil123',
-    name: 'CSWDO LGU Officer',
-    person: 'Carmela R. Suarez',
+    name: 'CSWDO Personnel',
+    person: 'Jonathan P. Mercado, RSW',
     role: 'LGU' as const,
-    scope: 'CSWDO • Iloilo City',
+    scope: 'CSWDO Silay',
     icon: 'shield-checkmark-outline' as const,
   },
 ];
@@ -55,8 +55,11 @@ export function StaffLoginScreen() {
   const [loading, setLoading] = useState(false);
   const [demoLoading, setDemoLoading] = useState<string | null>(null);
 
-  const finish = (role: 'BARANGAY' | 'LGU') => {
-    navigate(role === 'BARANGAY' ? '/brgy/dashboard' : '/lgu/dashboard', { replace: true });
+  const finish = (role: 'ADMIN' | 'BARANGAY' | 'LGU') => {
+    navigate(
+      role === 'ADMIN' ? '/admin/dashboard' : role === 'BARANGAY' ? '/brgy/dashboard' : '/lgu/dashboard',
+      { replace: true },
+    );
   };
 
   const submit = async () => {
@@ -103,7 +106,7 @@ export function StaffLoginScreen() {
         <View style={[styles.formWrap, isMobile && styles.formWrapMobile]}>
           {isMobile ? (
             <View style={styles.mobileBrand}>
-              <LogoCircle size={58} />
+              <LogoCircle size={61} />
               <Text style={styles.mobileTitle}>Qualifil</Text>
               <Text style={styles.mobileSub}>Barangay & LGU Operations Portal</Text>
             </View>
@@ -119,7 +122,7 @@ export function StaffLoginScreen() {
 
           {error ? (
             <View style={styles.errorBox}>
-              <Ionicons name="alert-circle" size={16} color={COLORS.crimson} />
+              <Ionicons name="alert-circle" size={18} color={COLORS.crimson} />
               <Text style={styles.errorText}>{error}</Text>
             </View>
           ) : null}
@@ -154,6 +157,7 @@ export function StaffLoginScreen() {
           <View style={styles.demoList}>
             {DEMO_ACCOUNTS.map((account) => {
               const isLgu = account.role === 'LGU';
+              const isAdmin = account.role === 'ADMIN';
               const busy = demoLoading === account.id;
               return (
                 <Pressable
@@ -162,32 +166,75 @@ export function StaffLoginScreen() {
                   disabled={!!demoLoading || loading}
                   style={({ pressed }) => [styles.demoCard, pressed && { backgroundColor: '#f8faff' }]}
                 >
-                  <View style={[styles.demoIcon, isLgu ? styles.demoIconLgu : styles.demoIconBrgy]}>
-                    <Ionicons name={account.icon} size={18} color={isLgu ? COLORS.goldDark : COLORS.primary} />
+                  <View
+                    style={[
+                      styles.demoIcon,
+                      isAdmin ? styles.demoIconAdmin : isLgu ? styles.demoIconLgu : styles.demoIconBrgy,
+                    ]}
+                  >
+                    <Ionicons
+                      name={account.icon}
+                      size={20}
+                      color={isAdmin ? COLORS.textSecondary : isLgu ? COLORS.goldDark : COLORS.primary}
+                    />
                   </View>
                   <View style={{ flex: 1, minWidth: 0 }}>
-                    <Text style={styles.demoName}>{account.name}</Text>
+                    <Text style={styles.demoName} numberOfLines={1}>
+                      {account.name}
+                    </Text>
                     <Text style={styles.demoMeta} numberOfLines={1}>
-                      {account.person} · {account.scope}
+                      {account.person}
+                    </Text>
+                    <Text style={styles.demoScope} numberOfLines={1}>
+                      {account.scope}
                     </Text>
                   </View>
-                  <View style={[styles.roleTag, isLgu ? styles.roleTagLgu : styles.roleTagBrgy]}>
-                    <Text style={[styles.roleText, isLgu ? { color: COLORS.goldDark } : { color: COLORS.primary }]}>
-                      {account.role}
-                    </Text>
-                  </View>
+                  {!isMobile ? (
+                    <View
+                      style={[
+                        styles.roleTag,
+                        isAdmin ? styles.roleTagAdmin : isLgu ? styles.roleTagLgu : styles.roleTagBrgy,
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          styles.roleText,
+                          isAdmin
+                            ? { color: COLORS.textSecondary }
+                            : isLgu
+                              ? { color: COLORS.goldDark }
+                              : { color: COLORS.primary },
+                        ]}
+                      >
+                        {account.role}
+                      </Text>
+                    </View>
+                  ) : null}
                   {busy ? (
                     <ActivityIndicator size="small" color={COLORS.primary} />
                   ) : (
-                    <Ionicons name="chevron-forward" size={16} color={COLORS.textMuted} />
+                    <Ionicons name="chevron-forward" size={18} color={COLORS.textMuted} />
                   )}
                 </Pressable>
               );
             })}
           </View>
 
+          <View style={styles.signupRow}>
+            <Text style={styles.signupPrompt}>New to Qualifil?</Text>
+            <Pressable
+              onPress={() => navigate('/signup')}
+              style={styles.signupLink}
+              accessibilityRole="link"
+              accessibilityLabel="Create an account"
+            >
+              <Text style={styles.signupLinkText}>Create an account</Text>
+              <Ionicons name="arrow-forward" size={17} color={COLORS.primary} />
+            </Pressable>
+          </View>
+
           <Text style={styles.footnote}>
-            Provisioned staff accounts only. Contact the CSWDO administrator for access.
+            Accounts need admin approval before first sign-in.
           </Text>
         </View>
       </ScrollView>
@@ -202,7 +249,7 @@ function BrandPanel() {
       <View style={styles.decorTwo} />
       <View style={styles.brandContent}>
         <View style={styles.logoWrap}>
-          <LogoCircle size={68} />
+          <LogoCircle size={71} />
         </View>
         <Text style={styles.brandEyebrow}>QUALIFIL • OPERATIONS PORTAL</Text>
         <Text style={styles.brandHeadline}>Serve with clarity.</Text>
@@ -219,9 +266,9 @@ function BrandPanel() {
 
         <View style={styles.brandFoot}>
           <Text style={styles.brandFootText}>LGU</Text>
-          <Ionicons name="arrow-forward" size={12} color="rgba(255,255,255,0.6)" />
+          <Ionicons name="arrow-forward" size={15} color="rgba(255,255,255,0.6)" />
           <Text style={styles.brandFootText}>Barangays</Text>
-          <Ionicons name="arrow-forward" size={12} color="rgba(255,255,255,0.6)" />
+          <Ionicons name="arrow-forward" size={15} color="rgba(255,255,255,0.6)" />
           <Text style={styles.brandFootText}>Residents</Text>
         </View>
       </View>
@@ -233,7 +280,7 @@ function Feature({ icon, title, text }: { icon: keyof typeof Ionicons.glyphMap; 
   return (
     <View style={styles.feature}>
       <View style={styles.featureIcon}>
-        <Ionicons name={icon} size={18} color={COLORS.gold} />
+        <Ionicons name={icon} size={20} color={COLORS.gold} />
       </View>
       <View style={{ flex: 1 }}>
         <Text style={styles.featureTitle}>{title}</Text>
@@ -289,16 +336,16 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.base,
   },
   brandEyebrow: {
-    ...withFont({ fontSize: 10.5, fontWeight: '800', lineHeight: 14, letterSpacing: 1.4 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '800', lineHeight: 18, letterSpacing: 1.4 }),
     color: 'rgba(255,255,255,0.72)',
   },
   brandHeadline: {
-    ...withFont({ fontSize: 44, fontWeight: '800', lineHeight: 50, letterSpacing: -1.4 }),
+    ...withFont({ fontSize: 46, fontWeight: '800', lineHeight: 52, letterSpacing: -1.4 }),
     color: COLORS.white,
     marginTop: -4,
   },
   brandCopy: {
-    ...withFont({ fontSize: 14.5, fontWeight: '400', lineHeight: 23 }),
+    ...withFont({ fontSize: 18.5, fontWeight: '400', lineHeight: 27 }),
     color: 'rgba(255,255,255,0.78)',
     maxWidth: 470,
   },
@@ -320,11 +367,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   featureTitle: {
-    ...withFont({ fontSize: 13.5, fontWeight: '700', lineHeight: 18 }),
+    ...withFont({ fontSize: 17.5, fontWeight: '700', lineHeight: 22 }),
     color: COLORS.white,
   },
   featureText: {
-    ...withFont({ fontSize: 11.5, fontWeight: '400', lineHeight: 16 }),
+    ...withFont({ fontSize: 15.5, fontWeight: '400', lineHeight: 20 }),
     color: 'rgba(255,255,255,0.62)',
   },
   brandFoot: {
@@ -334,14 +381,14 @@ const styles = StyleSheet.create({
     marginTop: SPACING.xl,
   },
   brandFootText: {
-    ...withFont({ fontSize: 10, fontWeight: '800', lineHeight: 13, letterSpacing: 0.9 }),
+    ...withFont({ fontSize: 14, fontWeight: '800', lineHeight: 17, letterSpacing: 0.9 }),
     color: 'rgba(255,255,255,0.55)',
   },
   formScroll: {
     flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: SPACING.xxl,
+    padding: SPACING.sectionGap,
   },
   formScrollMobile: {
     padding: SPACING.screenX,
@@ -352,7 +399,7 @@ const styles = StyleSheet.create({
   formWrap: {
     width: '100%',
     maxWidth: 430,
-    gap: SPACING.base + 4,
+    gap: 14,
   },
   formWrapMobile: {
     maxWidth: 480,
@@ -364,27 +411,27 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.sm,
   },
   mobileTitle: {
-    ...withFont({ fontSize: 24, fontWeight: '800', lineHeight: 30, letterSpacing: -0.5 }),
+    ...withFont({ fontSize: 28, fontWeight: '800', lineHeight: 32, letterSpacing: -0.5 }),
     color: COLORS.textPrimary,
     marginTop: 4,
   },
   mobileSub: {
-    ...withFont({ fontSize: 12, fontWeight: '500', lineHeight: 16 }),
+    ...withFont({ fontSize: 16, fontWeight: '500', lineHeight: 20 }),
     color: COLORS.textMuted,
   },
   formHeader: {
     gap: 5,
   },
   eyebrow: {
-    ...withFont({ fontSize: 10, fontWeight: '800', lineHeight: 13, letterSpacing: 1.2 }),
+    ...withFont({ fontSize: 14, fontWeight: '800', lineHeight: 17, letterSpacing: 1.2 }),
     color: COLORS.primary,
   },
   title: {
-    ...withFont({ fontSize: 28, fontWeight: '800', lineHeight: 34, letterSpacing: -0.7 }),
+    ...withFont({ fontSize: 30, fontWeight: '800', lineHeight: 36, letterSpacing: -0.7 }),
     color: COLORS.textPrimary,
   },
   subtitle: {
-    ...withFont({ fontSize: 13, fontWeight: '400', lineHeight: 20 }),
+    ...withFont({ fontSize: 17, fontWeight: '400', lineHeight: 24 }),
     color: COLORS.textMuted,
   },
   errorBox: {
@@ -396,7 +443,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.crimsonLight,
   },
   errorText: {
-    ...withFont({ fontSize: 12.5, fontWeight: '600', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '600', lineHeight: 21 }),
     color: COLORS.crimson,
     flex: 1,
   },
@@ -414,7 +461,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.border,
   },
   dividerText: {
-    ...withFont({ fontSize: 10.5, fontWeight: '600', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '600', lineHeight: 18 }),
     color: COLORS.textMuted,
   },
   demoList: {
@@ -424,7 +471,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: SPACING.md,
-    padding: SPACING.md,
+    padding: 10,
     borderRadius: RADII.md,
     borderWidth: 1,
     borderColor: COLORS.border,
@@ -443,12 +490,19 @@ const styles = StyleSheet.create({
   demoIconLgu: {
     backgroundColor: COLORS.goldLight,
   },
+  demoIconAdmin: {
+    backgroundColor: '#eef2f8',
+  },
   demoName: {
-    ...withFont({ fontSize: 13, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 17, fontWeight: '700', lineHeight: 20 }),
     color: COLORS.textPrimary,
   },
   demoMeta: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '600', lineHeight: 17 }),
+    color: COLORS.textSecondary,
+  },
+  demoScope: {
+    ...withFont({ fontSize: 13.5, fontWeight: '500', lineHeight: 16 }),
     color: COLORS.textMuted,
   },
   roleTag: {
@@ -462,11 +516,39 @@ const styles = StyleSheet.create({
   roleTagLgu: {
     backgroundColor: COLORS.goldLight,
   },
+  roleTagAdmin: {
+    backgroundColor: '#eef2f8',
+  },
   roleText: {
-    ...withFont({ fontSize: 8.5, fontWeight: '800', lineHeight: 11, letterSpacing: 0.5 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '800', lineHeight: 15, letterSpacing: 0.5 }),
+  },
+  signupRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexWrap: 'wrap',
+    gap: SPACING.sm,
+    paddingTop: SPACING.sm,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.border,
+  },
+  signupPrompt: {
+    ...withFont({ fontSize: 16.5, fontWeight: '500', lineHeight: 21 }),
+    color: COLORS.textMuted,
+  },
+  signupLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    minHeight: 44,
+    paddingHorizontal: 8,
+  },
+  signupLinkText: {
+    ...withFont({ fontSize: 17, fontWeight: '800', lineHeight: 22 }),
+    color: COLORS.primary,
   },
   footnote: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 15 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 19 }),
     color: COLORS.textMuted,
     textAlign: 'center',
   },

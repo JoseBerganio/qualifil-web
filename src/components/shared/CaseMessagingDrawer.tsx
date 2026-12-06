@@ -108,14 +108,14 @@ export function CaseMessagingDrawer({
         <View style={[styles.panel, isMobile ? styles.panelMobile : styles.panelDesktop]}>
           <View style={styles.header}>
             <View style={styles.headerIcon}>
-              <Ionicons name="chatbubbles-outline" size={19} color={COLORS.primary} />
+              <Ionicons name="chatbubbles-outline" size={21} color={COLORS.primary} />
             </View>
             <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={styles.title}>Case messages</Text>
               <Text style={styles.subtitle}>{referenceNo}</Text>
             </View>
             <Pressable onPress={onClose} style={styles.close} accessibilityLabel="Close messages">
-              <Ionicons name="close" size={20} color={COLORS.textSecondary} />
+              <Ionicons name="close" size={22} color={COLORS.textSecondary} />
             </Pressable>
           </View>
 
@@ -142,7 +142,7 @@ export function CaseMessagingDrawer({
 
           {role === 'LGU' ? (
             <View style={styles.banner}>
-              <Ionicons name="lock-closed-outline" size={14} color={COLORS.goldDark} />
+              <Ionicons name="lock-closed-outline" size={16} color={COLORS.goldDark} />
               <Text style={styles.bannerText}>
                 Direct resident messaging is restricted to Barangay personnel.
               </Text>
@@ -187,7 +187,7 @@ export function CaseMessagingDrawer({
                 onPress={() => setBody(TEMPLATES[active][language])}
                 style={styles.templateChip}
               >
-                <Ionicons name="flash-outline" size={13} color={COLORS.primary} />
+                <Ionicons name="flash-outline" size={15} color={COLORS.primary} />
                 <Text style={styles.templateText}>Insert template</Text>
               </Pressable>
             </View>
@@ -209,7 +209,7 @@ export function CaseMessagingDrawer({
                 {sending ? (
                   <ActivityIndicator size="small" color={COLORS.white} />
                 ) : (
-                  <Ionicons name="send" size={17} color={COLORS.white} />
+                  <Ionicons name="send" size={19} color={COLORS.white} />
                 )}
               </Pressable>
             </View>
@@ -281,11 +281,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
-    ...withFont({ fontSize: 15, fontWeight: '800', lineHeight: 20 }),
+    ...withFont({ fontSize: 19, fontWeight: '800', lineHeight: 24 }),
     color: COLORS.textPrimary,
   },
   subtitle: {
-    ...withFont({ fontSize: 11.5, fontWeight: '600', lineHeight: 15 }),
+    ...withFont({ fontSize: 15.5, fontWeight: '600', lineHeight: 19 }),
     color: COLORS.textMuted,
   },
   close: {
@@ -319,7 +319,7 @@ const styles = StyleSheet.create({
     ...SHADOWS.card,
   },
   tabLabel: {
-    ...withFont({ fontSize: 11, fontWeight: '600', lineHeight: 15 }),
+    ...withFont({ fontSize: 15, fontWeight: '600', lineHeight: 19 }),
     color: COLORS.textMuted,
     flexShrink: 1,
   },
@@ -340,7 +340,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primaryLight,
   },
   tabCountText: {
-    ...withFont({ fontSize: 9.5, fontWeight: '700', lineHeight: 12 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '700', lineHeight: 16 }),
     color: COLORS.textSecondary,
   },
   tabCountTextActive: {
@@ -358,7 +358,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.goldLight,
   },
   bannerText: {
-    ...withFont({ fontSize: 11, fontWeight: '600', lineHeight: 15 }),
+    ...withFont({ fontSize: 15, fontWeight: '600', lineHeight: 19 }),
     color: COLORS.goldDark,
     flex: 1,
   },
@@ -381,15 +381,15 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   sender: {
-    ...withFont({ fontSize: 10.5, fontWeight: '700', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '700', lineHeight: 18 }),
     color: COLORS.textSecondary,
   },
   senderRole: {
-    ...withFont({ fontSize: 8.5, fontWeight: '800', lineHeight: 11, letterSpacing: 0.4 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '800', lineHeight: 15, letterSpacing: 0.4 }),
     color: COLORS.primary,
   },
   time: {
-    ...withFont({ fontSize: 9.5, fontWeight: '500', lineHeight: 12 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '500', lineHeight: 16 }),
     color: COLORS.textMuted,
   },
   bubble: {
@@ -406,11 +406,11 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 4,
   },
   bubbleText: {
-    ...withFont({ fontSize: 13, fontWeight: '500', lineHeight: 19 }),
+    ...withFont({ fontSize: 17, fontWeight: '500', lineHeight: 23 }),
     color: COLORS.textPrimary,
   },
   langTag: {
-    ...withFont({ fontSize: 8.5, fontWeight: '700', lineHeight: 11, letterSpacing: 0.5 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '700', lineHeight: 15, letterSpacing: 0.5 }),
     color: COLORS.textMuted,
   },
   composer: {
@@ -443,7 +443,7 @@ const styles = StyleSheet.create({
     ...SHADOWS.card,
   },
   langText: {
-    ...withFont({ fontSize: 9.5, fontWeight: '800', lineHeight: 12 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '800', lineHeight: 16 }),
     color: COLORS.textMuted,
   },
   langTextActive: {
@@ -459,7 +459,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primaryLight,
   },
   templateText: {
-    ...withFont({ fontSize: 10.5, fontWeight: '700', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '700', lineHeight: 18 }),
     color: COLORS.primary,
   },
   inputRow: {
@@ -468,7 +468,7 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
   },
   input: {
-    ...withFont({ fontSize: 13, fontWeight: '500', lineHeight: 19 }),
+    ...withFont({ fontSize: 17, fontWeight: '500', lineHeight: 23 }),
     flex: 1,
     minWidth: 0,
     minHeight: 44,

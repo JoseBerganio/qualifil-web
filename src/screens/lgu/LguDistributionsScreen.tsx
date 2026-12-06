@@ -175,7 +175,7 @@ export function LguDistributionsScreen() {
                 <Pressable onPress={toggleAll} style={styles.selectAll}>
                   <Ionicons
                     name={selected.length === pending.length ? 'checkbox' : 'square-outline'}
-                    size={16}
+                    size={18}
                     color={selected.length === pending.length ? COLORS.primary : COLORS.textMuted}
                   />
                   <Text style={styles.selectAllText}>Select all</Text>
@@ -185,7 +185,7 @@ export function LguDistributionsScreen() {
 
             {error ? (
               <View style={styles.errorRow}>
-                <Ionicons name="cloud-offline-outline" size={18} color={COLORS.crimson} />
+                <Ionicons name="cloud-offline-outline" size={20} color={COLORS.crimson} />
                 <Text style={styles.errorText}>{error}</Text>
                 <Button label="Retry" size="sm" variant="secondary" onPress={() => void reload()} />
               </View>
@@ -325,11 +325,11 @@ function PayoutRow({
   const amount = currency(isPending ? item.aid_amount : item.amount ?? item.aid_amount);
   const marker = isPending ? (
     <Pressable onPress={onToggle} style={styles.check} accessibilityLabel="Select beneficiary">
-      <Ionicons name={checked ? 'checkbox' : 'square-outline'} size={20} color={checked ? COLORS.primary : COLORS.borderStrong} />
+      <Ionicons name={checked ? 'checkbox' : 'square-outline'} size={22} color={checked ? COLORS.primary : COLORS.borderStrong} />
     </Pressable>
   ) : (
     <View style={styles.check}>
-      <Ionicons name="checkmark-circle" size={20} color={COLORS.success} />
+      <Ionicons name="checkmark-circle" size={22} color={COLORS.success} />
     </View>
   );
 
@@ -338,7 +338,7 @@ function PayoutRow({
       <View style={[styles.mobileCard, checked && styles.mobileCardChecked]}>
         <View style={styles.mobilePerson}>
           {marker}
-          <Avatar name={item.resident_name} size={38} tone={isPending ? 'gold' : 'primary'} />
+          <Avatar name={item.resident_name} size={41} tone={isPending ? 'gold' : 'primary'} />
           <View style={{ flex: 1, minWidth: 0 }}>
             <Text style={styles.name} numberOfLines={1}>{item.resident_name}</Text>
             <Text style={styles.meta} numberOfLines={1}>{item.reference_no} · {item.barangay_name}</Text>
@@ -360,7 +360,7 @@ function PayoutRow({
   return (
     <View style={[styles.row, !last && styles.rowBorder, checked && styles.rowChecked]}>
       {marker}
-      <Avatar name={item.resident_name} size={36} tone={isPending ? 'gold' : 'primary'} />
+      <Avatar name={item.resident_name} size={39} tone={isPending ? 'gold' : 'primary'} />
       <View style={{ flex: 1, minWidth: 0 }}>
         <Text style={styles.name} numberOfLines={1}>{item.resident_name}</Text>
         <Text style={styles.meta} numberOfLines={1}>
@@ -384,7 +384,7 @@ function PolicyItem({ icon, text }: { icon: keyof typeof Ionicons.glyphMap; text
   return (
     <View style={styles.policyRow}>
       <View style={styles.policyIcon}>
-        <Ionicons name={icon} size={15} color={COLORS.primary} />
+        <Ionicons name={icon} size={17} color={COLORS.primary} />
       </View>
       <Text style={styles.policyText}>{text}</Text>
     </View>
@@ -425,7 +425,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.surface,
   },
   segmentText: {
-    ...withFont({ fontSize: 11.5, fontWeight: '600', lineHeight: 15 }),
+    ...withFont({ fontSize: 15.5, fontWeight: '600', lineHeight: 19 }),
     color: COLORS.textMuted,
   },
   segmentTextActive: {
@@ -445,7 +445,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primaryLight,
   },
   segmentCountText: {
-    ...withFont({ fontSize: 9.5, fontWeight: '700', lineHeight: 12 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '700', lineHeight: 16 }),
     color: COLORS.textSecondary,
   },
   segmentCountTextActive: {
@@ -458,7 +458,7 @@ const styles = StyleSheet.create({
     minHeight: 36,
   },
   selectAllText: {
-    ...withFont({ fontSize: 11.5, fontWeight: '600', lineHeight: 15 }),
+    ...withFont({ fontSize: 15.5, fontWeight: '600', lineHeight: 19 }),
     color: COLORS.textSecondary,
   },
   row: {
@@ -509,15 +509,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   name: {
-    ...withFont({ fontSize: 13, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 17, fontWeight: '700', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   meta: {
-    ...withFont({ fontSize: 10, fontWeight: '500', lineHeight: 13 }),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 17 }),
     color: COLORS.textMuted,
   },
   program: {
-    ...withFont({ fontSize: 10.5, fontWeight: '600', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '600', lineHeight: 18 }),
     color: COLORS.textSecondary,
   },
   amountCol: {
@@ -525,11 +525,11 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   amount: {
-    ...withFont({ fontSize: 13, fontWeight: '800', lineHeight: 17 }),
+    ...withFont({ fontSize: 17, fontWeight: '800', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   date: {
-    ...withFont({ fontSize: 9.5, fontWeight: '500', lineHeight: 12 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '500', lineHeight: 16 }),
     color: COLORS.textMuted,
   },
   batchBox: {
@@ -547,15 +547,15 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   batchLabel: {
-    ...withFont({ fontSize: 11.5, fontWeight: '500', lineHeight: 15 }),
+    ...withFont({ fontSize: 15.5, fontWeight: '500', lineHeight: 19 }),
     color: COLORS.textMuted,
   },
   batchValue: {
-    ...withFont({ fontSize: 12.5, fontWeight: '800', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '800', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   batchHint: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 15 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 19 }),
     color: COLORS.textMuted,
     marginTop: SPACING.md,
   },
@@ -577,7 +577,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   policyText: {
-    ...withFont({ fontSize: 11.5, fontWeight: '500', lineHeight: 16 }),
+    ...withFont({ fontSize: 15.5, fontWeight: '500', lineHeight: 20 }),
     color: COLORS.textSecondary,
     flex: 1,
   },
@@ -589,7 +589,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.crimsonLight,
   },
   errorText: {
-    ...withFont({ fontSize: 12.5, fontWeight: '600', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '600', lineHeight: 21 }),
     color: COLORS.crimson,
     flex: 1,
   },

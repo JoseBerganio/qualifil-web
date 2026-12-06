@@ -16,7 +16,7 @@ export function SearchField({ value, onChangeText, placeholder = 'Search', style
   const [focused, setFocused] = useState(false);
   return (
     <View style={[styles.wrap, focused && styles.focused, style]}>
-      <Ionicons name="search" size={17} color={COLORS.textMuted} />
+      <Ionicons name="search" size={19} color={COLORS.textMuted} />
       <TextInput
         value={value}
         onChangeText={onChangeText}
@@ -31,7 +31,7 @@ export function SearchField({ value, onChangeText, placeholder = 'Search', style
       />
       {value ? (
         <Pressable onPress={() => onChangeText('')} accessibilityLabel="Clear search" style={styles.clear}>
-          <Ionicons name="close-circle" size={17} color={COLORS.textMuted} />
+          <Ionicons name="close-circle" size={19} color={COLORS.textMuted} />
         </Pressable>
       ) : null}
     </View>
@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: SPACING.sm,
-    height: 44,
+    height: 48,
     paddingHorizontal: 14,
     borderRadius: RADII.md,
     borderWidth: 1,

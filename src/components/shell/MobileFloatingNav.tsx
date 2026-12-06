@@ -17,7 +17,8 @@ export function MobileFloatingNav({ path }: { path: string }) {
   if (!user) return null;
 
   const items = navForRole(user.role);
-  const primary = user.role === 'BARANGAY' ? items.slice(0, 4) : items.slice(0, 3);
+  const primary =
+    user.role === 'ADMIN' ? items : user.role === 'BARANGAY' ? items.slice(0, 4) : items.slice(0, 3);
   const overflow = user.role === 'LGU' ? items.slice(3) : [];
   const moreActive = overflow.some((item) => isNavActive(item, path));
 
@@ -56,11 +57,11 @@ export function MobileFloatingNav({ path }: { path: string }) {
           <Pressable style={[styles.sheet, { paddingBottom: SPACING.cardPad + insets.bottom }]} onPress={(e) => e.stopPropagation()}>
             <View style={styles.handle} />
             <View style={styles.sheetUser}>
-              <Avatar name={user.full_name} size={40} tone={user.role === 'LGU' ? 'gold' : 'primary'} />
+              <Avatar name={user.full_name} size={43} tone={user.role === 'ADMIN' ? 'neutral' : user.role === 'LGU' ? 'gold' : 'primary'} />
               <View style={{ flex: 1 }}>
                 <Text style={styles.sheetName}>{user.full_name}</Text>
                 <Text style={styles.sheetMeta}>
-                  {user.role === 'BARANGAY' ? 'BARANGAY' : 'LGU'} · {user.scope_label}
+                  {user.role === 'ADMIN' ? 'ADMIN' : user.role === 'BARANGAY' ? 'BARANGAY' : 'LGU'} · {user.scope_label}
                 </Text>
               </View>
             </View>
@@ -75,10 +76,10 @@ export function MobileFloatingNav({ path }: { path: string }) {
                   style={styles.sheetItem}
                 >
                   <View style={styles.sheetIcon}>
-                    <Ionicons name={item.icon} size={19} color={COLORS.primary} />
+                    <Ionicons name={item.icon} size={21} color={COLORS.primary} />
                   </View>
                   <Text style={styles.sheetLabel}>{item.label}</Text>
-                  <Ionicons name="chevron-forward" size={16} color={COLORS.textMuted} />
+                  <Ionicons name="chevron-forward" size={18} color={COLORS.textMuted} />
                 </Pressable>
               ))}
               <Pressable
@@ -89,7 +90,7 @@ export function MobileFloatingNav({ path }: { path: string }) {
                 style={styles.sheetItem}
               >
                 <View style={[styles.sheetIcon, { backgroundColor: COLORS.crimsonLight }]}>
-                  <Ionicons name="log-out-outline" size={19} color={COLORS.crimson} />
+                  <Ionicons name="log-out-outline" size={21} color={COLORS.crimson} />
                 </View>
                 <Text style={[styles.sheetLabel, { color: COLORS.crimson }]}>Sign out</Text>
               </Pressable>
@@ -112,7 +113,7 @@ function NavPill({ item, active, onPress }: { item: NavItem; active: boolean; on
     >
       <Ionicons
         name={active ? item.iconActive : item.icon}
-        size={20}
+        size={22}
         color={active ? COLORS.primary : COLORS.textMuted}
       />
       <Text style={[styles.label, active && styles.labelActive]} numberOfLines={1}>
@@ -153,7 +154,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primaryLight,
   },
   label: {
-    ...withFont({ fontSize: 10.5, fontWeight: '600', lineHeight: 13 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '600', lineHeight: 17 }),
     color: COLORS.textMuted,
   },
   labelActive: {
@@ -190,11 +191,11 @@ const styles = StyleSheet.create({
     borderBottomColor: COLORS.border,
   },
   sheetName: {
-    ...withFont({ fontSize: 15, fontWeight: '800', lineHeight: 20 }),
+    ...withFont({ fontSize: 19, fontWeight: '800', lineHeight: 24 }),
     color: COLORS.textPrimary,
   },
   sheetMeta: {
-    ...withFont({ fontSize: 11.5, fontWeight: '600', lineHeight: 15 }),
+    ...withFont({ fontSize: 15.5, fontWeight: '600', lineHeight: 19 }),
     color: COLORS.textMuted,
   },
   sheetItem: {
@@ -213,7 +214,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   sheetLabel: {
-    ...withFont({ fontSize: 14.5, fontWeight: '700', lineHeight: 19 }),
+    ...withFont({ fontSize: 18.5, fontWeight: '700', lineHeight: 23 }),
     color: COLORS.textPrimary,
     flex: 1,
   },

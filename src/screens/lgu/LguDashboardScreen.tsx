@@ -161,7 +161,7 @@ export function LguDashboardScreen() {
                         style={styles.closingRow}
                       >
                         <View style={styles.closingIcon}>
-                          <Ionicons name="calendar-outline" size={16} color={COLORS.goldDark} />
+                          <Ionicons name="calendar-outline" size={18} color={COLORS.goldDark} />
                         </View>
                         <View style={{ flex: 1, minWidth: 0 }}>
                           <Text style={styles.closingTitle} numberOfLines={2}>
@@ -189,7 +189,7 @@ export function LguDashboardScreen() {
             <Card>
               <View style={styles.tipHeader}>
                 <View style={styles.tipIcon}>
-                  <Ionicons name="shield-checkmark-outline" size={18} color={COLORS.primary} />
+                  <Ionicons name="shield-checkmark-outline" size={20} color={COLORS.primary} />
                 </View>
                 <Text style={styles.tipTitle}>Selection guard</Text>
               </View>
@@ -247,7 +247,7 @@ function HealthTile({
   return (
     <Pressable onPress={onPress} style={styles.healthTile}>
       <View style={[styles.healthIcon, { backgroundColor: palette.bg }]}>
-        <Ionicons name={icon} size={17} color={palette.fg} />
+        <Ionicons name={icon} size={19} color={palette.fg} />
       </View>
       <Text style={styles.healthValue}>{value}</Text>
       <Text style={styles.healthLabel}>{label}</Text>
@@ -270,12 +270,12 @@ const styles = StyleSheet.create({
     gap: SPACING.md,
   },
   barangayName: {
-    ...withFont({ fontSize: 12.5, fontWeight: '600', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '600', lineHeight: 21 }),
     color: COLORS.textSecondary,
     flex: 1,
   },
   barangayCount: {
-    ...withFont({ fontSize: 12.5, fontWeight: '800', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '800', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   healthGrid: {
@@ -304,11 +304,11 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   healthValue: {
-    ...withFont({ fontSize: 20, fontWeight: '800', lineHeight: 25, letterSpacing: -0.4 }),
+    ...withFont({ fontSize: 24, fontWeight: '800', lineHeight: 27, letterSpacing: -0.4 }),
     color: COLORS.textPrimary,
   },
   healthLabel: {
-    ...withFont({ fontSize: 11, fontWeight: '600', lineHeight: 15 }),
+    ...withFont({ fontSize: 15, fontWeight: '600', lineHeight: 19 }),
     color: COLORS.textMuted,
   },
   closingRow: {
@@ -326,11 +326,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   closingTitle: {
-    ...withFont({ fontSize: 12.5, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '700', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   closingMeta: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 18 }),
     color: COLORS.textMuted,
   },
   muted: {

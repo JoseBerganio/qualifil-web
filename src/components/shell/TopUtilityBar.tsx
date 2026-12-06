@@ -21,7 +21,8 @@ export function TopUtilityBar({ path }: { path: string }) {
   if (!user) return null;
   const items = navForRole(user.role);
   const active = items.find((item) => isNavActive(item, path));
-  const workspace = user.role === 'BARANGAY' ? 'Barangay Workspace' : 'LGU Workspace';
+  const workspace =
+    user.role === 'ADMIN' ? 'Administrator Console' : user.role === 'BARANGAY' ? 'Barangay Workspace' : 'LGU Workspace';
 
   const handleReset = async () => {
     setResetting(true);
@@ -44,7 +45,7 @@ export function TopUtilityBar({ path }: { path: string }) {
     <View style={styles.bar}>
       <View style={styles.left}>
         <Text style={styles.workspace}>{workspace}</Text>
-        <Ionicons name="chevron-forward" size={12} color={COLORS.textMuted} />
+        <Ionicons name="chevron-forward" size={15} color={COLORS.textMuted} />
         <Text style={styles.current}>{active?.label ?? 'Overview'}</Text>
       </View>
       <View style={styles.right}>
@@ -58,7 +59,7 @@ export function TopUtilityBar({ path }: { path: string }) {
           accessibilityRole="button"
           accessibilityLabel="Reset demo data"
         >
-          <Ionicons name="refresh-outline" size={18} color={COLORS.textSecondary} />
+          <Ionicons name="refresh-outline" size={20} color={COLORS.textSecondary} />
         </Pressable>
         <View style={styles.divider} />
         <RoleSwitcher variant="bar" />
@@ -81,7 +82,7 @@ export function TopUtilityBar({ path }: { path: string }) {
 
 const styles = StyleSheet.create({
   bar: {
-    height: 64,
+    height: 68,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -100,11 +101,11 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   workspace: {
-    ...withFont({ fontSize: 12, fontWeight: '600', lineHeight: 16 }),
+    ...withFont({ fontSize: 16, fontWeight: '600', lineHeight: 20 }),
     color: COLORS.textMuted,
   },
   current: {
-    ...withFont({ fontSize: 12.5, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '700', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   right: {
@@ -129,12 +130,12 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.success,
   },
   liveText: {
-    ...withFont({ fontSize: 10.5, fontWeight: '700', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '700', lineHeight: 18 }),
     color: COLORS.success,
   },
   iconButton: {
-    width: 38,
-    height: 38,
+    width: 44,
+    height: 44,
     borderRadius: RADII.md,
     alignItems: 'center',
     justifyContent: 'center',

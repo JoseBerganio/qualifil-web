@@ -120,7 +120,7 @@ export function BrgyDashboardScreen() {
                       </Text>
                     </View>
                     <StatusBadge state={app.stage} size="sm" />
-                    <Ionicons name="chevron-forward" size={16} color={COLORS.textMuted} />
+                    <Ionicons name="chevron-forward" size={18} color={COLORS.textMuted} />
                   </Pressable>
                 ))}
               </View>
@@ -142,7 +142,7 @@ export function BrgyDashboardScreen() {
                 subtitle="Published programs with deadlines"
                 action={
                   <Pressable onPress={() => navigate('/brgy/applications')} accessibilityLabel="View programs">
-                    <Ionicons name="arrow-forward" size={16} color={COLORS.textMuted} />
+                    <Ionicons name="arrow-forward" size={18} color={COLORS.textMuted} />
                   </Pressable>
                 }
               />
@@ -153,7 +153,7 @@ export function BrgyDashboardScreen() {
                     return (
                       <View key={program.id} style={styles.closingRow}>
                         <View style={styles.closingIcon}>
-                          <Ionicons name="calendar-outline" size={16} color={COLORS.goldDark} />
+                          <Ionicons name="calendar-outline" size={18} color={COLORS.goldDark} />
                         </View>
                         <View style={{ flex: 1, minWidth: 0 }}>
                           <Text style={styles.closingTitle} numberOfLines={2}>
@@ -181,7 +181,7 @@ export function BrgyDashboardScreen() {
             <Card>
               <View style={styles.tipHeader}>
                 <View style={styles.tipIcon}>
-                  <Ionicons name="sparkles-outline" size={18} color={COLORS.primary} />
+                  <Ionicons name="sparkles-outline" size={20} color={COLORS.primary} />
                 </View>
                 <Text style={styles.tipTitle}>Keep the queue moving</Text>
               </View>
@@ -225,7 +225,7 @@ export function BrgyDashboardScreen() {
           }}
           style={styles.refresh}
         >
-          <Ionicons name="refresh" size={14} color={COLORS.textMuted} />
+          <Ionicons name="refresh" size={16} color={COLORS.textMuted} />
           <Text style={styles.refreshText}>Refresh dashboard</Text>
         </Pressable>
       ) : null}
@@ -257,15 +257,15 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primaryLight,
   },
   refText: {
-    ...withFont({ fontSize: 9.5, fontWeight: '800', lineHeight: 12, letterSpacing: 0.3 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '800', lineHeight: 16, letterSpacing: 0.3 }),
     color: COLORS.primary,
   },
   rowTitle: {
-    ...withFont({ fontSize: 13.5, fontWeight: '700', lineHeight: 18 }),
+    ...withFont({ fontSize: 17.5, fontWeight: '700', lineHeight: 22 }),
     color: COLORS.textPrimary,
   },
   rowMeta: {
-    ...withFont({ fontSize: 11, fontWeight: '500', lineHeight: 15 }),
+    ...withFont({ fontSize: 15, fontWeight: '500', lineHeight: 19 }),
     color: COLORS.textMuted,
   },
   closingRow: {
@@ -282,11 +282,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   closingTitle: {
-    ...withFont({ fontSize: 12.5, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '700', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   closingMeta: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 18 }),
     color: COLORS.textMuted,
   },
   mutedText: {
@@ -323,11 +323,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   progressLabel: {
-    ...withFont({ fontSize: 11, fontWeight: '600', lineHeight: 15 }),
+    ...withFont({ fontSize: 15, fontWeight: '600', lineHeight: 19 }),
     color: COLORS.textSecondary,
   },
   progressValue: {
-    ...withFont({ fontSize: 11, fontWeight: '800', lineHeight: 15 }),
+    ...withFont({ fontSize: 15, fontWeight: '800', lineHeight: 19 }),
     color: COLORS.textPrimary,
   },
   refresh: {
@@ -338,7 +338,7 @@ const styles = StyleSheet.create({
     paddingVertical: SPACING.md,
   },
   refreshText: {
-    ...withFont({ fontSize: 11.5, fontWeight: '600', lineHeight: 15 }),
+    ...withFont({ fontSize: 15.5, fontWeight: '600', lineHeight: 19 }),
     color: COLORS.textMuted,
   },
 });

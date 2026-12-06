@@ -83,7 +83,8 @@ export function LguApplicantsScreen() {
     {
       key: 'ref',
       label: 'Reference',
-      flex: 0.85,
+      flex: 0.8,
+      minWidth: 122,
       render: (app) => (
         <View style={{ gap: 3, width: '100%' }}>
           <Text style={styles.refText}>{app.reference_no}</Text>
@@ -93,40 +94,29 @@ export function LguApplicantsScreen() {
     },
     {
       key: 'resident',
-      label: 'Applicant',
-      flex: 1.2,
+      label: 'Applicant / program',
+      flex: 2.1,
       render: (app) => (
         <View style={styles.personCell}>
-          <Avatar name={app.resident.full_name} size={32} tone={app.stage === 'LGU_SELECTED' ? 'gold' : 'primary'} />
+          <Avatar name={app.resident.full_name} size={35} tone={app.stage === 'LGU_SELECTED' ? 'gold' : 'primary'} />
           <View style={{ flex: 1, minWidth: 0 }}>
             <Text style={styles.name} numberOfLines={1}>{app.resident.full_name}</Text>
-            <Text style={styles.meta} numberOfLines={1}>{app.barangay_name}</Text>
+            <Text style={styles.meta} numberOfLines={1}>{app.program.title}</Text>
           </View>
-        </View>
-      ),
-    },
-    {
-      key: 'program',
-      label: 'Program',
-      flex: 1.3,
-      render: (app) => (
-        <View style={{ minWidth: 0, width: '100%' }}>
-          <Text style={styles.name} numberOfLines={1}>{app.program.title}</Text>
-          <Text style={styles.meta} numberOfLines={1}>{app.program.category}</Text>
         </View>
       ),
     },
     {
       key: 'guard',
       label: 'Selection guard',
-      flex: 1.2,
+      flex: 1.35,
       render: (app) => {
         const state = readiness(app);
         return (
           <View style={styles.guardCell}>
             <Ionicons
               name={state.ready ? 'lock-open-outline' : 'lock-closed-outline'}
-              size={14}
+              size={16}
               color={state.ready ? COLORS.success : COLORS.textMuted}
             />
             <Text style={[styles.meta, styles.guardText, state.ready && { color: COLORS.success, fontWeight: '600' }]} numberOfLines={2}>
@@ -137,20 +127,17 @@ export function LguApplicantsScreen() {
       },
     },
     {
-      key: 'docs',
-      label: 'Docs',
-      flex: 0.4,
-      render: (app) => (
-        <Text style={[styles.cellText, app.document_counts.escalated ? { color: COLORS.crimson } : null]}>
-          {app.document_counts.verified}/{app.document_counts.total}
-        </Text>
-      ),
-    },
-    {
       key: 'status',
       label: 'Stage',
-      flex: 1,
-      render: (app) => <StatusBadge state={app.stage} size="sm" />,
+      flex: 0.95,
+      render: (app) => (
+        <View style={{ gap: 4, width: '100%' }}>
+          <StatusBadge state={app.stage} size="sm" />
+          <Text style={[styles.meta, app.document_counts.escalated ? { color: COLORS.crimson } : null]}>
+            {app.document_counts.verified}/{app.document_counts.total} docs
+          </Text>
+        </View>
+      ),
     },
     {
       key: 'action',
@@ -194,7 +181,7 @@ export function LguApplicantsScreen() {
             onPress={() => setEscalatedOnly((value) => !value)}
             style={[styles.flagToggle, escalatedOnly && styles.flagToggleActive]}
           >
-            <Ionicons name="arrow-up-circle-outline" size={15} color={escalatedOnly ? COLORS.white : COLORS.goldDark} />
+            <Ionicons name="arrow-up-circle-outline" size={17} color={escalatedOnly ? COLORS.white : COLORS.goldDark} />
             <Text style={[styles.flagText, escalatedOnly && { color: COLORS.white }]}>Escalated {escalatedCount ? `(${escalatedCount})` : ''}</Text>
           </Pressable>
         </View>
@@ -203,7 +190,7 @@ export function LguApplicantsScreen() {
 
       {error ? (
         <Card style={styles.errorCard}>
-          <Ionicons name="cloud-offline-outline" size={18} color={COLORS.crimson} />
+          <Ionicons name="cloud-offline-outline" size={20} color={COLORS.crimson} />
           <Text style={styles.errorText}>{error}</Text>
           <Button label="Retry" size="sm" variant="secondary" onPress={() => void reload()} />
         </Card>
@@ -230,7 +217,7 @@ export function LguApplicantsScreen() {
                   <StatusBadge state={app.stage} size="sm" />
                 </View>
                 <View style={styles.personCell}>
-                  <Avatar name={app.resident.full_name} size={40} tone={app.stage === 'LGU_SELECTED' ? 'gold' : 'primary'} />
+                  <Avatar name={app.resident.full_name} size={43} tone={app.stage === 'LGU_SELECTED' ? 'gold' : 'primary'} />
                   <View style={{ flex: 1, minWidth: 0 }}>
                     <Text style={styles.mobileName} numberOfLines={1}>{app.resident.full_name}</Text>
                     <Text style={styles.meta} numberOfLines={1}>{app.barangay_name}</Text>
@@ -240,7 +227,7 @@ export function LguApplicantsScreen() {
                 <View style={[styles.guardBox, state.ready && styles.guardBoxReady]}>
                   <Ionicons
                     name={state.ready ? 'lock-open-outline' : 'lock-closed-outline'}
-                    size={14}
+                    size={16}
                     color={state.ready ? COLORS.success : COLORS.textMuted}
                   />
                   <Text style={[styles.guardText, state.ready && { color: COLORS.success }]}>{state.reason}</Text>
@@ -251,7 +238,7 @@ export function LguApplicantsScreen() {
                   </Text>
                   <View style={styles.openRow}>
                     <Text style={styles.openText}>Evaluate</Text>
-                    <Ionicons name="arrow-forward" size={14} color={COLORS.primary} />
+                    <Ionicons name="arrow-forward" size={16} color={COLORS.primary} />
                   </View>
                 </View>
               </Pressable>
@@ -292,11 +279,11 @@ const styles = StyleSheet.create({
     borderColor: COLORS.goldDark,
   },
   flagText: {
-    ...withFont({ fontSize: 12, fontWeight: '700', lineHeight: 16 }),
+    ...withFont({ fontSize: 16, fontWeight: '700', lineHeight: 20 }),
     color: COLORS.goldDark,
   },
   refText: {
-    ...withFont({ fontSize: 11, fontWeight: '800', lineHeight: 14, letterSpacing: 0.2 }),
+    ...withFont({ fontSize: 15, fontWeight: '800', lineHeight: 18, letterSpacing: 0.2 }),
     color: COLORS.primary,
   },
   personCell: {
@@ -307,15 +294,15 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   name: {
-    ...withFont({ fontSize: 12.5, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '700', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   cellText: {
-    ...withFont({ fontSize: 12, fontWeight: '700', lineHeight: 16 }),
+    ...withFont({ fontSize: 16, fontWeight: '700', lineHeight: 20 }),
     color: COLORS.textPrimary,
   },
   meta: {
-    ...withFont({ fontSize: 10, fontWeight: '500', lineHeight: 13 }),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 17 }),
     color: COLORS.textMuted,
   },
   guardCell: {
@@ -332,7 +319,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.crimsonLight,
   },
   errorText: {
-    ...withFont({ fontSize: 12.5, fontWeight: '600', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '600', lineHeight: 21 }),
     color: COLORS.crimson,
     flex: 1,
   },
@@ -350,11 +337,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   mobileName: {
-    ...withFont({ fontSize: 15, fontWeight: '800', lineHeight: 20 }),
+    ...withFont({ fontSize: 19, fontWeight: '800', lineHeight: 24 }),
     color: COLORS.textPrimary,
   },
   mobileProgram: {
-    ...withFont({ fontSize: 12, fontWeight: '500', lineHeight: 17 }),
+    ...withFont({ fontSize: 16, fontWeight: '500', lineHeight: 21 }),
     color: COLORS.textSecondary,
   },
   guardBox: {
@@ -370,7 +357,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.successLight,
   },
   guardText: {
-    ...withFont({ fontSize: 10.5, fontWeight: '600', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '600', lineHeight: 18 }),
     color: COLORS.textSecondary,
     flex: 1,
     minWidth: 0,
@@ -389,7 +376,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   openText: {
-    ...withFont({ fontSize: 12, fontWeight: '700', lineHeight: 16 }),
+    ...withFont({ fontSize: 16, fontWeight: '700', lineHeight: 20 }),
     color: COLORS.primary,
   },
 });

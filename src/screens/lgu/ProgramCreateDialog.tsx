@@ -60,14 +60,14 @@ export function ProgramCreateDialog({ visible, loading, onCancel, onSubmit }: Pr
         <Pressable style={styles.dialog} onPress={(event) => event.stopPropagation()}>
           <View style={styles.header}>
             <View style={styles.iconWrap}>
-              <Ionicons name="add-circle-outline" size={22} color={COLORS.primary} />
+              <Ionicons name="add-circle-outline" size={25} color={COLORS.primary} />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.title}>New program</Text>
               <Text style={styles.subtitle}>Start with the essentials — you can add rules and documents next.</Text>
             </View>
             <Pressable onPress={onCancel} style={styles.close} accessibilityLabel="Close">
-              <Ionicons name="close" size={19} color={COLORS.textSecondary} />
+              <Ionicons name="close" size={21} color={COLORS.textSecondary} />
             </Pressable>
           </View>
 

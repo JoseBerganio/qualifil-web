@@ -11,22 +11,25 @@ export function MobileTopHeader() {
   const { user, logout } = useAuth();
   if (!user) return null;
   const isLgu = user.role === 'LGU';
+  const isAdmin = user.role === 'ADMIN';
 
   return (
     <View style={styles.header}>
       <View style={styles.left}>
-        <LogoCircle size={34} />
+        <LogoCircle size={37} />
         <View style={{ flex: 1, minWidth: 0 }}>
-          <Text style={styles.eyebrow}>{isLgu ? 'LGU WORKSPACE' : 'BARANGAY WORKSPACE'}</Text>
           <Text style={styles.scope} numberOfLines={1}>
-            {user.scope_label}
+            {isAdmin ? 'System Console' : user.scope_label}
+          </Text>
+          <Text style={styles.eyebrow} numberOfLines={1}>
+            {isAdmin ? 'System Administration' : isLgu ? 'LGU Workspace' : 'Barangay Workspace'}
           </Text>
         </View>
       </View>
       <View style={styles.right}>
         <RoleSwitcher variant="compact" />
         <Pressable onPress={logout} style={styles.logout} accessibilityLabel="Sign out">
-          <Ionicons name="log-out-outline" size={18} color={COLORS.textSecondary} />
+          <Ionicons name="log-out-outline" size={20} color={COLORS.textSecondary} />
         </Pressable>
       </View>
     </View>
@@ -35,7 +38,7 @@ export function MobileTopHeader() {
 
 const styles = StyleSheet.create({
   header: {
-    height: 58,
+    height: 64,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -54,11 +57,11 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   eyebrow: {
-    ...withFont({ fontSize: 8.5, fontWeight: '800', lineHeight: 11, letterSpacing: 0.7 }),
+    ...withFont({ fontSize: 12.5, fontWeight: '700', lineHeight: 15, letterSpacing: 0.4 }),
     color: COLORS.textMuted,
   },
   scope: {
-    ...withFont({ fontSize: 13, fontWeight: '800', lineHeight: 17, letterSpacing: -0.2 }),
+    ...withFont({ fontSize: 17, fontWeight: '800', lineHeight: 21, letterSpacing: -0.2 }),
     color: COLORS.textPrimary,
   },
   right: {
@@ -68,8 +71,8 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
   logout: {
-    width: 38,
-    height: 38,
+    width: 44,
+    height: 44,
     borderRadius: RADII.md,
     alignItems: 'center',
     justifyContent: 'center',

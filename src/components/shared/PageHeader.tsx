@@ -21,7 +21,7 @@ export function PageHeader({ title, subtitle, eyebrow, actions, onBack, backLabe
     <View style={[styles.wrap, style]}>
       {onBack ? (
         <Pressable onPress={onBack} style={styles.back} accessibilityRole="button" accessibilityLabel={backLabel}>
-          <Ionicons name="arrow-back" size={16} color={COLORS.textSecondary} />
+          <Ionicons name="arrow-back" size={18} color={COLORS.textSecondary} />
           <Text style={styles.backText}>{backLabel}</Text>
         </Pressable>
       ) : null}

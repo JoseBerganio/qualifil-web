@@ -70,7 +70,7 @@ export function InfoRow({
   return (
     <View style={[styles.infoRow, stacked && styles.infoRowStacked, style]}>
       <View style={[styles.infoLabelWrap, stacked && styles.infoLabelWrapStacked]}>
-        {icon ? <Ionicons name={icon} size={14} color={COLORS.textMuted} /> : null}
+        {icon ? <Ionicons name={icon} size={16} color={COLORS.textMuted} /> : null}
         <Text style={styles.infoLabel}>{label}</Text>
       </View>
       {typeof value === 'string' || typeof value === 'number' ? (
@@ -101,7 +101,7 @@ export function InlineLink({
   return (
     <Pressable onPress={onPress} style={styles.link} accessibilityRole="link">
       <Text style={[styles.linkText, tone === 'muted' && { color: COLORS.textSecondary }]}>{label}</Text>
-      <Ionicons name={icon} size={14} color={tone === 'muted' ? COLORS.textSecondary : COLORS.primary} />
+      <Ionicons name={icon} size={16} color={tone === 'muted' ? COLORS.textSecondary : COLORS.primary} />
     </Pressable>
   );
 }
@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
     minHeight: 32,
   },
   linkText: {
-    ...withFont({ fontSize: 13, fontWeight: '700', lineHeight: 18 }),
+    ...withFont({ fontSize: 17, fontWeight: '700', lineHeight: 22 }),
     color: COLORS.primary,
   },
 });

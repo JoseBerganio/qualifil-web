@@ -32,7 +32,7 @@ export function StatusBadge({ state, label, size = 'md', showDot = true, style }
       <Text
         style={[
           styles.label,
-          { color: tone.fg, fontSize: small ? 11 : 12, lineHeight: small ? 14 : 16 },
+          { color: tone.fg, fontSize: small ? 13 : 14, lineHeight: small ? 17 : 18 },
         ]}
         numberOfLines={1}
       >
