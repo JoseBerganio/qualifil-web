@@ -11,7 +11,11 @@ import { AuthProvider, useAuth } from './src/context/AuthContext';
 import { ToastProvider } from './src/context/ToastContext';
 import { useRouter, matchRoute, RouterProvider } from './src/lib/router';
 import { COLORS, RADII, SPACING, TYPOGRAPHY, withFont } from './src/theme/tokens';
+import type { StaffRole } from './src/types/auth';
 
+import { AdminDashboardScreen } from './src/screens/admin/AdminDashboardScreen';
+import { AdminPersonnelScreen } from './src/screens/admin/AdminPersonnelScreen';
+import { AdminSettingsScreen } from './src/screens/admin/AdminSettingsScreen';
 import { BrgyApplicationReviewScreen } from './src/screens/barangay/BrgyApplicationReviewScreen';
 import { BrgyApplicationsScreen } from './src/screens/barangay/BrgyApplicationsScreen';
 import { BrgyDashboardScreen } from './src/screens/barangay/BrgyDashboardScreen';
@@ -25,8 +29,15 @@ import { LguDashboardScreen } from './src/screens/lgu/LguDashboardScreen';
 import { LguDistributionsScreen } from './src/screens/lgu/LguDistributionsScreen';
 import { LguProgramEditorScreen } from './src/screens/lgu/LguProgramEditorScreen';
 import { LguProgramsScreen } from './src/screens/lgu/LguProgramsScreen';
+import { SignUpScreen } from './src/screens/shared/SignUpScreen';
 import { StaffLoginScreen } from './src/screens/shared/StaffLoginScreen';
 import { UnauthorizedScreen } from './src/screens/shared/UnauthorizedScreen';
+
+const HOME_BY_ROLE: Record<StaffRole, string> = {
+  ADMIN: '/admin/dashboard',
+  BARANGAY: '/brgy/dashboard',
+  LGU: '/lgu/dashboard',
+};
 
 export default function App() {
   return (
@@ -50,11 +61,11 @@ function Root() {
   useEffect(() => {
     if (booting) return;
     if (!user) {
-      if (path !== '/login' && path !== '/403') navigate('/login', { replace: true });
+      if (path !== '/login' && path !== '/signup' && path !== '/403') navigate('/login', { replace: true });
       return;
     }
-    if (path === '/' || path === '' || path === '/login') {
-      navigate(user.role === 'BARANGAY' ? '/brgy/dashboard' : '/lgu/dashboard', { replace: true });
+    if (path === '/' || path === '' || path === '/login' || path === '/signup') {
+      navigate(HOME_BY_ROLE[user.role], { replace: true });
     }
   }, [booting, user, path, navigate]);
 
@@ -69,19 +80,24 @@ function Root() {
 
   if (!user) {
     if (path === '/403') return <UnauthorizedScreen />;
+    if (path === '/signup') return <SignUpScreen />;
     return <StaffLoginScreen />;
   }
 
   const onBrgyRoute = path.startsWith('/brgy');
   const onLguRoute = path.startsWith('/lgu');
-  const roleMismatch = (onBrgyRoute && user.role !== 'BARANGAY') || (onLguRoute && user.role !== 'LGU');
+  const onAdminRoute = path.startsWith('/admin');
+  const roleMismatch =
+    (onBrgyRoute && user.role !== 'BARANGAY') ||
+    (onLguRoute && user.role !== 'LGU') ||
+    (onAdminRoute && user.role !== 'ADMIN');
 
   if (roleMismatch || path === '/403') {
     return <UnauthorizedScreen />;
   }
 
-  if (!onBrgyRoute && !onLguRoute) {
-    if (path === '/' || path === '' || path === '/login') {
+  if (!onBrgyRoute && !onLguRoute && !onAdminRoute) {
+    if (path === '/' || path === '' || path === '/login' || path === '/signup') {
       return (
         <View style={styles.loadingRoot}>
           <ActivityIndicator size="large" color={COLORS.primary} />
@@ -130,6 +146,12 @@ function ScreenRouter({ path }: { path: string }) {
       return <LguDistributionsScreen />;
     case '/lgu/audit':
       return <LguAuditLogScreen />;
+    case '/admin/dashboard':
+      return <AdminDashboardScreen />;
+    case '/admin/personnel':
+      return <AdminPersonnelScreen />;
+    case '/admin/settings':
+      return <AdminSettingsScreen />;
     default:
       return <NotFoundScreen />;
   }
@@ -138,7 +160,7 @@ function ScreenRouter({ path }: { path: string }) {
 function NotFoundScreen() {
   const { user } = useAuth();
   const { navigate } = useRouter();
-  const home = user?.role === 'LGU' ? '/lgu/dashboard' : '/brgy/dashboard';
+  const home = user ? HOME_BY_ROLE[user.role] : '/login';
 
   return (
     <View style={styles.notFoundRoot}>

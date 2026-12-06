@@ -100,7 +100,7 @@ export function DocumentOcrInspector({
         <View style={[styles.shell, isMobile ? styles.shellMobile : styles.shellDesktop]}>
           <View style={styles.header}>
             <View style={styles.headerIcon}>
-              <Ionicons name="scan-outline" size={19} color={COLORS.primary} />
+              <Ionicons name="scan-outline" size={21} color={COLORS.primary} />
             </View>
             <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={styles.title} numberOfLines={1}>
@@ -112,7 +112,7 @@ export function DocumentOcrInspector({
             </View>
             <StatusBadge state={document.status} size="sm" />
             <Pressable onPress={onClose} style={styles.close} accessibilityLabel="Close inspector">
-              <Ionicons name="close" size={20} color={COLORS.textSecondary} />
+              <Ionicons name="close" size={22} color={COLORS.textSecondary} />
             </Pressable>
           </View>
 
@@ -138,7 +138,7 @@ export function DocumentOcrInspector({
                     <View style={styles.paperTop}>
                       <View style={styles.paperSeal}>
                         <Text style={styles.paperSealText}>REPUBLIC OF THE PHILIPPINES</Text>
-                        <Text style={styles.paperSealSub}>City of Iloilo</Text>
+                        <Text style={styles.paperSealSub}>City of Silay</Text>
                       </View>
                       <Text style={styles.paperDocType}>{document.document_type.toUpperCase()}</Text>
                     </View>
@@ -157,7 +157,7 @@ export function DocumentOcrInspector({
                       </View>
                     </View>
                     <View style={styles.scanHint}>
-                      <Ionicons name="information-circle-outline" size={13} color={COLORS.textMuted} />
+                      <Ionicons name="information-circle-outline" size={15} color={COLORS.textMuted} />
                       <Text style={styles.scanHintText}>Demo scan preview — seeded document image placeholder.</Text>
                     </View>
                   </View>
@@ -182,7 +182,7 @@ export function DocumentOcrInspector({
                     <View style={[styles.discrepancyPill, discrepancies ? styles.discrepancyPillAlert : null]}>
                       <Ionicons
                         name={discrepancies ? 'alert-circle' : 'checkmark-circle'}
-                        size={14}
+                        size={16}
                         color={discrepancies ? COLORS.crimson : COLORS.success}
                       />
                       <Text style={[styles.discrepancyText, { color: discrepancies ? COLORS.crimson : COLORS.success }]}>
@@ -207,7 +207,7 @@ export function DocumentOcrInspector({
                         <View style={[styles.matchPill, { backgroundColor: field.match ? COLORS.successLight : COLORS.crimsonLight }]}>
                           <Ionicons
                             name={field.match ? 'checkmark' : 'close'}
-                            size={12}
+                            size={15}
                             color={field.match ? COLORS.success : COLORS.crimson}
                           />
                           <Text style={[styles.matchText, { color: field.match ? COLORS.success : COLORS.crimson }]}>
@@ -293,7 +293,7 @@ export function DocumentOcrInspector({
               <View style={styles.noAction}>
                 <Ionicons
                   name={document.status === 'ESCALATED' ? 'time-outline' : 'shield-checkmark-outline'}
-                  size={16}
+                  size={18}
                   color={document.status === 'ESCALATED' ? COLORS.goldDark : COLORS.success}
                 />
                 <Text style={styles.noActionText}>
@@ -315,7 +315,7 @@ export function DocumentOcrInspector({
 function SegmentButton({ label, active, onPress, icon }: { label: string; active: boolean; onPress: () => void; icon: keyof typeof Ionicons.glyphMap }) {
   return (
     <Pressable onPress={onPress} style={[styles.segmentButton, active && styles.segmentButtonActive]}>
-      <Ionicons name={icon} size={15} color={active ? COLORS.primary : COLORS.textMuted} />
+      <Ionicons name={icon} size={17} color={active ? COLORS.primary : COLORS.textMuted} />
       <Text style={[styles.segmentLabel, active && styles.segmentLabelActive]}>{label}</Text>
     </Pressable>
   );
@@ -358,7 +358,7 @@ function CompareRow({
         </View>
         <Ionicons
           name={match === false ? 'alert-circle' : 'checkmark-circle'}
-          size={16}
+          size={18}
           color={match === false ? COLORS.crimson : COLORS.success}
         />
       </View>
@@ -410,11 +410,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
-    ...withFont({ fontSize: 15, fontWeight: '800', lineHeight: 20 }),
+    ...withFont({ fontSize: 19, fontWeight: '800', lineHeight: 24 }),
     color: COLORS.textPrimary,
   },
   subtitle: {
-    ...withFont({ fontSize: 11.5, fontWeight: '500', lineHeight: 15 }),
+    ...withFont({ fontSize: 15.5, fontWeight: '500', lineHeight: 19 }),
     color: COLORS.textMuted,
   },
   close: {
@@ -447,7 +447,7 @@ const styles = StyleSheet.create({
     ...SHADOWS.card,
   },
   segmentLabel: {
-    ...withFont({ fontSize: 12, fontWeight: '600', lineHeight: 16 }),
+    ...withFont({ fontSize: 16, fontWeight: '600', lineHeight: 20 }),
     color: COLORS.textMuted,
   },
   segmentLabelActive: {
@@ -482,7 +482,7 @@ const styles = StyleSheet.create({
     borderBottomColor: COLORS.border,
   },
   paneLabel: {
-    ...withFont({ fontSize: 9.5, fontWeight: '800', lineHeight: 13, letterSpacing: 0.8 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '800', lineHeight: 17, letterSpacing: 0.8 }),
     color: COLORS.textMuted,
   },
   zoomRow: {
@@ -502,7 +502,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.primary,
   },
   zoomText: {
-    ...withFont({ fontSize: 10.5, fontWeight: '700', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '700', lineHeight: 18 }),
     color: COLORS.textSecondary,
   },
   zoomTextActive: {
@@ -538,15 +538,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   paperSealText: {
-    ...withFont({ fontSize: 7.5, fontWeight: '700', letterSpacing: 0.6, lineHeight: 10 }),
+    ...withFont({ fontSize: 12.5, fontWeight: '700', letterSpacing: 0.6, lineHeight: 14 }),
     color: COLORS.textMuted,
   },
   paperSealSub: {
-    ...withFont({ fontSize: 8, fontWeight: '600', lineHeight: 11 }),
+    ...withFont({ fontSize: 13, fontWeight: '600', lineHeight: 15 }),
     color: COLORS.textMuted,
   },
   paperDocType: {
-    ...withFont({ fontSize: 11, fontWeight: '800', letterSpacing: 1, lineHeight: 15 }),
+    ...withFont({ fontSize: 15, fontWeight: '800', letterSpacing: 1, lineHeight: 19 }),
     color: COLORS.textPrimary,
     marginTop: 4,
   },
@@ -554,12 +554,12 @@ const styles = StyleSheet.create({
     gap: 7,
   },
   paperName: {
-    ...withFont({ fontSize: 14, fontWeight: '800', lineHeight: 18, letterSpacing: 0.4 }),
+    ...withFont({ fontSize: 18, fontWeight: '800', lineHeight: 22, letterSpacing: 0.4 }),
     color: COLORS.textPrimary,
     marginBottom: 2,
   },
   paperLine: {
-    ...withFont({ fontSize: 10, fontWeight: '500', lineHeight: 14 }),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 18 }),
     color: COLORS.textSecondary,
   },
   paperRule: {
@@ -580,11 +580,11 @@ const styles = StyleSheet.create({
     opacity: 0.85,
   },
   stampText: {
-    ...withFont({ fontSize: 8, fontWeight: '800', letterSpacing: 0.6, lineHeight: 11 }),
+    ...withFont({ fontSize: 13, fontWeight: '800', letterSpacing: 0.6, lineHeight: 15 }),
     color: COLORS.primary,
   },
   stampDate: {
-    ...withFont({ fontSize: 7, fontWeight: '600', lineHeight: 10 }),
+    ...withFont({ fontSize: 12, fontWeight: '600', lineHeight: 14 }),
     color: COLORS.primary,
     textAlign: 'center',
   },
@@ -595,7 +595,7 @@ const styles = StyleSheet.create({
     marginTop: SPACING.xs,
   },
   scanHintText: {
-    ...withFont({ fontSize: 9.5, fontWeight: '500', lineHeight: 13 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '500', lineHeight: 17 }),
     color: COLORS.textMuted,
   },
   ocrScroll: {
@@ -619,10 +619,10 @@ const styles = StyleSheet.create({
     marginVertical: 2,
   },
   confidenceValue: {
-    ...withFont({ fontSize: 24, fontWeight: '800', lineHeight: 30, letterSpacing: -0.5 }),
+    ...withFont({ fontSize: 28, fontWeight: '800', lineHeight: 32, letterSpacing: -0.5 }),
   },
   confidenceHint: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 18 }),
     color: COLORS.textMuted,
   },
   discrepancyPill: {
@@ -639,10 +639,10 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.crimsonLight,
   },
   discrepancyText: {
-    ...withFont({ fontSize: 10, fontWeight: '700', lineHeight: 13 }),
+    ...withFont({ fontSize: 14, fontWeight: '700', lineHeight: 17 }),
   },
   blockLabel: {
-    ...withFont({ fontSize: 9.5, fontWeight: '800', lineHeight: 13, letterSpacing: 0.8 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '800', lineHeight: 17, letterSpacing: 0.8 }),
     color: COLORS.textMuted,
     marginTop: 2,
   },
@@ -666,11 +666,11 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.crimsonLight,
   },
   fieldKey: {
-    ...withFont({ fontSize: 10, fontWeight: '700', lineHeight: 13, letterSpacing: 0.3 }),
+    ...withFont({ fontSize: 14, fontWeight: '700', lineHeight: 17, letterSpacing: 0.3 }),
     color: COLORS.textMuted,
   },
   fieldValue: {
-    ...withFont({ fontSize: 13, fontWeight: '600', lineHeight: 18 }),
+    ...withFont({ fontSize: 17, fontWeight: '600', lineHeight: 22 }),
     color: COLORS.textPrimary,
   },
   matchPill: {
@@ -682,7 +682,7 @@ const styles = StyleSheet.create({
     borderRadius: RADII.pill,
   },
   matchText: {
-    ...withFont({ fontSize: 9.5, fontWeight: '700', lineHeight: 12 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '700', lineHeight: 16 }),
   },
   compareCard: {
     borderRadius: RADII.md,
@@ -700,7 +700,7 @@ const styles = StyleSheet.create({
     borderBottomColor: COLORS.border,
   },
   compareLabel: {
-    ...withFont({ fontSize: 10, fontWeight: '700', lineHeight: 13, letterSpacing: 0.3 }),
+    ...withFont({ fontSize: 14, fontWeight: '700', lineHeight: 17, letterSpacing: 0.3 }),
     color: COLORS.textMuted,
   },
   compareCols: {
@@ -709,11 +709,11 @@ const styles = StyleSheet.create({
     gap: SPACING.md,
   },
   compareColLabel: {
-    ...withFont({ fontSize: 8, fontWeight: '800', lineHeight: 11, letterSpacing: 0.6 }),
+    ...withFont({ fontSize: 13, fontWeight: '800', lineHeight: 15, letterSpacing: 0.6 }),
     color: COLORS.textMuted,
   },
   compareValue: {
-    ...withFont({ fontSize: 11.5, fontWeight: '600', lineHeight: 15 }),
+    ...withFont({ fontSize: 15.5, fontWeight: '600', lineHeight: 19 }),
     color: COLORS.textPrimary,
   },
   remarkCard: {
@@ -723,15 +723,15 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   remarkLabel: {
-    ...withFont({ fontSize: 9.5, fontWeight: '800', lineHeight: 13, letterSpacing: 0.8 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '800', lineHeight: 17, letterSpacing: 0.8 }),
     color: COLORS.goldDark,
   },
   remarkText: {
-    ...withFont({ fontSize: 12.5, fontWeight: '500', lineHeight: 18 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '500', lineHeight: 22 }),
     color: COLORS.textPrimary,
   },
   remarkMeta: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 18 }),
     color: COLORS.goldDark,
   },
   footer: {
@@ -751,7 +751,7 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
   },
   remarkInput: {
-    ...withFont({ fontSize: 13, fontWeight: '500', lineHeight: 19 }),
+    ...withFont({ fontSize: 17, fontWeight: '500', lineHeight: 23 }),
     minWidth: 0,
     minHeight: 64,
     borderRadius: RADII.md,
@@ -773,7 +773,7 @@ const styles = StyleSheet.create({
     gap: 7,
   },
   noActionText: {
-    ...withFont({ fontSize: 12, fontWeight: '600', lineHeight: 17 }),
+    ...withFont({ fontSize: 16, fontWeight: '600', lineHeight: 21 }),
     color: COLORS.textSecondary,
     flex: 1,
   },

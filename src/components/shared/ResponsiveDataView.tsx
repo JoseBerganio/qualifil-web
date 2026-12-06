@@ -159,8 +159,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: SPACING.md,
     paddingHorizontal: SPACING.cardPad,
-    paddingVertical: 14,
-    minHeight: 64,
+    paddingVertical: 16,
+    minHeight: 72,
     backgroundColor: COLORS.surface,
   },
   rowBorder: {

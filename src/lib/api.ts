@@ -1,4 +1,4 @@
-import type { StaffUser } from '../types/auth';
+import type { StaffAccount, StaffRequest, StaffUser } from '../types/auth';
 import type {
   Application,
   ApplicationDocument,
@@ -130,6 +130,54 @@ export const api = {
       body: { user_id: userId },
     }),
   staffAccounts: () => request<{ accounts: StaffUser[] }>('/staff/accounts'),
+  signup: (payload: {
+    full_name: string;
+    email: string;
+    password: string;
+    role: 'BARANGAY' | 'LGU';
+    position?: string;
+    note?: string;
+  }) =>
+    request<{ request: StaffRequest; message: string }>('/auth/signup', {
+      method: 'POST',
+      body: payload,
+      token: null,
+    }),
+
+  // Administrator console
+  adminPersonnel: () =>
+    request<{
+      personnel: StaffAccount[];
+      requests: StaffRequest[];
+      counts: {
+        admin: number;
+        barangay: number;
+        lgu: number;
+        inactive: number;
+        pending_requests: number;
+      };
+    }>('/admin/personnel'),
+  setStaffStatus: (staffId: string, isActive: boolean) =>
+    request<{ staff: StaffAccount }>(`/admin/personnel/${staffId}/status`, {
+      method: 'POST',
+      body: { is_active: isActive },
+    }),
+  approveStaffRequest: (requestId: string, remark?: string) =>
+    request<{ staff: StaffAccount }>(`/admin/requests/${requestId}/approve`, {
+      method: 'POST',
+      body: { remark },
+    }),
+  rejectStaffRequest: (requestId: string, remark?: string) =>
+    request<{ ok: boolean; status: string }>(`/admin/requests/${requestId}/reject`, {
+      method: 'POST',
+      body: { remark },
+    }),
+  adminSettings: () => request<{ settings: Record<string, string> }>('/admin/settings'),
+  updateAdminSettings: (settings: Record<string, string>) =>
+    request<{ settings: Record<string, string> }>('/admin/settings', {
+      method: 'PUT',
+      body: settings,
+    }),
 
   // Dashboard
   dashboard: () => request<DashboardSummary>('/dashboard/summary'),

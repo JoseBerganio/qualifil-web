@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     borderRadius: RADII.pill,
   },
   text: {
-    ...withFont({ fontSize: 14, fontWeight: '800', color: COLORS.white }),
+    ...withFont({ fontSize: 18, fontWeight: '800', color: COLORS.white }),
     includeFontPadding: false,
   },
 });

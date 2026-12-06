@@ -51,7 +51,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       {toast ? (
         <View pointerEvents="none" style={styles.wrap}>
           <View style={[styles.toast, { backgroundColor: tone.bg }]}>
-            <Ionicons name={tone.icon} size={18} color={tone.fg} />
+            <Ionicons name={tone.icon} size={20} color={tone.fg} />
             <Text style={[styles.text, { color: tone.fg }]}>{toast.message}</Text>
           </View>
         </View>

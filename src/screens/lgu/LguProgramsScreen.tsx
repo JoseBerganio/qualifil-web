@@ -92,7 +92,7 @@ export function LguProgramsScreen() {
 
       {error ? (
         <Card style={styles.errorCard}>
-          <Ionicons name="cloud-offline-outline" size={18} color={COLORS.crimson} />
+          <Ionicons name="cloud-offline-outline" size={20} color={COLORS.crimson} />
           <Text style={styles.errorText}>{error}</Text>
           <Button label="Retry" size="sm" variant="secondary" onPress={() => void reload()} />
         </Card>
@@ -162,17 +162,17 @@ function ProgramCard({ program, onPress }: { program: Program; onPress: () => vo
 
       <View style={styles.metaRow}>
         <View style={styles.metaItem}>
-          <Ionicons name="cash-outline" size={14} color={COLORS.textMuted} />
+          <Ionicons name="cash-outline" size={16} color={COLORS.textMuted} />
           <Text style={styles.metaText}>{currency(program.aid_amount)}</Text>
         </View>
         <View style={styles.metaItem}>
-          <Ionicons name="people-outline" size={14} color={COLORS.textMuted} />
+          <Ionicons name="people-outline" size={16} color={COLORS.textMuted} />
           <Text style={styles.metaText}>
             {program.stats.selected}/{program.slots || '∞'} selected
           </Text>
         </View>
         <View style={styles.metaItem}>
-          <Ionicons name="calendar-outline" size={14} color={COLORS.textMuted} />
+          <Ionicons name="calendar-outline" size={16} color={COLORS.textMuted} />
           <Text style={styles.metaText}>
             {program.deadline ? `${formatDate(program.deadline)}${days !== null ? ` · ${days <= 0 ? 'closed' : `${days}d`}` : ''}` : 'No deadline'}
           </Text>
@@ -188,7 +188,7 @@ function ProgramCard({ program, onPress }: { program: Program; onPress: () => vo
         </View>
         <View style={styles.openRow}>
           <Text style={styles.openText}>Open editor</Text>
-          <Ionicons name="arrow-forward" size={14} color={COLORS.primary} />
+          <Ionicons name="arrow-forward" size={16} color={COLORS.primary} />
         </View>
       </View>
     </Pressable>
@@ -236,16 +236,16 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   categoryText: {
-    ...withFont({ fontSize: 10, fontWeight: '800', lineHeight: 13, letterSpacing: 0.3 }),
+    ...withFont({ fontSize: 14, fontWeight: '800', lineHeight: 17, letterSpacing: 0.3 }),
     color: COLORS.primary,
   },
   cardTitle: {
-    ...withFont({ fontSize: 16, fontWeight: '800', lineHeight: 21, letterSpacing: -0.2 }),
+    ...withFont({ fontSize: 20, fontWeight: '800', lineHeight: 25, letterSpacing: -0.2 }),
     color: COLORS.textPrimary,
     marginTop: 2,
   },
   cardDescription: {
-    ...withFont({ fontSize: 12, fontWeight: '400', lineHeight: 17 }),
+    ...withFont({ fontSize: 16, fontWeight: '400', lineHeight: 21 }),
     color: COLORS.textMuted,
     minHeight: 34,
   },
@@ -261,7 +261,7 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   metaText: {
-    ...withFont({ fontSize: 11, fontWeight: '600', lineHeight: 15 }),
+    ...withFont({ fontSize: 15, fontWeight: '600', lineHeight: 19 }),
     color: COLORS.textSecondary,
   },
   cardFooter: {
@@ -279,7 +279,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   kbHint: {
-    ...withFont({ fontSize: 10, fontWeight: '500', lineHeight: 13 }),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 17 }),
     color: COLORS.textMuted,
   },
   openRow: {
@@ -288,7 +288,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   openText: {
-    ...withFont({ fontSize: 12, fontWeight: '700', lineHeight: 16 }),
+    ...withFont({ fontSize: 16, fontWeight: '700', lineHeight: 20 }),
     color: COLORS.primary,
   },
   errorCard: {
@@ -299,7 +299,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.crimsonLight,
   },
   errorText: {
-    ...withFont({ fontSize: 12.5, fontWeight: '600', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '600', lineHeight: 21 }),
     color: COLORS.crimson,
     flex: 1,
   },

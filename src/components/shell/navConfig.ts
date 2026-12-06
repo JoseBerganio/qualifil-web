@@ -26,7 +26,7 @@ export const BARANGAY_NAV: NavItem[] = [
   {
     key: 'applications',
     label: 'Applications',
-    shortLabel: 'Applications',
+    shortLabel: 'Requests',
     path: '/brgy/applications',
     icon: 'document-text-outline',
     iconActive: 'document-text',
@@ -80,7 +80,36 @@ export const LGU_NAV: NavItem[] = [
   },
 ];
 
+export const ADMIN_NAV: NavItem[] = [
+  {
+    key: 'dashboard',
+    label: 'System Overview',
+    shortLabel: 'Overview',
+    path: '/admin/dashboard',
+    icon: 'speedometer-outline',
+    iconActive: 'speedometer',
+  },
+  {
+    key: 'personnel',
+    label: 'Personnel',
+    shortLabel: 'Personnel',
+    path: '/admin/personnel',
+    icon: 'people-circle-outline',
+    iconActive: 'people-circle',
+    badgeKey: 'pending_requests',
+  },
+  {
+    key: 'settings',
+    label: 'System Settings',
+    shortLabel: 'Settings',
+    path: '/admin/settings',
+    icon: 'options-outline',
+    iconActive: 'options',
+  },
+];
+
 export function navForRole(role: StaffRole): NavItem[] {
+  if (role === 'ADMIN') return ADMIN_NAV;
   return role === 'BARANGAY' ? BARANGAY_NAV : LGU_NAV;
 }
 
@@ -90,5 +119,7 @@ export function isNavActive(item: NavItem, path: string): boolean {
   if (item.key === 'applications') return path.startsWith('/brgy/applications');
   if (item.key === 'programs') return path.startsWith('/lgu/programs');
   if (item.key === 'applicants') return path.startsWith('/lgu/applicants');
+  if (item.key === 'personnel') return path.startsWith('/admin/personnel');
+  if (item.key === 'settings') return path.startsWith('/admin/settings');
   return false;
 }

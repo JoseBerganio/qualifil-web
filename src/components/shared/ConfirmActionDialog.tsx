@@ -67,7 +67,7 @@ export function ConfirmActionDialog({
       <Pressable style={styles.backdrop} onPress={onCancel}>
         <Pressable style={[styles.dialog, style]} onPress={(event) => event.stopPropagation()}>
           <View style={[styles.iconWrap, { backgroundColor: tone.bg }]}>
-            <Ionicons name={icon} size={22} color={tone.fg} />
+            <Ionicons name={icon} size={25} color={tone.fg} />
           </View>
           <Text style={styles.title}>{title}</Text>
           {message ? <Text style={styles.message}>{message}</Text> : null}
@@ -135,8 +135,8 @@ const styles = StyleSheet.create({
   },
   title: {
     ...withFont(TYPOGRAPHY.sectionTitle),
-    fontSize: 18,
-    lineHeight: 24,
+    fontSize: 22,
+    lineHeight: 28,
   },
   message: {
     ...withFont(TYPOGRAPHY.body),

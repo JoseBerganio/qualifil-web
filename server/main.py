@@ -51,6 +51,25 @@ def rowdict(row: Any) -> Dict[str, Any]:
     return dict(row) if row is not None else {}
 
 
+def resolve_scope(conn, role: str, barangay_id: Optional[str], lgu_id: Optional[str]):
+    """Resolve the tenancy columns for a staff account.
+
+    A barangay official always inherits the parent LGU of their barangay so
+    program lists stay scoped correctly, even for freshly approved sign-ups.
+    """
+    if role == "ADMIN":
+        return None, None
+    default_lgu = conn.execute("SELECT id FROM lgus ORDER BY created_at LIMIT 1").fetchone()
+    default_lgu_id = default_lgu["id"] if default_lgu else lgu_id
+    if role == "BARANGAY":
+        if barangay_id:
+            parent = conn.execute("SELECT lgu_id FROM barangays WHERE id = ?", (barangay_id,)).fetchone()
+            if parent and parent["lgu_id"]:
+                return barangay_id, parent["lgu_id"]
+        return barangay_id, lgu_id or default_lgu_id
+    return None, lgu_id or default_lgu_id
+
+
 def audit(
     conn,
     actor: Dict[str, Any],
@@ -104,18 +123,25 @@ def scope_barangay(user: Dict[str, Any], barangay_id: str) -> None:
 
 
 def staff_public(row: Dict[str, Any]) -> Dict[str, Any]:
+    role = row["role"]
+    if role == "ADMIN":
+        scope_label = "System Administration"
+    elif role == "BARANGAY":
+        scope_label = row.get("barangay_name")
+    else:
+        scope_label = row.get("lgu_short_name") or row.get("lgu_name")
     return {
         "id": row["id"],
         "email": row["email"],
         "full_name": row["full_name"],
-        "role": row["role"],
+        "role": role,
         "position": row["position"],
         "barangay_id": row["barangay_id"],
         "barangay_name": row.get("barangay_name"),
         "lgu_id": row["lgu_id"],
         "lgu_name": row.get("lgu_name"),
         "lgu_short_name": row.get("lgu_short_name"),
-        "scope_label": row.get("barangay_name") if row["role"] == "BARANGAY" else (row.get("lgu_short_name") or row.get("lgu_name")),
+        "scope_label": scope_label,
     }
 
 
@@ -284,6 +310,15 @@ class LoginBody(BaseModel):
     password: str
 
 
+class SignupBody(BaseModel):
+    full_name: str
+    email: str
+    password: str
+    role: str
+    position: Optional[str] = None
+    note: Optional[str] = None
+
+
 @app.post("/api/v1/auth/login")
 def login(body: LoginBody) -> Dict[str, Any]:
     with get_db() as conn:
@@ -292,13 +327,66 @@ def login(body: LoginBody) -> Dict[str, Any]:
                FROM staff_users s
                LEFT JOIN barangays b ON b.id = s.barangay_id
                LEFT JOIN lgus l ON l.id = s.lgu_id
-               WHERE lower(s.email) = lower(?) AND s.is_active = 1""",
+               WHERE lower(s.email) = lower(?)""",
             (body.email.strip(),),
         ).fetchone()
+        if row and row["password"] == body.password and row["is_active"] != 1:
+            raise HTTPException(status_code=403, detail={"code": "ACCOUNT_DISABLED", "message": "This account has been deactivated. Contact the system administrator."})
         if not row or row["password"] != body.password:
+            pending = conn.execute(
+                "SELECT * FROM staff_requests WHERE lower(email) = lower(?) AND status = 'PENDING' ORDER BY created_at DESC LIMIT 1",
+                (body.email.strip(),),
+            ).fetchone()
+            if pending and pending["password"] == body.password:
+                raise HTTPException(status_code=403, detail={"code": "PENDING_APPROVAL", "message": "Your access request is still waiting for administrator approval."})
             raise HTTPException(status_code=401, detail={"code": "INVALID_CREDENTIALS", "message": "Email or password is incorrect."})
         user = staff_public(rowdict(row))
     return {"token": f"tok_{user['id']}", "user": user}
+
+
+@app.post("/api/v1/auth/signup")
+def signup(body: SignupBody) -> Dict[str, Any]:
+    full_name = body.full_name.strip()
+    email = body.email.strip().lower()
+    role = body.role.strip().upper()
+    if not full_name or not email or len(body.password) < 8:
+        raise HTTPException(status_code=400, detail={"code": "INVALID_SIGNUP", "message": "Provide your full name, email, and a password with at least 8 characters."})
+    if role not in ("BARANGAY", "LGU"):
+        raise HTTPException(status_code=400, detail={"code": "INVALID_ROLE", "message": "Choose either Barangay official or LGU personnel."})
+    with get_db() as conn:
+        enabled = conn.execute("SELECT value FROM app_settings WHERE key = 'signup_enabled'").fetchone()
+        if enabled and enabled["value"] != "1":
+            raise HTTPException(status_code=403, detail={"code": "SIGNUP_DISABLED", "message": "Sign-ups are temporarily closed. Contact the CSWDO administrator."})
+        existing = conn.execute("SELECT 1 FROM staff_users WHERE lower(email) = lower(?)", (email,)).fetchone()
+        if existing:
+            raise HTTPException(status_code=409, detail={"code": "EMAIL_EXISTS", "message": "An account with this email already exists. Try signing in instead."})
+        pending = conn.execute(
+            "SELECT 1 FROM staff_requests WHERE lower(email) = lower(?) AND status = 'PENDING'", (email,)
+        ).fetchone()
+        if pending:
+            raise HTTPException(status_code=409, detail={"code": "REQUEST_PENDING", "message": "You already have a pending access request. Please wait for administrator approval."})
+        request_id = new_id("req")
+        ts = now_iso()
+        position = (body.position or "").strip() or (
+            "Barangay Official" if role == "BARANGAY" else "CSWDO Personnel"
+        )
+        barangay_id, lgu_id = resolve_scope(
+            conn, role, "brgy-hawaiian" if role == "BARANGAY" else None, "lgu-cswdo-silay"
+        )
+        conn.execute(
+            """INSERT INTO staff_requests
+               (id, full_name, email, password, requested_role, position, barangay_id, lgu_id,
+                note, status, created_at)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+            (
+                request_id, full_name, email, body.password, role, position,
+                barangay_id, lgu_id, (body.note or "").strip() or None, "PENDING", ts,
+            ),
+        )
+        row = conn.execute("SELECT * FROM staff_requests WHERE id = ?", (request_id,)).fetchone()
+    data = rowdict(row)
+    data.pop("password", None)
+    return {"request": data, "message": "Access request submitted. The system administrator will review it shortly."}
 
 
 @app.get("/api/v1/auth/me")
@@ -335,9 +423,193 @@ def staff_accounts(authorization: str = Header(default="")) -> Dict[str, Any]:
                FROM staff_users s
                LEFT JOIN barangays b ON b.id = s.barangay_id
                LEFT JOIN lgus l ON l.id = s.lgu_id
-               WHERE s.is_active = 1 ORDER BY s.role, s.full_name"""
+               WHERE s.is_active = 1 ORDER BY CASE s.role WHEN 'ADMIN' THEN 0 WHEN 'BARANGAY' THEN 1 ELSE 2 END, s.full_name"""
         ).fetchall()
     return {"accounts": [staff_public(rowdict(row)) for row in rows]}
+
+
+# --------------------------------------------------------------------------
+# Administrator console — technical provisioning only
+# --------------------------------------------------------------------------
+
+ROLE_ORDER = {"ADMIN": 0, "BARANGAY": 1, "LGU": 2}
+
+
+def staff_admin_dict(row: Any) -> Dict[str, Any]:
+    data = staff_public(rowdict(row))
+    data["is_active"] = bool(row["is_active"])
+    data["created_at"] = row["created_at"]
+    return data
+
+
+def request_admin_dict(row: Any) -> Dict[str, Any]:
+    data = rowdict(row)
+    data.pop("password", None)
+    data["barangay_name"] = row["barangay_name"] if "barangay_name" in row.keys() else None
+    data["lgu_name"] = row["lgu_name"] if "lgu_name" in row.keys() else None
+    return data
+
+
+@app.get("/api/v1/admin/personnel")
+def admin_personnel(authorization: str = Header(default="")) -> Dict[str, Any]:
+    user = auth_user(authorization)
+    require_role(user, "ADMIN")
+    with get_db() as conn:
+        rows = conn.execute(
+            """SELECT s.*, b.name AS barangay_name, l.name AS lgu_name, l.short_name AS lgu_short_name
+               FROM staff_users s
+               LEFT JOIN barangays b ON b.id = s.barangay_id
+               LEFT JOIN lgus l ON l.id = s.lgu_id
+               ORDER BY s.is_active DESC, s.full_name"""
+        ).fetchall()
+        requests = conn.execute(
+            """SELECT r.*, b.name AS barangay_name, l.name AS lgu_name, l.short_name AS lgu_short_name
+               FROM staff_requests r
+               LEFT JOIN barangays b ON b.id = r.barangay_id
+               LEFT JOIN lgus l ON l.id = r.lgu_id
+               ORDER BY CASE r.status WHEN 'PENDING' THEN 0 ELSE 1 END, r.created_at DESC"""
+        ).fetchall()
+    personnel = [staff_admin_dict(row) for row in rows]
+    personnel.sort(key=lambda item: (ROLE_ORDER.get(item["role"], 9), item["full_name"]))
+    return {
+        "personnel": personnel,
+        "requests": [request_admin_dict(row) for row in requests],
+        "counts": {
+            "admin": sum(1 for item in personnel if item["role"] == "ADMIN"),
+            "barangay": sum(1 for item in personnel if item["role"] == "BARANGAY"),
+            "lgu": sum(1 for item in personnel if item["role"] == "LGU"),
+            "inactive": sum(1 for item in personnel if not item["is_active"]),
+            "pending_requests": sum(1 for item in requests if item["status"] == "PENDING"),
+        },
+    }
+
+
+@app.post("/api/v1/admin/personnel/{staff_id}/status")
+def admin_staff_status(staff_id: str, body: Dict[str, Any] = Body(...), authorization: str = Header(default="")) -> Dict[str, Any]:
+    user = auth_user(authorization)
+    require_role(user, "ADMIN")
+    if staff_id == user["id"]:
+        raise HTTPException(status_code=409, detail={"code": "SELF_LOCKOUT", "message": "You cannot deactivate your own administrator account."})
+    is_active = 1 if body.get("is_active") else 0
+    with get_db() as conn:
+        row = conn.execute("SELECT * FROM staff_users WHERE id = ?", (staff_id,)).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail={"code": "NOT_FOUND", "message": "Staff account not found."})
+        if row["role"] == "ADMIN" and not is_active:
+            remaining = conn.execute("SELECT COUNT(*) AS c FROM staff_users WHERE role = 'ADMIN' AND is_active = 1 AND id != ?", (staff_id,)).fetchone()["c"]
+            if remaining == 0:
+                raise HTTPException(status_code=409, detail={"code": "LAST_ADMIN", "message": "At least one active administrator account must remain."})
+        conn.execute("UPDATE staff_users SET is_active = ? WHERE id = ?", (is_active, staff_id))
+        audit(conn, user, "STAFF_ACCOUNT_ACTIVATED" if is_active else "STAFF_ACCOUNT_DEACTIVATED", "STAFF", staff_id, "ACTIVE" if row["is_active"] else "INACTIVE", "ACTIVE" if is_active else "INACTIVE", None)
+        updated = conn.execute(
+            """SELECT s.*, b.name AS barangay_name, l.name AS lgu_name, l.short_name AS lgu_short_name
+               FROM staff_users s LEFT JOIN barangays b ON b.id = s.barangay_id
+               LEFT JOIN lgus l ON l.id = s.lgu_id WHERE s.id = ?""",
+            (staff_id,),
+        ).fetchone()
+    return {"staff": staff_admin_dict(updated)}
+
+
+@app.post("/api/v1/admin/requests/{request_id}/approve")
+def admin_approve_request(request_id: str, body: Dict[str, Any] = Body(default={}), authorization: str = Header(default="")) -> Dict[str, Any]:
+    user = auth_user(authorization)
+    require_role(user, "ADMIN")
+    with get_db() as conn:
+        request = conn.execute("SELECT * FROM staff_requests WHERE id = ?", (request_id,)).fetchone()
+        if not request:
+            raise HTTPException(status_code=404, detail={"code": "NOT_FOUND", "message": "Access request not found."})
+        if request["status"] != "PENDING":
+            raise HTTPException(status_code=409, detail={"code": "ALREADY_REVIEWED", "message": "This request has already been reviewed."})
+        if conn.execute("SELECT 1 FROM staff_users WHERE lower(email) = lower(?)", (request["email"],)).fetchone():
+            raise HTTPException(status_code=409, detail={"code": "EMAIL_EXISTS", "message": "An account with this email already exists."})
+        staff_id = new_id("staff")
+        ts = now_iso()
+        barangay_id, lgu_id = resolve_scope(
+            conn, request["requested_role"], request["barangay_id"], request["lgu_id"]
+        )
+        conn.execute(
+            """INSERT INTO staff_users
+               (id, email, password, full_name, role, barangay_id, lgu_id, position, is_active, created_at)
+               VALUES (?,?,?,?,?,?,?,?,1,?)""",
+            (
+                staff_id, request["email"], request["password"], request["full_name"],
+                request["requested_role"], barangay_id, lgu_id,
+                body.get("position") or request["position"], ts,
+            ),
+        )
+        conn.execute(
+            "UPDATE staff_requests SET status = 'APPROVED', reviewed_at = ?, reviewed_by = ?, review_remark = ? WHERE id = ?",
+            (ts, user["full_name"], (body.get("remark") or "").strip() or None, request_id),
+        )
+        audit(conn, user, "STAFF_REQUEST_APPROVED", "STAFF_REQUEST", request_id, "PENDING", "APPROVED", f"Provisioned {request['email']}.")
+        created = conn.execute(
+            """SELECT s.*, b.name AS barangay_name, l.name AS lgu_name, l.short_name AS lgu_short_name
+               FROM staff_users s LEFT JOIN barangays b ON b.id = s.barangay_id
+               LEFT JOIN lgus l ON l.id = s.lgu_id WHERE s.id = ?""",
+            (staff_id,),
+        ).fetchone()
+    return {"staff": staff_admin_dict(created)}
+
+
+@app.post("/api/v1/admin/requests/{request_id}/reject")
+def admin_reject_request(request_id: str, body: Dict[str, Any] = Body(default={}), authorization: str = Header(default="")) -> Dict[str, Any]:
+    user = auth_user(authorization)
+    require_role(user, "ADMIN")
+    with get_db() as conn:
+        request = conn.execute("SELECT * FROM staff_requests WHERE id = ?", (request_id,)).fetchone()
+        if not request:
+            raise HTTPException(status_code=404, detail={"code": "NOT_FOUND", "message": "Access request not found."})
+        if request["status"] != "PENDING":
+            raise HTTPException(status_code=409, detail={"code": "ALREADY_REVIEWED", "message": "This request has already been reviewed."})
+        remark = (body.get("remark") or "").strip() or "Request declined by the system administrator."
+        conn.execute(
+            "UPDATE staff_requests SET status = 'REJECTED', reviewed_at = ?, reviewed_by = ?, review_remark = ? WHERE id = ?",
+            (now_iso(), user["full_name"], remark, request_id),
+        )
+        audit(conn, user, "STAFF_REQUEST_REJECTED", "STAFF_REQUEST", request_id, "PENDING", "REJECTED", remark)
+    return {"ok": True, "status": "REJECTED"}
+
+
+SETTING_KEYS = (
+    "portal_name",
+    "support_email",
+    "signup_enabled",
+    "maintenance_mode",
+    "audit_retention_days",
+    "barangay_hall",
+    "lgu_office",
+    "data_privacy_officer",
+)
+
+
+@app.get("/api/v1/admin/settings")
+def admin_settings(authorization: str = Header(default="")) -> Dict[str, Any]:
+    user = auth_user(authorization)
+    require_role(user, "ADMIN")
+    with get_db() as conn:
+        rows = conn.execute("SELECT * FROM app_settings ORDER BY key").fetchall()
+    return {"settings": {row["key"]: row["value"] for row in rows}}
+
+
+@app.put("/api/v1/admin/settings")
+def admin_update_settings(body: Dict[str, Any] = Body(...), authorization: str = Header(default="")) -> Dict[str, Any]:
+    user = auth_user(authorization)
+    require_role(user, "ADMIN")
+    with get_db() as conn:
+        updated = {}
+        for key, value in body.items():
+            if key not in SETTING_KEYS:
+                continue
+            conn.execute(
+                """INSERT INTO app_settings (key, value, updated_at, updated_by) VALUES (?,?,?,?)
+                   ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at,
+                   updated_by = excluded.updated_by""",
+                (key, str(value), now_iso(), user["full_name"]),
+            )
+            updated[key] = str(value)
+        audit(conn, user, "SYSTEM_SETTINGS_UPDATED", "SETTINGS", "app_settings", None, "UPDATED", f"Updated {len(updated)} setting(s).")
+        rows = conn.execute("SELECT * FROM app_settings ORDER BY key").fetchall()
+    return {"settings": {row["key"]: row["value"] for row in rows}}
 
 
 # --------------------------------------------------------------------------
@@ -414,6 +686,58 @@ def dashboard_summary(authorization: str = Header(default="")) -> Dict[str, Any]
                     }
                     for row in recent
                 ],
+            }
+
+        if user["role"] == "ADMIN":
+            staff_counts = {
+                row["role"]: row["c"]
+                for row in conn.execute(
+                    "SELECT role, COUNT(*) AS c FROM staff_users WHERE is_active = 1 GROUP BY role"
+                ).fetchall()
+            }
+            inactive = conn.execute("SELECT COUNT(*) AS c FROM staff_users WHERE is_active = 0").fetchone()["c"]
+            pending_requests = conn.execute("SELECT COUNT(*) AS c FROM staff_requests WHERE status = 'PENDING'").fetchone()["c"]
+            program_counts = {
+                row["status"]: row["c"]
+                for row in conn.execute("SELECT status, COUNT(*) AS c FROM programs GROUP BY status").fetchall()
+            }
+            total_residents = conn.execute("SELECT COUNT(*) AS c FROM residents").fetchone()["c"]
+            total_applications = conn.execute("SELECT COUNT(*) AS c FROM applications").fetchone()["c"]
+            distributed = conn.execute("SELECT COUNT(*) AS c FROM applications WHERE stage = 'DISTRIBUTED'").fetchone()["c"]
+            recent_audit = conn.execute(
+                "SELECT * FROM audit_logs ORDER BY created_at DESC LIMIT 8"
+            ).fetchall()
+            settings = {
+                row["key"]: row["value"]
+                for row in conn.execute("SELECT * FROM app_settings").fetchall()
+            }
+            lgu = conn.execute("SELECT * FROM lgus ORDER BY created_at LIMIT 1").fetchone()
+            barangay = conn.execute("SELECT * FROM barangays ORDER BY created_at LIMIT 1").fetchone()
+            return {
+                "role": "ADMIN",
+                "scope": {
+                    "lgu_id": lgu["id"] if lgu else "lgu-cswdo-silay",
+                    "lgu_name": lgu["name"] if lgu else "CSWDO Silay",
+                    "lgu_short_name": lgu["short_name"] if lgu else "CSWDO Silay",
+                    "barangay_name": barangay["name"] if barangay else "Brgy. Hawaiian",
+                },
+                "kpis": {
+                    "total_staff": sum(staff_counts.values()),
+                    "admin_staff": staff_counts.get("ADMIN", 0),
+                    "barangay_staff": staff_counts.get("BARANGAY", 0),
+                    "lgu_staff": staff_counts.get("LGU", 0),
+                    "inactive_staff": inactive,
+                    "pending_requests": pending_requests,
+                    "published_programs": program_counts.get("PUBLISHED", 0),
+                    "draft_programs": program_counts.get("DRAFT", 0),
+                    "total_residents": total_residents,
+                    "total_applications": total_applications,
+                    "distributed": distributed,
+                    "signup_enabled": int(settings.get("signup_enabled", "1") == "1"),
+                    "maintenance_mode": int(settings.get("maintenance_mode", "0") == "1"),
+                },
+                "recent_audit": [rowdict(row) for row in recent_audit],
+                "settings": settings,
             }
 
         lgu_id = user["lgu_id"]

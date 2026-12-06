@@ -58,7 +58,7 @@ export function LguAuditLogScreen() {
     {
       key: 'when',
       label: 'When',
-      flex: 0.95,
+      flex: 0.85,
       render: (log) => (
         <View style={{ gap: 2 }}>
           <Text style={styles.cellText}>{formatDateTime(log.created_at).split(' · ')[0]}</Text>
@@ -69,24 +69,21 @@ export function LguAuditLogScreen() {
     {
       key: 'actor',
       label: 'Actor',
-      flex: 1.25,
+      flex: 1.35,
       render: (log) => (
-        <View style={styles.personCell}>
-          <Avatar name={log.actor_name} size={30} tone={log.role === 'LGU' ? 'gold' : 'primary'} />
-          <View style={{ flex: 1, minWidth: 0 }}>
-            <Text style={styles.name} numberOfLines={1}>{log.actor_name}</Text>
-            <Text style={styles.roleTag}>{log.role}</Text>
-          </View>
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <Text style={styles.name} numberOfLines={1}>{log.actor_name}</Text>
+          <Text style={styles.roleTag}>{log.role}</Text>
         </View>
       ),
     },
     {
       key: 'action',
       label: 'Action',
-      flex: 1.35,
+      flex: 1.55,
       render: (log) => (
         <View style={{ gap: 3, width: '100%' }}>
-          <Text style={styles.actionText} numberOfLines={1}>{titleCase(log.action)}</Text>
+          <Text style={styles.actionText} numberOfLines={2}>{titleCase(log.action)}</Text>
           <Text style={styles.meta} numberOfLines={1}>
             {log.entity_type} · {log.entity_id}
           </Text>
@@ -96,11 +93,11 @@ export function LguAuditLogScreen() {
     {
       key: 'transition',
       label: 'Transition',
-      flex: 1.1,
+      flex: 1,
       render: (log) => (
         <View style={styles.transitionRow}>
           <Text style={styles.stateText}>{log.previous_state ? titleCase(log.previous_state) : '—'}</Text>
-          <Ionicons name="arrow-forward" size={12} color={COLORS.textMuted} />
+          <Ionicons name="arrow-forward" size={15} color={COLORS.textMuted} />
           <Text style={[styles.stateText, { color: COLORS.primary, fontWeight: '700' }]}>
             {log.new_state ? titleCase(log.new_state) : '—'}
           </Text>
@@ -110,7 +107,7 @@ export function LguAuditLogScreen() {
     {
       key: 'remark',
       label: 'Remark',
-      flex: 1.5,
+      flex: 1.35,
       render: (log) => (
         <Text style={styles.remarkText} numberOfLines={2}>
           {log.remark || '—'}
@@ -130,7 +127,7 @@ export function LguAuditLogScreen() {
         actions={
           <>
             <View style={styles.immutablePill}>
-              <Ionicons name="lock-closed" size={12} color={COLORS.success} />
+              <Ionicons name="lock-closed" size={15} color={COLORS.success} />
               <Text style={styles.immutableText}>Immutable</Text>
             </View>
             <Button label="Refresh" variant="secondary" icon="refresh-outline" onPress={() => void reload()} />
@@ -145,7 +142,7 @@ export function LguAuditLogScreen() {
 
       {error ? (
         <Card style={styles.errorCard}>
-          <Ionicons name="cloud-offline-outline" size={18} color={COLORS.crimson} />
+          <Ionicons name="cloud-offline-outline" size={20} color={COLORS.crimson} />
           <Text style={styles.errorText}>{error}</Text>
           <Button label="Retry" size="sm" variant="secondary" onPress={() => void reload()} />
         </Card>
@@ -167,7 +164,7 @@ export function LguAuditLogScreen() {
               </View>
               <Text style={styles.mobileAction}>{titleCase(log.action)}</Text>
               <View style={styles.personCell}>
-                <Avatar name={log.actor_name} size={32} tone={log.role === 'LGU' ? 'gold' : 'primary'} />
+                <Avatar name={log.actor_name} size={35} tone={log.role === 'LGU' ? 'gold' : 'primary'} />
                 <View style={{ flex: 1, minWidth: 0 }}>
                   <Text style={styles.name} numberOfLines={1}>{log.actor_name}</Text>
                   <Text style={styles.meta} numberOfLines={1}>{log.entity_type} · {log.entity_id}</Text>
@@ -175,7 +172,7 @@ export function LguAuditLogScreen() {
               </View>
               <View style={styles.transitionRow}>
                 <Text style={styles.stateText}>{log.previous_state ? titleCase(log.previous_state) : '—'}</Text>
-                <Ionicons name="arrow-forward" size={12} color={COLORS.textMuted} />
+                <Ionicons name="arrow-forward" size={15} color={COLORS.textMuted} />
                 <Text style={[styles.stateText, { color: COLORS.primary, fontWeight: '700' }]}>
                   {log.new_state ? titleCase(log.new_state) : '—'}
                 </Text>
@@ -187,7 +184,7 @@ export function LguAuditLogScreen() {
       </Card>
 
       <View style={styles.footerNote}>
-        <Ionicons name="information-circle-outline" size={14} color={COLORS.textMuted} />
+        <Ionicons name="information-circle-outline" size={16} color={COLORS.textMuted} />
         <Text style={styles.footerText}>
           Showing the {filtered.length} most recent matching entries. SQLite triggers block UPDATE and DELETE on this table.
         </Text>
@@ -212,7 +209,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.successLight,
   },
   immutableText: {
-    ...withFont({ fontSize: 10.5, fontWeight: '700', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '700', lineHeight: 18 }),
     color: COLORS.success,
   },
   personCell: {
@@ -223,23 +220,23 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   name: {
-    ...withFont({ fontSize: 12, fontWeight: '700', lineHeight: 16 }),
+    ...withFont({ fontSize: 16, fontWeight: '700', lineHeight: 20 }),
     color: COLORS.textPrimary,
   },
   roleTag: {
-    ...withFont({ fontSize: 9, fontWeight: '800', lineHeight: 12, letterSpacing: 0.4 }),
+    ...withFont({ fontSize: 13, fontWeight: '800', lineHeight: 16, letterSpacing: 0.4 }),
     color: COLORS.textMuted,
   },
   cellText: {
-    ...withFont({ fontSize: 11.5, fontWeight: '600', lineHeight: 15 }),
+    ...withFont({ fontSize: 15.5, fontWeight: '600', lineHeight: 19 }),
     color: COLORS.textPrimary,
   },
   actionText: {
-    ...withFont({ fontSize: 12, fontWeight: '700', lineHeight: 16 }),
+    ...withFont({ fontSize: 16, fontWeight: '700', lineHeight: 20 }),
     color: COLORS.textPrimary,
   },
   meta: {
-    ...withFont({ fontSize: 9.5, fontWeight: '500', lineHeight: 12 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '500', lineHeight: 16 }),
     color: COLORS.textMuted,
   },
   transitionRow: {
@@ -250,12 +247,12 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   stateText: {
-    ...withFont({ fontSize: 10.5, fontWeight: '600', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '600', lineHeight: 18 }),
     color: COLORS.textSecondary,
     textTransform: 'capitalize',
   },
   remarkText: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 15 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 19 }),
     color: COLORS.textSecondary,
   },
   errorCard: {
@@ -266,7 +263,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.crimsonLight,
   },
   errorText: {
-    ...withFont({ fontSize: 12.5, fontWeight: '600', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '600', lineHeight: 21 }),
     color: COLORS.crimson,
     flex: 1,
   },
@@ -284,7 +281,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   mobileAction: {
-    ...withFont({ fontSize: 14.5, fontWeight: '800', lineHeight: 19 }),
+    ...withFont({ fontSize: 18.5, fontWeight: '800', lineHeight: 23 }),
     color: COLORS.textPrimary,
   },
   footerNote: {
@@ -294,7 +291,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING.sm,
   },
   footerText: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 15 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 19 }),
     color: COLORS.textMuted,
     flex: 1,
   },

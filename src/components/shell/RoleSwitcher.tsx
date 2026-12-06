@@ -28,8 +28,13 @@ export function RoleSwitcher({ variant = 'bar' }: RoleSwitcherProps) {
   if (!user) return null;
 
   const isLgu = user.role === 'LGU';
-  const roleLabel = isLgu ? 'LGU' : 'BARANGAY';
-  const scopeLabel = isLgu ? user.lgu_short_name ?? user.lgu_name : user.barangay_name ?? '';
+  const isAdmin = user.role === 'ADMIN';
+  const roleLabel = isAdmin ? 'ADMIN' : isLgu ? 'LGU' : 'BRGY';
+  const scopeLabel = isAdmin
+    ? 'System Administration'
+    : isLgu
+      ? user.lgu_short_name ?? user.lgu_name ?? ''
+      : user.barangay_name ?? '';
 
   const handleSelect = async (staffId: string) => {
     if (staffId === user.id) {
@@ -40,8 +45,13 @@ export function RoleSwitcher({ variant = 'bar' }: RoleSwitcherProps) {
     try {
       const next = await switchRole(staffId);
       setOpen(false);
-      navigate(next.role === 'BARANGAY' ? '/brgy/dashboard' : '/lgu/dashboard');
-      showToast(`Now working as ${next.role === 'BARANGAY' ? 'Barangay' : 'LGU'} — ${next.scope_label}`, 'success');
+      navigate(
+        next.role === 'ADMIN' ? '/admin/dashboard' : next.role === 'BARANGAY' ? '/brgy/dashboard' : '/lgu/dashboard',
+      );
+      showToast(
+        `Now working as ${next.role === 'ADMIN' ? 'Administrator' : next.role === 'BARANGAY' ? 'Barangay' : 'LGU'} — ${next.scope_label}`,
+        'success',
+      );
     } catch (error) {
       showToast(error instanceof Error ? error.message : 'Could not switch role.', 'error');
     } finally {
@@ -53,19 +63,31 @@ export function RoleSwitcher({ variant = 'bar' }: RoleSwitcherProps) {
     <>
       <Pressable
         onPress={() => setOpen(true)}
-        style={[styles.trigger, variant === 'compact' && styles.triggerCompact, isLgu && styles.triggerLgu]}
+        style={[
+          styles.trigger,
+          variant === 'compact' && styles.triggerCompact,
+          isLgu && styles.triggerLgu,
+          isAdmin && styles.triggerAdmin,
+        ]}
         accessibilityRole="button"
         accessibilityLabel="Switch role"
       >
-        <View style={[styles.roleTag, isLgu ? styles.roleTagLgu : styles.roleTagBrgy]}>
-          <Text style={[styles.roleTagText, isLgu ? styles.roleTagTextLgu : styles.roleTagTextBrgy]}>{roleLabel}</Text>
+        <View style={[styles.roleTag, isAdmin ? styles.roleTagAdmin : isLgu ? styles.roleTagLgu : styles.roleTagBrgy]}>
+          <Text
+            style={[
+              styles.roleTagText,
+              isAdmin ? styles.roleTagTextAdmin : isLgu ? styles.roleTagTextLgu : styles.roleTagTextBrgy,
+            ]}
+          >
+            {roleLabel}
+          </Text>
         </View>
         {variant === 'bar' ? (
-          <Text style={[styles.scope, isLgu && styles.scopeLgu]} numberOfLines={1}>
+          <Text style={[styles.scope, (isLgu || isAdmin) && styles.scopeLgu]} numberOfLines={1}>
             {scopeLabel}
           </Text>
         ) : null}
-        <Ionicons name="chevron-down" size={13} color={isLgu ? COLORS.textPrimary : COLORS.textSecondary} />
+        <Ionicons name="chevron-down" size={15} color={isLgu || isAdmin ? COLORS.textPrimary : COLORS.textSecondary} />
       </Pressable>
 
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
@@ -82,13 +104,14 @@ export function RoleSwitcher({ variant = 'bar' }: RoleSwitcherProps) {
                 </Text>
               </View>
               <Pressable onPress={() => setOpen(false)} style={styles.close} accessibilityLabel="Close">
-                <Ionicons name="close" size={20} color={COLORS.textSecondary} />
+                <Ionicons name="close" size={22} color={COLORS.textSecondary} />
               </Pressable>
             </View>
             <ScrollView style={{ maxHeight: 420 }} contentContainerStyle={{ gap: SPACING.sm }}>
               {accounts.map((account) => {
                 const active = account.id === user.id;
                 const accountLgu = account.role === 'LGU';
+                const accountAdmin = account.role === 'ADMIN';
                 return (
                   <Pressable
                     key={account.id}
@@ -98,8 +121,8 @@ export function RoleSwitcher({ variant = 'bar' }: RoleSwitcherProps) {
                   >
                     <Avatar
                       name={account.full_name}
-                      size={40}
-                      tone={accountLgu ? 'gold' : 'primary'}
+                      size={43}
+                      tone={accountAdmin ? 'neutral' : accountLgu ? 'gold' : 'primary'}
                     />
                     <View style={{ flex: 1, gap: 1 }}>
                       <Text style={styles.accountName}>{account.full_name}</Text>
@@ -107,22 +130,33 @@ export function RoleSwitcher({ variant = 'bar' }: RoleSwitcherProps) {
                         {account.position} · {account.scope_label}
                       </Text>
                     </View>
-                    <View style={[styles.accountRole, accountLgu ? styles.accountRoleLgu : styles.accountRoleBrgy]}>
-                      <Text style={[styles.accountRoleText, accountLgu && { color: COLORS.goldDark }]}>
+                    <View
+                      style={[
+                        styles.accountRole,
+                        accountAdmin ? styles.accountRoleAdmin : accountLgu ? styles.accountRoleLgu : styles.accountRoleBrgy,
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          styles.accountRoleText,
+                          accountLgu && { color: COLORS.goldDark },
+                          accountAdmin && { color: COLORS.textSecondary },
+                        ]}
+                      >
                         {account.role}
                       </Text>
                     </View>
                     {busyId === account.id ? (
                       <ActivityIndicator size="small" color={COLORS.primary} />
                     ) : active ? (
-                      <Ionicons name="checkmark-circle" size={20} color={COLORS.primary} />
+                      <Ionicons name="checkmark-circle" size={22} color={COLORS.primary} />
                     ) : null}
                   </Pressable>
                 );
               })}
             </ScrollView>
             <View style={styles.note}>
-              <Ionicons name="information-circle-outline" size={15} color={COLORS.textMuted} />
+              <Ionicons name="information-circle-outline" size={17} color={COLORS.textMuted} />
               <Text style={styles.noteText}>
                 You are signed in as {user.full_name}. Switching changes your operational role, not your account.
               </Text>
@@ -139,22 +173,26 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 7,
-    minHeight: 38,
+    minHeight: 44,
     paddingHorizontal: 8,
     paddingVertical: 5,
     borderRadius: RADII.pill,
     backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.border,
-    maxWidth: 250,
+    maxWidth: 300,
   },
   triggerCompact: {
-    minHeight: 36,
+    minHeight: 44,
     paddingHorizontal: 6,
   },
   triggerLgu: {
     backgroundColor: COLORS.goldLight,
     borderColor: '#f3d98a',
+  },
+  triggerAdmin: {
+    backgroundColor: '#eef2f8',
+    borderColor: COLORS.borderStrong,
   },
   roleTag: {
     paddingHorizontal: 8,
@@ -167,8 +205,11 @@ const styles = StyleSheet.create({
   roleTagLgu: {
     backgroundColor: COLORS.gold,
   },
+  roleTagAdmin: {
+    backgroundColor: COLORS.textSecondary,
+  },
   roleTagText: {
-    ...withFont({ fontSize: 10, fontWeight: '800', lineHeight: 13, letterSpacing: 0.5 }),
+    ...withFont({ fontSize: 14, fontWeight: '800', lineHeight: 17, letterSpacing: 0.5 }),
   },
   roleTagTextBrgy: {
     color: COLORS.white,
@@ -176,8 +217,11 @@ const styles = StyleSheet.create({
   roleTagTextLgu: {
     color: COLORS.textPrimary,
   },
+  roleTagTextAdmin: {
+    color: COLORS.white,
+  },
   scope: {
-    ...withFont({ fontSize: 12.5, fontWeight: '700', lineHeight: 16 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '700', lineHeight: 20 }),
     color: COLORS.textPrimary,
     flexShrink: 1,
   },
@@ -210,8 +254,8 @@ const styles = StyleSheet.create({
   },
   sheetTitle: {
     ...withFont(TYPOGRAPHY.sectionTitle),
-    fontSize: 18,
-    lineHeight: 24,
+    fontSize: 22,
+    lineHeight: 28,
   },
   sheetSubtitle: {
     ...withFont(TYPOGRAPHY.caption),
@@ -219,8 +263,8 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
   close: {
-    width: 36,
-    height: 36,
+    width: 44,
+    height: 44,
     borderRadius: RADII.pill,
     alignItems: 'center',
     justifyContent: 'center',
@@ -241,12 +285,12 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primaryLight,
   },
   accountName: {
-    ...withFont({ fontSize: 14, fontWeight: '700', lineHeight: 19 }),
+    ...withFont({ fontSize: 18, fontWeight: '700', lineHeight: 23 }),
     color: COLORS.textPrimary,
   },
   accountMeta: {
     ...withFont(TYPOGRAPHY.caption),
-    fontSize: 11.5,
+    fontSize: 15.5,
     color: COLORS.textMuted,
   },
   accountRole: {
@@ -260,8 +304,11 @@ const styles = StyleSheet.create({
   accountRoleLgu: {
     backgroundColor: COLORS.goldLight,
   },
+  accountRoleAdmin: {
+    backgroundColor: '#eef2f8',
+  },
   accountRoleText: {
-    ...withFont({ fontSize: 9.5, fontWeight: '800', letterSpacing: 0.4, lineHeight: 12 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '800', letterSpacing: 0.4, lineHeight: 16 }),
     color: COLORS.primary,
   },
   note: {

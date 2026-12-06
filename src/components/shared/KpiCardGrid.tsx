@@ -51,9 +51,9 @@ function KpiCard({ item, mobile }: { item: KpiItem; mobile: boolean }) {
     >
       <View style={styles.cardTop}>
         <View style={[styles.iconTile, { backgroundColor: tone.bg }]}>
-          <Ionicons name={item.icon} size={18} color={tone.fg} />
+          <Ionicons name={item.icon} size={20} color={tone.fg} />
         </View>
-        {item.onPress ? <Ionicons name="arrow-forward" size={15} color={COLORS.textMuted} /> : null}
+        {item.onPress ? <Ionicons name="arrow-forward" size={17} color={COLORS.textMuted} /> : null}
       </View>
       <Text style={[styles.value, mobile && styles.valueMobile]} numberOfLines={1}>
         {item.value}
@@ -104,8 +104,8 @@ const styles = StyleSheet.create({
     ...withFont(TYPOGRAPHY.kpiValue),
   },
   valueMobile: {
-    fontSize: 24,
-    lineHeight: 30,
+    fontSize: 28,
+    lineHeight: 32,
   },
   label: {
     ...withFont(TYPOGRAPHY.caption),
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
   },
   hint: {
     ...withFont(TYPOGRAPHY.caption),
-    fontSize: 11.5,
+    fontSize: 15.5,
     color: COLORS.textMuted,
     marginTop: 2,
   },

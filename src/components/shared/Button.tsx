@@ -45,9 +45,9 @@ export function Button({
 }: ButtonProps) {
   const [hovered, setHovered] = useState(false);
   const palette = PALETTE[variant];
-  const height = size === 'lg' ? 50 : size === 'sm' ? 36 : 44;
-  const fontSize = size === 'lg' ? 15 : size === 'sm' ? 13 : 14;
-  const paddingH = compact ? 10 : size === 'sm' ? 12 : 18;
+  const height = size === 'lg' ? 56 : size === 'sm' ? 42 : 48;
+  const fontSize = size === 'lg' ? 18 : size === 'sm' ? 15 : 16;
+  const paddingH = compact ? 12 : size === 'sm' ? 14 : 20;
   const inactive = disabled || loading;
 
   return (
@@ -78,11 +78,11 @@ export function Button({
         <ActivityIndicator size="small" color={palette.fg} />
       ) : (
         <View style={styles.content}>
-          {icon ? <Ionicons name={icon} size={size === 'sm' ? 15 : 17} color={palette.fg} /> : null}
+          {icon ? <Ionicons name={icon} size={size === 'sm' ? 16 : 19} color={palette.fg} /> : null}
           <Text style={[styles.label, { color: palette.fg, fontSize }]} numberOfLines={1}>
             {label}
           </Text>
-          {iconRight ? <Ionicons name={iconRight} size={size === 'sm' ? 15 : 17} color={palette.fg} /> : null}
+          {iconRight ? <Ionicons name={iconRight} size={size === 'sm' ? 16 : 19} color={palette.fg} /> : null}
         </View>
       )}
     </Pressable>

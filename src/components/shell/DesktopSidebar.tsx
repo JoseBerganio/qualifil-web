@@ -23,6 +23,7 @@ export function DesktopSidebar({ path, compact }: DesktopSidebarProps) {
 
   const items = navForRole(user.role);
   const isLgu = user.role === 'LGU';
+  const isAdmin = user.role === 'ADMIN';
 
   return (
     <View style={[styles.sidebar, compact && styles.sidebarCompact]}>
@@ -37,10 +38,12 @@ export function DesktopSidebar({ path, compact }: DesktopSidebarProps) {
       </View>
 
       {!compact ? (
-        <View style={[styles.scopeCard, isLgu && styles.scopeCardLgu]}>
-          <View style={[styles.scopeDot, { backgroundColor: isLgu ? COLORS.gold : COLORS.primary }]} />
+        <View style={[styles.scopeCard, isLgu && styles.scopeCardLgu, isAdmin && styles.scopeCardAdmin]}>
+          <View style={[styles.scopeDot, { backgroundColor: isAdmin ? COLORS.textSecondary : isLgu ? COLORS.gold : COLORS.primary }]} />
           <View style={{ flex: 1 }}>
-            <Text style={styles.scopeEyebrow}>{isLgu ? 'LGU WORKSPACE' : 'BARANGAY WORKSPACE'}</Text>
+            <Text style={styles.scopeEyebrow}>
+              {isAdmin ? 'SYSTEM WORKSPACE' : isLgu ? 'LGU WORKSPACE' : 'BARANGAY WORKSPACE'}
+            </Text>
             <Text style={styles.scopeName} numberOfLines={1}>
               {user.scope_label}
             </Text>
@@ -70,7 +73,7 @@ export function DesktopSidebar({ path, compact }: DesktopSidebarProps) {
       <View style={[styles.footer, compact && styles.footerCompact]}>
         {!compact ? (
           <View style={styles.userCard}>
-            <Avatar name={user.full_name} size={38} tone={isLgu ? 'gold' : 'primary'} />
+            <Avatar name={user.full_name} size={41} tone={isAdmin ? 'neutral' : isLgu ? 'gold' : 'primary'} />
             <View style={{ flex: 1 }}>
               <Text style={styles.userName} numberOfLines={1}>
                 {user.full_name}
@@ -81,7 +84,7 @@ export function DesktopSidebar({ path, compact }: DesktopSidebarProps) {
             </View>
           </View>
         ) : (
-          <Avatar name={user.full_name} size={34} tone={isLgu ? 'gold' : 'primary'} />
+          <Avatar name={user.full_name} size={37} tone={isAdmin ? 'neutral' : isLgu ? 'gold' : 'primary'} />
         )}
         <Pressable
           onPress={logout}
@@ -89,7 +92,7 @@ export function DesktopSidebar({ path, compact }: DesktopSidebarProps) {
           accessibilityRole="button"
           accessibilityLabel="Sign out"
         >
-          <Ionicons name="log-out-outline" size={18} color={COLORS.textMuted} />
+          <Ionicons name="log-out-outline" size={20} color={COLORS.textMuted} />
         </Pressable>
       </View>
     </View>
@@ -172,11 +175,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   brandName: {
-    ...withFont({ fontSize: 18, fontWeight: '800', lineHeight: 22, letterSpacing: -0.4 }),
+    ...withFont({ fontSize: 22, fontWeight: '800', lineHeight: 26, letterSpacing: -0.4 }),
     color: COLORS.textPrimary,
   },
   brandSub: {
-    ...withFont({ fontSize: 10.5, fontWeight: '600', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '600', lineHeight: 18 }),
     color: COLORS.textMuted,
     letterSpacing: 0.2,
   },
@@ -192,17 +195,20 @@ const styles = StyleSheet.create({
   scopeCardLgu: {
     backgroundColor: COLORS.goldLight,
   },
+  scopeCardAdmin: {
+    backgroundColor: '#eef2f8',
+  },
   scopeDot: {
     width: 7,
     height: 7,
     borderRadius: RADII.pill,
   },
   scopeEyebrow: {
-    ...withFont({ fontSize: 9, fontWeight: '800', lineHeight: 12, letterSpacing: 0.7 }),
+    ...withFont({ fontSize: 13, fontWeight: '800', lineHeight: 16, letterSpacing: 0.7 }),
     color: COLORS.textMuted,
   },
   scopeName: {
-    ...withFont({ fontSize: 13, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 17, fontWeight: '700', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   railDivider: {
@@ -212,7 +218,7 @@ const styles = StyleSheet.create({
     marginVertical: 2,
   },
   sectionLabel: {
-    ...withFont({ fontSize: 9.5, fontWeight: '800', lineHeight: 12, letterSpacing: 0.9 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '800', lineHeight: 16, letterSpacing: 0.9 }),
     color: COLORS.textMuted,
     paddingHorizontal: 10,
     marginTop: 2,
@@ -229,7 +235,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: SPACING.md,
-    minHeight: 44,
+    minHeight: 48,
     paddingHorizontal: 11,
     borderRadius: RADII.md,
   },
@@ -262,7 +268,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.surface,
   },
   navLabel: {
-    ...withFont({ fontSize: 13.5, fontWeight: '600', lineHeight: 18 }),
+    ...withFont({ fontSize: 17.5, fontWeight: '600', lineHeight: 22 }),
     color: COLORS.textSecondary,
     flex: 1,
   },
@@ -283,7 +289,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primary,
   },
   badgeText: {
-    ...withFont({ fontSize: 10.5, fontWeight: '800', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '800', lineHeight: 18 }),
     color: COLORS.textSecondary,
   },
   badgeTextActive: {
@@ -309,16 +315,16 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   userName: {
-    ...withFont({ fontSize: 12.5, fontWeight: '700', lineHeight: 16 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '700', lineHeight: 20 }),
     color: COLORS.textPrimary,
   },
   userRole: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 18 }),
     color: COLORS.textMuted,
   },
   logout: {
-    width: 36,
-    height: 36,
+    width: 44,
+    height: 44,
     borderRadius: RADII.md,
     alignItems: 'center',
     justifyContent: 'center',

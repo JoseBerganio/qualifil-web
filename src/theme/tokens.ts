@@ -64,64 +64,69 @@ export const FONT_FAMILY = Platform.select({
   default: undefined,
 });
 
+/**
+ * Readable typography scale for a government operations portal.
+ * Body copy is 18px; form inputs and buttons are 16px; labels and table
+ * data sit at 15–16px. Line heights keep a 1.45–1.5 ratio for scanning.
+ */
 export const TYPOGRAPHY = {
   pageTitle: {
-    fontSize: 26,
+    fontSize: 32,
     fontWeight: '800' as const,
-    lineHeight: 32,
-    letterSpacing: -0.5,
-    color: COLORS.textPrimary,
-  },
-  screenTitle: {
-    fontSize: 22,
-    fontWeight: '800' as const,
-    lineHeight: 28,
-    letterSpacing: -0.3,
-    color: COLORS.textPrimary,
-  },
-  kpiValue: {
-    fontSize: 28,
-    fontWeight: '800' as const,
-    lineHeight: 34,
+    lineHeight: 40,
     letterSpacing: -0.6,
     color: COLORS.textPrimary,
   },
+  screenTitle: {
+    fontSize: 27,
+    fontWeight: '800' as const,
+    lineHeight: 34,
+    letterSpacing: -0.4,
+    color: COLORS.textPrimary,
+  },
+  kpiValue: {
+    fontSize: 36,
+    fontWeight: '800' as const,
+    lineHeight: 42,
+    letterSpacing: -0.8,
+    color: COLORS.textPrimary,
+  },
   sectionTitle: {
-    fontSize: 17,
+    fontSize: 21,
     fontWeight: '700' as const,
-    lineHeight: 22,
+    lineHeight: 28,
     letterSpacing: -0.2,
     color: COLORS.textPrimary,
   },
   cardTitle: {
-    fontSize: 15.5,
+    fontSize: 19,
     fontWeight: '700' as const,
-    lineHeight: 21,
+    lineHeight: 25,
     letterSpacing: -0.1,
     color: COLORS.textPrimary,
   },
   body: {
-    fontSize: 14,
+    fontSize: 18,
     fontWeight: '400' as const,
-    lineHeight: 21,
+    lineHeight: 27,
     color: COLORS.textSecondary,
   },
   bodyStrong: {
-    fontSize: 14,
+    fontSize: 18,
     fontWeight: '600' as const,
-    lineHeight: 21,
+    lineHeight: 27,
     color: COLORS.textPrimary,
   },
   caption: {
-    fontSize: 12.5,
+    fontSize: 15,
     fontWeight: '500' as const,
-    lineHeight: 18,
+    lineHeight: 21,
     color: COLORS.textSecondary,
   },
   eyebrow: {
-    fontSize: 11,
+    fontSize: 13,
     fontWeight: '700' as const,
-    lineHeight: 14,
+    lineHeight: 17,
     letterSpacing: 0.8,
     color: COLORS.textMuted,
   },

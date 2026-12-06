@@ -118,7 +118,7 @@ export function BrgyApplicationReviewScreen({ applicationId }: { applicationId: 
   if (error || !app) {
     return (
       <Card style={styles.errorCard}>
-        <Ionicons name="alert-circle-outline" size={22} color={COLORS.crimson} />
+        <Ionicons name="alert-circle-outline" size={25} color={COLORS.crimson} />
         <Text style={styles.errorText}>{error ?? 'Application not found.'}</Text>
         <Button label="Back to applications" variant="secondary" onPress={() => navigate('/brgy/applications')} />
       </Card>
@@ -157,13 +157,13 @@ export function BrgyApplicationReviewScreen({ applicationId }: { applicationId: 
                 subtitle={`Frozen at submission · ${formatDateTime(app.submitted_at)}`}
                 action={
                   <View style={styles.lockPill}>
-                    <Ionicons name="lock-closed" size={11} color={COLORS.textMuted} />
+                    <Ionicons name="lock-closed" size={14} color={COLORS.textMuted} />
                     <Text style={styles.lockText}>Immutable</Text>
                   </View>
                 }
               />
               <View style={styles.residentRow}>
-                <Avatar name={app.resident.full_name} size={46} />
+                <Avatar name={app.resident.full_name} size={49} />
                 <View style={{ flex: 1, minWidth: 0 }}>
                   <Text style={styles.residentName}>{app.resident.full_name}</Text>
                   <Text style={styles.residentMeta}>
@@ -206,7 +206,7 @@ export function BrgyApplicationReviewScreen({ applicationId }: { applicationId: 
                 </View>
               </View>
               <View style={styles.snapshotNote}>
-                <Ionicons name="information-circle-outline" size={14} color={COLORS.textMuted} />
+                <Ionicons name="information-circle-outline" size={16} color={COLORS.textMuted} />
                 <Text style={styles.snapshotNoteText}>
                   Program rules may change later, but this submission keeps the rules and profile it was evaluated against.
                 </Text>
@@ -225,7 +225,7 @@ export function BrgyApplicationReviewScreen({ applicationId }: { applicationId: 
                     <View style={[styles.ruleIcon, { backgroundColor: rule.status === 'MET' ? COLORS.successLight : rule.status === 'UNMET' ? COLORS.crimsonLight : COLORS.goldLight }]}>
                       <Ionicons
                         name={rule.status === 'MET' ? 'checkmark' : rule.status === 'UNMET' ? 'close' : 'help'}
-                        size={13}
+                        size={15}
                         color={rule.status === 'MET' ? COLORS.success : rule.status === 'UNMET' ? COLORS.crimson : COLORS.goldDark}
                       />
                     </View>
@@ -249,7 +249,7 @@ export function BrgyApplicationReviewScreen({ applicationId }: { applicationId: 
                   action={
                     blocking.length ? (
                       <View style={styles.attentionPill}>
-                        <Ionicons name="alert-circle" size={12} color={COLORS.crimson} />
+                        <Ionicons name="alert-circle" size={15} color={COLORS.crimson} />
                         <Text style={styles.attentionText}>{blocking.length} need attention</Text>
                       </View>
                     ) : (
@@ -272,7 +272,7 @@ export function BrgyApplicationReviewScreen({ applicationId }: { applicationId: 
                     ]}
                   >
                     <View style={[styles.docIcon, flagged && { backgroundColor: COLORS.crimsonLight }]}>
-                      <Ionicons name="document-text-outline" size={18} color={flagged ? COLORS.crimson : COLORS.primary} />
+                      <Ionicons name="document-text-outline" size={20} color={flagged ? COLORS.crimson : COLORS.primary} />
                     </View>
                     <View style={{ flex: 1, minWidth: 0 }}>
                       <Text style={styles.docLabel} numberOfLines={1}>{doc.label}</Text>
@@ -284,7 +284,7 @@ export function BrgyApplicationReviewScreen({ applicationId }: { applicationId: 
                       ) : null}
                     </View>
                     <StatusBadge state={doc.status} size="sm" />
-                    <Ionicons name="chevron-forward" size={16} color={COLORS.textMuted} />
+                    <Ionicons name="chevron-forward" size={18} color={COLORS.textMuted} />
                   </Pressable>
                 );
               })}
@@ -315,7 +315,7 @@ export function BrgyApplicationReviewScreen({ applicationId }: { applicationId: 
 
               {alreadyCleared ? (
                 <View style={styles.successBox}>
-                  <Ionicons name="checkmark-circle" size={17} color={COLORS.success} />
+                  <Ionicons name="checkmark-circle" size={19} color={COLORS.success} />
                   <Text style={styles.successText}>
                     Cleared by {app.barangay_name}. The LGU can now review and select this applicant.
                   </Text>
@@ -356,26 +356,26 @@ export function BrgyApplicationReviewScreen({ applicationId }: { applicationId: 
                   style={styles.channelRow}
                 >
                   <View style={styles.channelIcon}>
-                    <Ionicons name="person-outline" size={17} color={COLORS.primary} />
+                    <Ionicons name="person-outline" size={19} color={COLORS.primary} />
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.channelTitle}>Resident ↔ Barangay</Text>
                     <Text style={styles.channelMeta}>Ask for clearer documents or clarifications</Text>
                   </View>
-                  <Ionicons name="chevron-forward" size={16} color={COLORS.textMuted} />
+                  <Ionicons name="chevron-forward" size={18} color={COLORS.textMuted} />
                 </Pressable>
                 <Pressable
                   onPress={() => setMessaging({ open: true, channel: 'BRGY_LGU' })}
                   style={styles.channelRow}
                 >
                   <View style={[styles.channelIcon, { backgroundColor: COLORS.goldLight }]}>
-                    <Ionicons name="shield-outline" size={17} color={COLORS.goldDark} />
+                    <Ionicons name="shield-outline" size={19} color={COLORS.goldDark} />
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.channelTitle}>Barangay ↔ LGU</Text>
                     <Text style={styles.channelMeta}>Coordinate escalations with CSWDO officers</Text>
                   </View>
-                  <Ionicons name="chevron-forward" size={16} color={COLORS.textMuted} />
+                  <Ionicons name="chevron-forward" size={18} color={COLORS.textMuted} />
                 </Pressable>
               </View>
               <Text style={styles.channelNote}>
@@ -453,7 +453,7 @@ function ChecklistItem({ done, label, hint }: { done: boolean; label: string; hi
   return (
     <View style={styles.checkRow}>
       <View style={[styles.checkIcon, { backgroundColor: done ? COLORS.successLight : '#f1f5f9' }]}>
-        <Ionicons name={done ? 'checkmark' : 'ellipse-outline'} size={14} color={done ? COLORS.success : COLORS.textMuted} />
+        <Ionicons name={done ? 'checkmark' : 'ellipse-outline'} size={16} color={done ? COLORS.success : COLORS.textMuted} />
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>
         <Text style={styles.checkLabel}>{label}</Text>
@@ -490,7 +490,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f1f5f9',
   },
   lockText: {
-    ...withFont({ fontSize: 9.5, fontWeight: '700', lineHeight: 12 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '700', lineHeight: 16 }),
     color: COLORS.textMuted,
   },
   residentRow: {
@@ -500,11 +500,11 @@ const styles = StyleSheet.create({
     marginTop: SPACING.base,
   },
   residentName: {
-    ...withFont({ fontSize: 15, fontWeight: '800', lineHeight: 20 }),
+    ...withFont({ fontSize: 19, fontWeight: '800', lineHeight: 24 }),
     color: COLORS.textPrimary,
   },
   residentMeta: {
-    ...withFont({ fontSize: 11, fontWeight: '500', lineHeight: 15 }),
+    ...withFont({ fontSize: 15, fontWeight: '500', lineHeight: 19 }),
     color: COLORS.textMuted,
   },
   infoGrid: {
@@ -527,7 +527,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f8fafd',
   },
   snapshotNoteText: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 15 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 19 }),
     color: COLORS.textMuted,
     flex: 1,
   },
@@ -552,11 +552,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   ruleLabel: {
-    ...withFont({ fontSize: 12.5, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '700', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   ruleMeta: {
-    ...withFont({ fontSize: 10, fontWeight: '500', lineHeight: 13 }),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 17 }),
     color: COLORS.textMuted,
   },
   attentionPill: {
@@ -569,7 +569,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.crimsonLight,
   },
   attentionText: {
-    ...withFont({ fontSize: 9.5, fontWeight: '800', lineHeight: 12 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '800', lineHeight: 16 }),
     color: COLORS.crimson,
   },
   docRow: {
@@ -596,15 +596,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   docLabel: {
-    ...withFont({ fontSize: 12.5, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '700', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   docMeta: {
-    ...withFont({ fontSize: 10, fontWeight: '500', lineHeight: 13 }),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 17 }),
     color: COLORS.textMuted,
   },
   docRemark: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 18 }),
     color: COLORS.crimson,
     marginTop: 2,
   },
@@ -626,11 +626,11 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   checkLabel: {
-    ...withFont({ fontSize: 12.5, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '700', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   checkHint: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 18 }),
     color: COLORS.textMuted,
   },
   successBox: {
@@ -643,7 +643,7 @@ const styles = StyleSheet.create({
     marginTop: SPACING.base,
   },
   successText: {
-    ...withFont({ fontSize: 11.5, fontWeight: '600', lineHeight: 16 }),
+    ...withFont({ fontSize: 15.5, fontWeight: '600', lineHeight: 20 }),
     color: '#12803c',
     flex: 1,
   },
@@ -652,7 +652,7 @@ const styles = StyleSheet.create({
     marginTop: SPACING.base,
   },
   gateHint: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 15 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 19 }),
     color: COLORS.textMuted,
   },
   channelList: {
@@ -678,15 +678,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   channelTitle: {
-    ...withFont({ fontSize: 12, fontWeight: '700', lineHeight: 16 }),
+    ...withFont({ fontSize: 16, fontWeight: '700', lineHeight: 20 }),
     color: COLORS.textPrimary,
   },
   channelMeta: {
-    ...withFont({ fontSize: 10, fontWeight: '500', lineHeight: 13 }),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 17 }),
     color: COLORS.textMuted,
   },
   channelNote: {
-    ...withFont({ fontSize: 10, fontWeight: '500', lineHeight: 14 }),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 18 }),
     color: COLORS.textMuted,
     marginTop: SPACING.md,
   },

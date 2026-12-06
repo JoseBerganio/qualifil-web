@@ -220,7 +220,7 @@ export function LguProgramEditorScreen({ programId }: { programId: string }) {
   if (error || !program) {
     return (
       <Card style={styles.errorCard}>
-        <Ionicons name="alert-circle-outline" size={22} color={COLORS.crimson} />
+        <Ionicons name="alert-circle-outline" size={25} color={COLORS.crimson} />
         <Text style={styles.errorText}>{error ?? 'Program not found.'}</Text>
         <Button label="Back to programs" variant="secondary" onPress={() => navigate('/lgu/programs')} />
       </Card>
@@ -352,7 +352,7 @@ export function LguProgramEditorScreen({ programId }: { programId: string }) {
                           style={styles.removeRule}
                           accessibilityLabel="Remove rule"
                         >
-                          <Ionicons name="trash-outline" size={15} color={COLORS.crimson} />
+                          <Ionicons name="trash-outline" size={17} color={COLORS.crimson} />
                         </Pressable>
                       </View>
                       <View style={[styles.row, isMobile && styles.rowStack]}>
@@ -407,7 +407,7 @@ export function LguProgramEditorScreen({ programId }: { programId: string }) {
                   ))
                 ) : (
                   <View style={styles.emptyRules}>
-                    <Ionicons name="funnel-outline" size={20} color={COLORS.textMuted} />
+                    <Ionicons name="funnel-outline" size={22} color={COLORS.textMuted} />
                     <Text style={styles.muted}>No rules yet. Add at least one before publishing.</Text>
                   </View>
                 )}
@@ -431,7 +431,7 @@ export function LguProgramEditorScreen({ programId }: { programId: string }) {
                   documents.map((doc, index) => (
                     <View key={`${doc.document_type}-${index}`} style={styles.docRow}>
                       <View style={styles.docIcon}>
-                        <Ionicons name="document-attach-outline" size={17} color={COLORS.primary} />
+                        <Ionicons name="document-attach-outline" size={19} color={COLORS.primary} />
                       </View>
                       <View style={{ flex: 1, minWidth: 0 }}>
                         <Text style={styles.docTitle} numberOfLines={1}>{doc.label}</Text>
@@ -454,7 +454,7 @@ export function LguProgramEditorScreen({ programId }: { programId: string }) {
                         style={styles.docRemove}
                         accessibilityLabel="Remove document slot"
                       >
-                        <Ionicons name="close" size={15} color={COLORS.textMuted} />
+                        <Ionicons name="close" size={17} color={COLORS.textMuted} />
                       </Pressable>
                     </View>
                   ))
@@ -591,7 +591,7 @@ export function LguProgramEditorScreen({ programId }: { programId: string }) {
                     <View key={`${rule.field}-${index}`} style={styles.simRuleRow}>
                       <Ionicons
                         name={rule.status === 'MET' ? 'checkmark-circle' : rule.status === 'UNMET' ? 'close-circle' : 'help-circle'}
-                        size={15}
+                        size={17}
                         color={rule.status === 'MET' ? COLORS.success : rule.status === 'UNMET' ? COLORS.crimson : COLORS.goldDark}
                       />
                       <Text style={styles.simRuleText} numberOfLines={2}>
@@ -680,7 +680,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.gold,
   },
   dirtyText: {
-    ...withFont({ fontSize: 10, fontWeight: '700', lineHeight: 13 }),
+    ...withFont({ fontSize: 14, fontWeight: '700', lineHeight: 17 }),
     color: COLORS.goldDark,
   },
   ruleList: {
@@ -701,7 +701,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   ruleIndex: {
-    ...withFont({ fontSize: 9.5, fontWeight: '800', lineHeight: 12, letterSpacing: 0.7 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '800', lineHeight: 16, letterSpacing: 0.7 }),
     color: COLORS.textMuted,
   },
   removeRule: {
@@ -739,11 +739,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   docTitle: {
-    ...withFont({ fontSize: 12.5, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '700', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   docMeta: {
-    ...withFont({ fontSize: 10, fontWeight: '500', lineHeight: 13 }),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 17 }),
     color: COLORS.textMuted,
   },
   docToggle: {
@@ -753,7 +753,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primaryLight,
   },
   docToggleText: {
-    ...withFont({ fontSize: 9.5, fontWeight: '800', lineHeight: 12 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '800', lineHeight: 16 }),
     color: COLORS.primary,
   },
   docRemove: {
@@ -773,7 +773,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
   },
   stateHint: {
-    ...withFont({ fontSize: 11, fontWeight: '500', lineHeight: 16 }),
+    ...withFont({ fontSize: 15, fontWeight: '500', lineHeight: 20 }),
     color: COLORS.textMuted,
   },
   sideActions: {
@@ -781,7 +781,7 @@ const styles = StyleSheet.create({
     marginTop: SPACING.base,
   },
   warnText: {
-    ...withFont({ fontSize: 10.5, fontWeight: '600', lineHeight: 15 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '600', lineHeight: 19 }),
     color: COLORS.crimson,
     marginTop: SPACING.sm,
   },
@@ -796,12 +796,12 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
   },
   kbTime: {
-    ...withFont({ fontSize: 10, fontWeight: '500', lineHeight: 13 }),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 17 }),
     color: COLORS.textMuted,
     flexShrink: 1,
   },
   kbHint: {
-    ...withFont({ fontSize: 11, fontWeight: '500', lineHeight: 16 }),
+    ...withFont({ fontSize: 15, fontWeight: '500', lineHeight: 20 }),
     color: COLORS.textMuted,
   },
   simGrid: {
@@ -833,7 +833,7 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
   },
   simLabel: {
-    ...withFont({ fontSize: 11, fontWeight: '600', lineHeight: 15 }),
+    ...withFont({ fontSize: 15, fontWeight: '600', lineHeight: 19 }),
     color: COLORS.textSecondary,
   },
   simRuleRow: {
@@ -842,7 +842,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   simRuleText: {
-    ...withFont({ fontSize: 11, fontWeight: '500', lineHeight: 15 }),
+    ...withFont({ fontSize: 15, fontWeight: '500', lineHeight: 19 }),
     color: COLORS.textSecondary,
     flex: 1,
   },

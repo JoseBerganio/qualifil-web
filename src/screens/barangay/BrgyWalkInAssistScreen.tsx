@@ -28,7 +28,7 @@ const EMPTY_FORM = {
   sex: 'Female',
   birthdate: '',
   contact_number: '',
-  address: '',
+  address: 'Brgy. Hawaiian, Silay City',
   household_size: '1',
   monthly_income: '0',
   occupation: '',
@@ -130,7 +130,7 @@ export function BrgyWalkInAssistScreen() {
         <PageHeader eyebrow="Walk-in assist" title="Walk-in submitted" subtitle="The application is now in your barangay review queue." />
         <Card style={styles.successCard}>
           <View style={styles.successIcon}>
-            <Ionicons name="checkmark-circle" size={34} color={COLORS.success} />
+            <Ionicons name="checkmark-circle" size={37} color={COLORS.success} />
           </View>
           <Text style={styles.successTitle}>{created.reference_no}</Text>
           <Text style={styles.successMeta}>
@@ -164,11 +164,11 @@ export function BrgyWalkInAssistScreen() {
           <StepHeader step={1} title="Choose the resident" subtitle="Search an existing record or create a new one" />
           <View style={styles.segment}>
             <Pressable onPress={() => setMode('existing')} style={[styles.segmentBtn, mode === 'existing' && styles.segmentBtnActive]}>
-              <Ionicons name="search-outline" size={15} color={mode === 'existing' ? COLORS.primary : COLORS.textMuted} />
+              <Ionicons name="search-outline" size={17} color={mode === 'existing' ? COLORS.primary : COLORS.textMuted} />
               <Text style={[styles.segmentText, mode === 'existing' && styles.segmentTextActive]}>Existing resident</Text>
             </Pressable>
             <Pressable onPress={() => setMode('new')} style={[styles.segmentBtn, mode === 'new' && styles.segmentBtnActive]}>
-              <Ionicons name="person-add-outline" size={15} color={mode === 'new' ? COLORS.primary : COLORS.textMuted} />
+              <Ionicons name="person-add-outline" size={17} color={mode === 'new' ? COLORS.primary : COLORS.textMuted} />
               <Text style={[styles.segmentText, mode === 'new' && styles.segmentTextActive]}>New resident</Text>
             </Pressable>
           </View>
@@ -177,7 +177,7 @@ export function BrgyWalkInAssistScreen() {
             <View style={{ marginTop: SPACING.base, gap: SPACING.md }}>
               {selectedResident ? (
                 <View style={styles.selectedResident}>
-                  <Avatar name={selectedResident.full_name} size={42} />
+                  <Avatar name={selectedResident.full_name} size={45} />
                   <View style={{ flex: 1, minWidth: 0 }}>
                     <Text style={styles.selectedName}>{selectedResident.full_name}</Text>
                     <Text style={styles.selectedMeta} numberOfLines={1}>
@@ -196,7 +196,7 @@ export function BrgyWalkInAssistScreen() {
                     ) : searchResults.length ? (
                       searchResults.map((resident) => (
                         <Pressable key={resident.id} onPress={() => setSelectedResident(resident)} style={styles.resultRow}>
-                          <Avatar name={resident.full_name} size={34} />
+                          <Avatar name={resident.full_name} size={37} />
                           <View style={{ flex: 1, minWidth: 0 }}>
                             <Text style={styles.resultName} numberOfLines={1}>{resident.full_name}</Text>
                             <Text style={styles.resultMeta} numberOfLines={1}>
@@ -204,7 +204,7 @@ export function BrgyWalkInAssistScreen() {
                             </Text>
                           </View>
                           <StatusBadge state={resident.residency_status} size="sm" />
-                          <Ionicons name="chevron-forward" size={15} color={COLORS.textMuted} />
+                          <Ionicons name="chevron-forward" size={17} color={COLORS.textMuted} />
                         </Pressable>
                       ))
                     ) : (
@@ -243,7 +243,7 @@ export function BrgyWalkInAssistScreen() {
                 <TextField label="Contact number" value={form.contact_number} onChangeText={(v) => setField('contact_number', v)} placeholder="0917 000 0000" keyboardType="phone-pad" />
               </FieldWrap>
               <FieldWrap mobile={isMobile} full>
-                <TextField label="Address" required value={form.address} onChangeText={(v) => setField('address', v)} placeholder="House no., street, purok" />
+                <TextField label="Address" required value={form.address} onChangeText={(v) => setField('address', v)} placeholder="Brgy. Hawaiian, Silay City" hint="Barangay-level address only — house and street numbers are not recorded." />
               </FieldWrap>
               <FieldWrap mobile={isMobile}>
                 <TextField label="Household size" value={form.household_size} onChangeText={(v) => setField('household_size', v)} keyboardType="numeric" />
@@ -299,7 +299,7 @@ export function BrgyWalkInAssistScreen() {
               selectedProgram.documents.map((doc) => (
                 <View key={doc.id} style={styles.docRow}>
                   <View style={styles.docIcon}>
-                    <Ionicons name="document-attach-outline" size={17} color={COLORS.primary} />
+                    <Ionicons name="document-attach-outline" size={19} color={COLORS.primary} />
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.docTitle}>{doc.label}</Text>
@@ -367,7 +367,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   stepNumberText: {
-    ...withFont({ fontSize: 13, fontWeight: '800', lineHeight: 17 }),
+    ...withFont({ fontSize: 17, fontWeight: '800', lineHeight: 21 }),
     color: COLORS.white,
   },
   stepTitle: {
@@ -398,7 +398,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.surface,
   },
   segmentText: {
-    ...withFont({ fontSize: 12, fontWeight: '600', lineHeight: 16 }),
+    ...withFont({ fontSize: 16, fontWeight: '600', lineHeight: 20 }),
     color: COLORS.textMuted,
   },
   segmentTextActive: {
@@ -416,11 +416,11 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primaryLight,
   },
   selectedName: {
-    ...withFont({ fontSize: 13.5, fontWeight: '800', lineHeight: 18 }),
+    ...withFont({ fontSize: 17.5, fontWeight: '800', lineHeight: 22 }),
     color: COLORS.textPrimary,
   },
   selectedMeta: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 18 }),
     color: COLORS.textMuted,
   },
   resultRow: {
@@ -434,11 +434,11 @@ const styles = StyleSheet.create({
     minHeight: 58,
   },
   resultName: {
-    ...withFont({ fontSize: 12.5, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '700', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   resultMeta: {
-    ...withFont({ fontSize: 10, fontWeight: '500', lineHeight: 13 }),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 17 }),
     color: COLORS.textMuted,
   },
   formGrid: {
@@ -484,11 +484,11 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primary,
   },
   programTitle: {
-    ...withFont({ fontSize: 13, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 17, fontWeight: '700', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   programMeta: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 18 }),
     color: COLORS.textMuted,
   },
   docRow: {
@@ -509,11 +509,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   docTitle: {
-    ...withFont({ fontSize: 12.5, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '700', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   docMeta: {
-    ...withFont({ fontSize: 10, fontWeight: '500', lineHeight: 13 }),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 17 }),
     color: COLORS.textMuted,
   },
   summaryCard: {
@@ -539,7 +539,7 @@ const styles = StyleSheet.create({
     marginTop: SPACING.sm,
   },
   successTitle: {
-    ...withFont({ fontSize: 22, fontWeight: '800', lineHeight: 28, letterSpacing: -0.4 }),
+    ...withFont({ fontSize: 26, fontWeight: '800', lineHeight: 30, letterSpacing: -0.4 }),
     color: COLORS.textPrimary,
   },
   successMeta: {

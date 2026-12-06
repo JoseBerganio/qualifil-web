@@ -115,7 +115,7 @@ export function LguApplicantEvalScreen({ applicationId }: { applicationId: strin
   if (error || !app) {
     return (
       <Card style={styles.errorCard}>
-        <Ionicons name="alert-circle-outline" size={22} color={COLORS.crimson} />
+        <Ionicons name="alert-circle-outline" size={25} color={COLORS.crimson} />
         <Text style={styles.errorText}>{error ?? 'Application not found.'}</Text>
         <Button label="Back to applicants" variant="secondary" onPress={() => navigate('/lgu/applicants')} />
       </Card>
@@ -150,13 +150,13 @@ export function LguApplicantEvalScreen({ applicationId }: { applicationId: strin
                 subtitle={`Frozen at submission · ${formatDateTime(app.submitted_at)}`}
                 action={
                   <View style={styles.lockPill}>
-                    <Ionicons name="lock-closed" size={11} color={COLORS.textMuted} />
+                    <Ionicons name="lock-closed" size={14} color={COLORS.textMuted} />
                     <Text style={styles.lockText}>Audit-safe</Text>
                   </View>
                 }
               />
               <View style={styles.residentRow}>
-                <Avatar name={app.resident.full_name} size={48} tone={isSelected ? 'gold' : 'primary'} />
+                <Avatar name={app.resident.full_name} size={51} tone={isSelected ? 'gold' : 'primary'} />
                 <View style={{ flex: 1, minWidth: 0 }}>
                   <Text style={styles.residentName}>{app.resident.full_name}</Text>
                   <Text style={styles.residentMeta}>
@@ -220,7 +220,7 @@ export function LguApplicantEvalScreen({ applicationId }: { applicationId: strin
                     >
                       <Ionicons
                         name={rule.status === 'MET' ? 'checkmark' : rule.status === 'UNMET' ? 'close' : 'help'}
-                        size={13}
+                        size={15}
                         color={rule.status === 'MET' ? COLORS.success : rule.status === 'UNMET' ? COLORS.crimson : COLORS.goldDark}
                       />
                     </View>
@@ -248,7 +248,7 @@ export function LguApplicantEvalScreen({ applicationId }: { applicationId: strin
                   action={
                     escalatedDocs.length ? (
                       <View style={styles.escalatedPill}>
-                        <Ionicons name="arrow-up-circle" size={12} color={COLORS.goldDark} />
+                        <Ionicons name="arrow-up-circle" size={15} color={COLORS.goldDark} />
                         <Text style={styles.escalatedText}>Action needed</Text>
                       </View>
                     ) : (
@@ -271,7 +271,7 @@ export function LguApplicantEvalScreen({ applicationId }: { applicationId: strin
                     ]}
                   >
                     <View style={[styles.docIcon, escalated && { backgroundColor: COLORS.goldLight }]}>
-                      <Ionicons name="document-text-outline" size={18} color={escalated ? COLORS.goldDark : COLORS.primary} />
+                      <Ionicons name="document-text-outline" size={20} color={escalated ? COLORS.goldDark : COLORS.primary} />
                     </View>
                     <View style={{ flex: 1, minWidth: 0 }}>
                       <Text style={styles.docLabel} numberOfLines={1}>{doc.label}</Text>
@@ -281,7 +281,7 @@ export function LguApplicantEvalScreen({ applicationId }: { applicationId: strin
                       {doc.review_remark ? <Text style={styles.docRemark} numberOfLines={2}>{doc.review_remark}</Text> : null}
                     </View>
                     <StatusBadge state={doc.status} size="sm" />
-                    <Ionicons name="chevron-forward" size={16} color={COLORS.textMuted} />
+                    <Ionicons name="chevron-forward" size={18} color={COLORS.textMuted} />
                   </Pressable>
                 );
               })}
@@ -303,7 +303,7 @@ export function LguApplicantEvalScreen({ applicationId }: { applicationId: strin
                 <View style={styles.reasonBox}>
                   {guard.reasons.map((reason) => (
                     <View key={reason} style={styles.reasonRow}>
-                      <Ionicons name="lock-closed-outline" size={13} color={COLORS.textMuted} />
+                      <Ionicons name="lock-closed-outline" size={15} color={COLORS.textMuted} />
                       <Text style={styles.reasonText}>{reason}</Text>
                     </View>
                   ))}
@@ -313,7 +313,7 @@ export function LguApplicantEvalScreen({ applicationId }: { applicationId: strin
               {isSelected ? (
                 <>
                   <View style={styles.selectedBox}>
-                    <Ionicons name="checkmark-circle" size={18} color={COLORS.success} />
+                    <Ionicons name="checkmark-circle" size={20} color={COLORS.success} />
                     <Text style={styles.selectedText}>
                       Selected as a beneficiary. Record the payout from the distributions workspace.
                     </Text>
@@ -336,7 +336,7 @@ export function LguApplicantEvalScreen({ applicationId }: { applicationId: strin
                 </>
               ) : isDistributed ? (
                 <View style={styles.selectedBox}>
-                  <Ionicons name="cube-outline" size={18} color={COLORS.primary} />
+                  <Ionicons name="cube-outline" size={20} color={COLORS.primary} />
                   <Text style={styles.selectedText}>Payout already recorded for this beneficiary.</Text>
                 </View>
               ) : (
@@ -363,13 +363,13 @@ export function LguApplicantEvalScreen({ applicationId }: { applicationId: strin
               <SectionHeader title="Case coordination" subtitle="Barangay ↔ LGU channel only" />
               <Pressable onPress={() => setMessagingOpen(true)} style={styles.channelRow}>
                 <View style={[styles.channelIcon, { backgroundColor: COLORS.goldLight }]}>
-                  <Ionicons name="shield-outline" size={17} color={COLORS.goldDark} />
+                  <Ionicons name="shield-outline" size={19} color={COLORS.goldDark} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.channelTitle}>Message the barangay</Text>
                   <Text style={styles.channelMeta}>Coordinate document adjudication</Text>
                 </View>
-                <Ionicons name="chevron-forward" size={16} color={COLORS.textMuted} />
+                <Ionicons name="chevron-forward" size={18} color={COLORS.textMuted} />
               </Pressable>
               <Text style={styles.channelNote}>
                 Residents cannot be messaged directly by the LGU. Use the barangay as the case intermediary.
@@ -444,7 +444,7 @@ function GuardItem({ done, label }: { done: boolean; label: string }) {
   return (
     <View style={styles.checkRow}>
       <View style={[styles.checkIcon, { backgroundColor: done ? COLORS.successLight : '#f1f5f9' }]}>
-        <Ionicons name={done ? 'checkmark' : 'lock-closed'} size={13} color={done ? COLORS.success : COLORS.textMuted} />
+        <Ionicons name={done ? 'checkmark' : 'lock-closed'} size={15} color={done ? COLORS.success : COLORS.textMuted} />
       </View>
       <Text style={[styles.checkLabel, !done && { color: COLORS.textMuted }]}>{label}</Text>
     </View>
@@ -478,7 +478,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f1f5f9',
   },
   lockText: {
-    ...withFont({ fontSize: 9.5, fontWeight: '700', lineHeight: 12 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '700', lineHeight: 16 }),
     color: COLORS.textMuted,
   },
   residentRow: {
@@ -488,11 +488,11 @@ const styles = StyleSheet.create({
     marginTop: SPACING.base,
   },
   residentName: {
-    ...withFont({ fontSize: 16, fontWeight: '800', lineHeight: 21 }),
+    ...withFont({ fontSize: 20, fontWeight: '800', lineHeight: 25 }),
     color: COLORS.textPrimary,
   },
   residentMeta: {
-    ...withFont({ fontSize: 11, fontWeight: '500', lineHeight: 15 }),
+    ...withFont({ fontSize: 15, fontWeight: '500', lineHeight: 19 }),
     color: COLORS.textMuted,
   },
   infoGrid: {
@@ -526,11 +526,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   ruleLabel: {
-    ...withFont({ fontSize: 12.5, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '700', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   ruleMeta: {
-    ...withFont({ fontSize: 10, fontWeight: '500', lineHeight: 13 }),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 17 }),
     color: COLORS.textMuted,
   },
   escalatedPill: {
@@ -543,7 +543,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.goldLight,
   },
   escalatedText: {
-    ...withFont({ fontSize: 9.5, fontWeight: '800', lineHeight: 12 }),
+    ...withFont({ fontSize: 13.5, fontWeight: '800', lineHeight: 16 }),
     color: COLORS.goldDark,
   },
   docRow: {
@@ -570,15 +570,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   docLabel: {
-    ...withFont({ fontSize: 12.5, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 16.5, fontWeight: '700', lineHeight: 21 }),
     color: COLORS.textPrimary,
   },
   docMeta: {
-    ...withFont({ fontSize: 10, fontWeight: '500', lineHeight: 13 }),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 17 }),
     color: COLORS.textMuted,
   },
   docRemark: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 18 }),
     color: COLORS.goldDark,
     marginTop: 2,
   },
@@ -599,7 +599,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   checkLabel: {
-    ...withFont({ fontSize: 12, fontWeight: '600', lineHeight: 16 }),
+    ...withFont({ fontSize: 16, fontWeight: '600', lineHeight: 20 }),
     color: COLORS.textPrimary,
     flex: 1,
   },
@@ -618,7 +618,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   reasonText: {
-    ...withFont({ fontSize: 11, fontWeight: '500', lineHeight: 15 }),
+    ...withFont({ fontSize: 15, fontWeight: '500', lineHeight: 19 }),
     color: COLORS.textSecondary,
     flex: 1,
   },
@@ -632,7 +632,7 @@ const styles = StyleSheet.create({
     marginTop: SPACING.base,
   },
   selectedText: {
-    ...withFont({ fontSize: 11.5, fontWeight: '600', lineHeight: 16 }),
+    ...withFont({ fontSize: 15.5, fontWeight: '600', lineHeight: 20 }),
     color: '#12803c',
     flex: 1,
   },
@@ -641,7 +641,7 @@ const styles = StyleSheet.create({
     marginTop: SPACING.base,
   },
   gateHint: {
-    ...withFont({ fontSize: 10.5, fontWeight: '500', lineHeight: 15 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '500', lineHeight: 19 }),
     color: COLORS.textMuted,
     marginTop: SPACING.sm,
   },
@@ -664,15 +664,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   channelTitle: {
-    ...withFont({ fontSize: 12, fontWeight: '700', lineHeight: 16 }),
+    ...withFont({ fontSize: 16, fontWeight: '700', lineHeight: 20 }),
     color: COLORS.textPrimary,
   },
   channelMeta: {
-    ...withFont({ fontSize: 10, fontWeight: '500', lineHeight: 13 }),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 17 }),
     color: COLORS.textMuted,
   },
   channelNote: {
-    ...withFont({ fontSize: 10, fontWeight: '500', lineHeight: 14 }),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 18 }),
     color: COLORS.textMuted,
     marginTop: SPACING.md,
   },

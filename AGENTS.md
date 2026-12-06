@@ -11,18 +11,21 @@
 
 1. **Operational Web Scope (`BARANGAY` & `LGU` Roles):**
    - `qualifil-web` is the government operations counterpart to `qualifil-mobile`.
-   - Implement the complete **Barangay Staff Portal (`/brgy/*`)** and **LGU Officer Portal (`/lgu/*`)**, plus the shared authentication/role-switching shell (`/login`, `/403`).
+   - Implement the complete **Barangay Staff Portal (`/brgy/*`)** and **LGU Officer Portal (`/lgu/*`)**, plus the shared authentication/role-switching shell (`/login`, `/signup`, `/403`).
    - **Lightweight Technical Provisioning Boundary:** Do **not** build an operational Superadmin override view that approves residents, verifies documents, or selects beneficiaries. If a lightweight staff account list/provision drawer is exposed for demo setup, it must remain strictly technical (account creation/deactivation only) per `SECURITY.md` Decision 001.
-2. **Simple Backend as Single Source of Truth:**
+2. **Administrator Scope (`ADMIN` Role):**
+   - The `ADMIN` console (`/admin/*`) is strictly technical: system overview metrics, staff account provisioning/deactivation, access-request approval/rejection, and portal settings.
+   - Admins may **view** current LGU personnel and Barangay Hawaiian officials, but every operational action (residency decisions, document review, clearance, escalation, selection, payouts) stays with the `BARANGAY` and `LGU` portals. Admin calls to `/brgy/*` or `/lgu/*` data mutations return `403 Forbidden`.
+3. **Simple Backend as Single Source of Truth:**
    - All state transitions (residency verification, OCR document verification/replacement/escalation, barangay clearance, LGU program publishing, LGU beneficiary selection, payout distribution, case messaging, and audit logging) **must** execute against the local FastAPI + SQLite backend (`http://localhost:8000/api/v1`).
    - Do **not** isolate Barangay state and LGU state in separate client-only React states. Switching from **BRGY View** to **LGU View** (via the top-bar Role Switcher, `/login` quick-switch, or a second browser tab) must read and mutate the same SQLite database so cross-role workflows work end-to-end.
-3. **Expo Web + Responsive Mobile-Browser First:**
+4. **Expo Web + Responsive Mobile-Browser First:**
    - The web application runs on **Expo Web** (`npx expo start --web` and `npx expo export --platform web`).
    - Every screen and global drawer **must** adapt dynamically to viewport width via `useBreakpoint()`:
      - **Desktop (`>= 1024px`):** Fixed `260px` left sidebar, top utility header with BRGY/LGU role switcher, multi-column data tables, 50/50 split-screen OCR inspector, and `420px` right-docked messaging drawer.
      - **Tablet (`768px – 1023px`):** Collapsible navigation rail (`72px` / `240px`), 2-column KPI grids, compact tables/cards, and slide-over drawers.
      - **Mobile Browser (`< 768px`):** Desktop sidebar disappears; replaced by a compact top header + detached floating pill bottom bar (`FloatingNavBar` pattern from `qualifil-mobile`), single-column stacked cards (`20px` horizontal gutters, `24px` section gaps, `116px` bottom scroll padding), segmented tabbed OCR & duplicate views, and full-screen bottom-sheet modals.
-4. **Strict Visual & Palette Continuity:**
+5. **Strict Visual & Palette Continuity:**
    - Enforce the **70% `#2562dd` (Primary Blue) / 15% `#d81522` (Crimson Red) / 15% `#f8ba09` (Warm Gold)** ratio on `#f6f8fc` canvas surfaces as specified in `DESIGN_SYSTEMS.md`.
    - Render the brand emblem strictly as a **circle containing the exact lowercase text `"logo"`** (`LogoCircle`).
 
@@ -44,12 +47,12 @@ qualifil-web/
 ├── server/                                      # Simple Local Backend (FastAPI + SQLite)
 │   ├── main.py                                  # FastAPI app, CORS, auth/role-switch, all /api/v1 endpoints
 │   ├── database.py                              # SQLite connection, schema DDL, append-only audit triggers
-│   ├── seed.py                                  # Idempotent realistic seed data (Brgy. Cabug, Jaro, CSWDO)
+│   ├── seed.py                                  # Idempotent realistic seed data (Brgy. Hawaiian, CSWDO Silay)
 │   ├── rules.py                                 # Deterministic rule evaluator & simulator (==, !=, <, <=, >, >=, IN, EXISTS)
 │   └── requirements.txt                         # fastapi, uvicorn, pydantic
 └── src/
     ├── types/
-    │   ├── auth.ts                              # StaffRole ('BARANGAY' | 'LGU'), StaffUser, SessionState
+    │   ├── auth.ts                              # StaffRole ('ADMIN' | 'BARANGAY' | 'LGU'), StaffUser, SessionState
     │   ├── domain.ts                            # Resident, DuplicateFlag, DocumentOcr, Application, Program, Rule, AuditLog
     │   └── messaging.ts                         # CaseThread, CaseMessage, MessageChannel ('RESIDENT_BRGY' | 'BRGY_LGU')
     ├── theme/

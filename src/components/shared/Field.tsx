@@ -58,7 +58,7 @@ export function TextField({
           !editable && styles.inputDisabled,
         ]}
       >
-        {icon ? <Ionicons name={icon} size={17} color={COLORS.textMuted} style={styles.inputIcon} /> : null}
+        {icon ? <Ionicons name={icon} size={19} color={COLORS.textMuted} style={styles.inputIcon} /> : null}
         <TextInput
           value={value}
           onChangeText={onChangeText}
@@ -122,7 +122,7 @@ export function SelectField({
         <Text style={[styles.selectText, !selected && styles.placeholder]} numberOfLines={1}>
           {selected ? selected.label : placeholder}
         </Text>
-        <Ionicons name="chevron-down" size={16} color={COLORS.textMuted} />
+        <Ionicons name="chevron-down" size={18} color={COLORS.textMuted} />
       </Pressable>
       {error ? <Text style={styles.error}>{error}</Text> : hint ? <Text style={styles.hint}>{hint}</Text> : null}
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   label: {
-    ...withFont({ fontSize: 12.5, fontWeight: '700', lineHeight: 17 }),
+    ...withFont({ fontSize: 15, fontWeight: '700', lineHeight: 20 }),
     color: COLORS.textSecondary,
   },
   required: {
@@ -204,12 +204,12 @@ const styles = StyleSheet.create({
   inputWrap: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 44,
+    minHeight: 50,
     borderRadius: RADII.md,
     borderWidth: 1,
     borderColor: COLORS.border,
     backgroundColor: COLORS.surface,
-    paddingHorizontal: 13,
+    paddingHorizontal: 14,
     gap: SPACING.sm,
   },
   inputWrapMultiline: {
@@ -230,19 +230,19 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   input: {
-    ...withFont(TYPOGRAPHY.body),
+    ...withFont({ fontSize: 16, fontWeight: '400', lineHeight: 22 }),
     flex: 1,
     minWidth: 0,
-    minHeight: 42,
+    minHeight: 46,
     color: COLORS.textPrimary,
     outlineStyle: 'none' as never,
   },
   inputMultiline: {
-    minHeight: 92,
+    minHeight: 100,
     textAlignVertical: 'top',
   },
   selectText: {
-    ...withFont(TYPOGRAPHY.body),
+    ...withFont({ fontSize: 16, fontWeight: '400', lineHeight: 22 }),
     flex: 1,
     color: COLORS.textPrimary,
   },
@@ -250,11 +250,11 @@ const styles = StyleSheet.create({
     color: COLORS.textMuted,
   },
   hint: {
-    ...withFont(TYPOGRAPHY.caption),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 19 }),
     color: COLORS.textMuted,
   },
   error: {
-    ...withFont(TYPOGRAPHY.caption),
+    ...withFont({ fontSize: 14, fontWeight: '500', lineHeight: 19 }),
     color: COLORS.crimson,
   },
   backdrop: {

@@ -58,8 +58,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 7,
-    minHeight: 38,
-    paddingHorizontal: 14,
+    minHeight: 44,
+    paddingHorizontal: 16,
     borderRadius: RADII.pill,
     backgroundColor: COLORS.surface,
     borderWidth: 1,
@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.primary,
   },
   label: {
-    ...withFont({ fontSize: 13, fontWeight: '600', lineHeight: 18 }),
+    ...withFont({ fontSize: 17, fontWeight: '600', lineHeight: 22 }),
     color: COLORS.textSecondary,
   },
   labelActive: {
@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.22)',
   },
   countText: {
-    ...withFont({ fontSize: 10.5, fontWeight: '700', lineHeight: 14 }),
+    ...withFont({ fontSize: 14.5, fontWeight: '700', lineHeight: 18 }),
     color: COLORS.textSecondary,
   },
   countTextActive: {

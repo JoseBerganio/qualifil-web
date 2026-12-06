@@ -34,12 +34,37 @@ CREATE TABLE IF NOT EXISTS staff_users (
     email         TEXT NOT NULL UNIQUE,
     password      TEXT NOT NULL,
     full_name     TEXT NOT NULL,
-    role          TEXT NOT NULL CHECK (role IN ('BARANGAY', 'LGU')),
+    role          TEXT NOT NULL CHECK (role IN ('ADMIN', 'BARANGAY', 'LGU')),
     barangay_id   TEXT REFERENCES barangays(id),
     lgu_id        TEXT REFERENCES lgus(id),
     position      TEXT NOT NULL,
     is_active     INTEGER NOT NULL DEFAULT 1,
     created_at    TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS staff_requests (
+    id             TEXT PRIMARY KEY,
+    full_name      TEXT NOT NULL,
+    email          TEXT NOT NULL,
+    password       TEXT NOT NULL,
+    requested_role TEXT NOT NULL CHECK (requested_role IN ('BARANGAY', 'LGU')),
+    position       TEXT NOT NULL,
+    barangay_id    TEXT REFERENCES barangays(id),
+    lgu_id         TEXT REFERENCES lgus(id),
+    note           TEXT,
+    status         TEXT NOT NULL DEFAULT 'PENDING'
+                   CHECK (status IN ('PENDING','APPROVED','REJECTED')),
+    created_at     TEXT NOT NULL,
+    reviewed_at    TEXT,
+    reviewed_by    TEXT,
+    review_remark  TEXT
+);
+
+CREATE TABLE IF NOT EXISTS app_settings (
+    key        TEXT PRIMARY KEY,
+    value      TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    updated_by TEXT
 );
 
 CREATE TABLE IF NOT EXISTS residents (
@@ -242,4 +267,30 @@ def get_db() -> Iterator[sqlite3.Connection]:
 
 def init_db() -> None:
     with get_db() as conn:
+        # Demo auto-migration: earlier builds only allowed BARANGAY/LGU staff.
+        legacy = conn.execute(
+            "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'staff_users'"
+        ).fetchone()
+        if legacy and "'ADMIN'" not in (legacy["sql"] or ""):
+            conn.execute("PRAGMA foreign_keys = OFF")
+            for table in (
+                "audit_logs",
+                "distributions",
+                "case_messages",
+                "case_threads",
+                "application_documents",
+                "applications",
+                "program_documents",
+                "program_rules",
+                "programs",
+                "duplicate_flags",
+                "residents",
+                "staff_requests",
+                "staff_users",
+                "barangays",
+                "lgus",
+                "app_settings",
+            ):
+                conn.execute(f"DROP TABLE IF EXISTS {table}")
+            conn.execute("PRAGMA foreign_keys = ON")
         conn.executescript(SCHEMA)

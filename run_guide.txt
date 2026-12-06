@@ -1,0 +1,60 @@
+Qualifil Web — three-role demo run guide
+========================================
+
+Terminal 1 — backend (FastAPI + SQLite)
+
+cd "C:\Users\USER\Documents\Jose Files\Thesis\Qualifil Source Code\qualifil-web"
+npm run backend
+
+That runs uvicorn main:app --reload --port 8000 and creates/seeds
+server/qualifil_web.db on first start. Check it with http://localhost:8000/docs.
+If uvicorn is not on PATH: cd server; python -m uvicorn main:app --reload --port 8000
+(system Python 3.13 already has fastapi/uvicorn installed).
+
+
+Terminal 2 — web app
+
+cd "C:\Users\USER\Documents\Jose Files\Thesis\Qualifil Source Code\qualifil-web"
+npm run web
+
+Expo Web opens on http://localhost:8081 (press w if it does not open).
+The app calls the API at http://localhost:8000/api/v1, so keep the backend running.
+
+
+Sign in (password qualifil123)
+- admin@qualifil.gov.ph       — Eduardo S. Villamor, System Administrator
+- brgy.hawaiian@qualifil.gov.ph — Maria Fe D. Salazar, Barangay Treasurer (Brgy. Hawaiian, Silay City)
+- lgu.cswdo@qualifil.gov.ph   — Jonathan P. Mercado, RSW, Social Welfare Officer II (CSWDO Silay)
+
+The login screen also has one-click demo cards for these three accounts. The
+pill at the top right (or in the mobile header) switches between the ADMIN,
+BRGY and LGU workspaces without logging out, keeping every database change.
+
+Sign up / access requests
+- /signup submits a staff access request (Barangay official or LGU personnel).
+- The request stays PENDING: signing in returns 403 PENDING_APPROVAL until an
+  administrator approves it from Admin -> Personnel.
+- Two seeded requests are waiting in that queue. New accounts use the password
+  chosen on the sign-up form.
+
+Demo data
+- One LGU: CSWDO Silay (lgu-cswdo-silay).
+- One barangay: Brgy. Hawaiian, Silay City (brgy-hawaiian).
+- 12 residents, all addressed "Brgy. Hawaiian, Silay City" (no house/street numbers).
+- 6 CSWDO/DSWD programs: AICS, Social Pension, Educational Financial Assistance,
+  PWD Assistive Device & Medical Assistance, Solo Parent Welfare Assistance,
+  Sustainable Livelihood Program (SLP).
+- Applications cover SUBMITTED, BRGY_CLEARED, ESCALATED, LGU_SELECTED and DISTRIBUTED.
+
+Other useful scripts
+- npm run typecheck   — TypeScript check
+- npm run export:web  — static production build into dist/ (the backend must be
+  running for API calls; the build is a single-page app, so serve index.html for
+  every route)
+- node scripts/browser_check.mjs — headless Edge smoke test: signs in through the
+  API, visits every screen at 1280x800 and 390x844, reports horizontal overflow
+  and saves screenshots to scripts/screenshots/
+- python scripts/smoke_signup.py — API test for sign-up -> admin approval ->
+  login, plus the deactivate/disabled-account path (backend must be on :8000)
+- To reset demo data: restart the backend with a fresh DB file, or POST
+  http://localhost:8000/api/v1/dev/reset with a valid session token.
