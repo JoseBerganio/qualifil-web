@@ -7,7 +7,9 @@
     "userInterfaceStyle": "light",
     "scheme": "qualifil",
     "newArchEnabled": true,
+    "icon": "./assets/logo.png",
     "splash": {
+      "image": "./assets/logo.png",
       "backgroundColor": "#2562dd",
       "resizeMode": "contain"
     },
@@ -20,6 +22,7 @@
     "web": {
       "bundler": "metro",
       "output": "single",
+      "favicon": "./assets/logo.png",
       "name": "Qualifil Web Portal",
       "shortName": "Qualifil",
       "themeColor": "#2562dd",

@@ -27,7 +27,7 @@
      - **Mobile Browser (`< 768px`):** Desktop sidebar disappears; replaced by a compact top header + detached floating pill bottom bar (`FloatingNavBar` pattern from `qualifil-mobile`), single-column stacked cards (`20px` horizontal gutters, `24px` section gaps, `116px` bottom scroll padding), segmented tabbed OCR & duplicate views, and full-screen bottom-sheet modals.
 5. **Strict Visual & Palette Continuity:**
    - Enforce the **70% `#2562dd` (Primary Blue) / 15% `#d81522` (Crimson Red) / 15% `#f8ba09` (Warm Gold)** ratio on `#f6f8fc` canvas surfaces as specified in `DESIGN_SYSTEMS.md`.
-   - Render the brand emblem strictly as a **circle containing the exact lowercase text `"logo"`** (`LogoCircle`).
+   - Render the brand emblem strictly as the official logo image (`assets/logo.png`) clipped into a circle via `LogoCircle`; never use a text `"logo"` placeholder.
 
 ---
 
@@ -65,7 +65,7 @@ qualifil-web/
     │   └── AuthContext.tsx                      # Login, Logout, BRGY <-> LGU instant role switcher, active org scope
     ├── components/
     │   ├── shell/
-    │   │   ├── LogoCircle.tsx                   # Circular emblem displaying lowercase "logo"
+    │   │   ├── LogoCircle.tsx                   # Circular emblem rendering the official assets/logo.png mark
     │   │   ├── ResponsiveShell.tsx              # Switches between Desktop Sidebar Layout & Mobile Bottom-Nav Layout
     │   │   ├── DesktopSidebar.tsx               # Fixed 260px role-aware left navigation with live queue badges
     │   │   ├── TopUtilityBar.tsx                # Breadcrumbs, org scope indicator, BRGY <-> LGU Role Switcher pill
@@ -171,7 +171,7 @@ Agents must test and verify every screen at both **Desktop (`1280 × 800`)** and
 Before concluding any implementation task on `qualifil-web`:
 - [ ] Simple backend (`server/main.py`) starts cleanly, seeds SQLite data idempotently, and passes role-guard & 409 selection-guard checks.
 - [ ] Staff Login (`/login`) and top-bar **BRGY ↔ LGU Role Switcher** switch roles seamlessly while preserving live database state.
-- [ ] Palette follows **70% `#2562dd`**, **15% `#d81522`**, **15% `#f8ba09`** on `#f6f8fc` / `#ffffff` surfaces, with circular `"logo"` mark.
+- [ ] Palette follows **70% `#2562dd`**, **15% `#d81522`**, **15% `#f8ba09`** on `#f6f8fc` / `#ffffff` surfaces, with the official circular `assets/logo.png` mark.
 - [ ] All 6 Barangay screens and all 7 LGU screens are implemented and reachable with zero dead ends.
 - [ ] Global Document & OCR Inspector displays side-by-side on desktop (`>= 768px`) and segmented tabs (`Document Scan` | `OCR Fields & Match`) on mobile (`< 768px`).
 - [ ] Case-Scoped Messaging Drawer enforces `Resident ↔ Barangay` and `Barangay ↔ LGU` channel separation.
