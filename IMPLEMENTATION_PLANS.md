@@ -11,7 +11,7 @@
 This implementation connects Barangay and LGU workflows through a shared SQLite-backed REST API (`server/main.py`) with zero dead ends:
 
 1. **Flow 1 — Staff Authentication, Sign Up & Instant ADMIN ↔ BRGY ↔ LGU Role Switching:**
-   - `/login` renders the circular `"logo"`, credential inputs, and 1-click demo role launchers (`System Administrator`, `Brgy. Hawaiian Treasurer`, `CSWDO Silay Personnel`), plus a link to `/signup`.
+   - `/login` renders the circular official logo mark (`assets/logo.png`), credential inputs, and 1-click demo role launchers (`System Administrator`, `Brgy. Hawaiian Treasurer`, `CSWDO Silay Personnel`), plus a link to `/signup`.
    - `/signup` submits a pending access request (`POST /api/v1/auth/signup`); the Admin approves or declines it from `/admin/personnel` before the account can sign in (`403 PENDING_APPROVAL` until then).
    - Once authenticated, `TopUtilityBar` (desktop/tablet) and `MobileTopHeader` (mobile browser) expose the persistent **Role Switcher Pill**, calling `POST /api/v1/auth/switch-role` to swap active role/scope while preserving all database mutations.
    - Unauthorized routes (e.g., `BARANGAY` visiting `/lgu/*` or `/admin/*`) render `UnauthorizedScreen` (`/403`).

@@ -25,7 +25,7 @@ All color tokens are shared verbatim with `qualifil-mobile/src/theme/tokens.ts` 
 
 | Token Name | Hex Value | Target Ratio | Semantic Role & Allowed Operational Surfaces |
 | :--- | :--- | :--- | :--- |
-| `colors.primary` | **`#2562dd`** | **70%** | **Primary Civic Blue.** Anchors active sidebar/bottom-nav items, circular `"logo"` mark, primary operational CTAs (`Approve Residency`, `Clear Application`, `Publish Program`, `Select Beneficiary`, `Record Payout`), `MET` eligibility rules, `SUBMITTED` stage pills, `AUTO_CONSISTENT` OCR badges, and active Barangay role indicators. |
+| `colors.primary` | **`#2562dd`** | **70%** | **Primary Civic Blue.** Anchors active sidebar/bottom-nav items, the official circular logo mark (`assets/logo.png`), primary operational CTAs (`Approve Residency`, `Clear Application`, `Publish Program`, `Select Beneficiary`, `Record Payout`), `MET` eligibility rules, `SUBMITTED` stage pills, `AUTO_CONSISTENT` OCR badges, and active Barangay role indicators. |
 | `colors.primaryDark` | **`#1b49a8`** | *(Part of 70%)* | Hover/pressed state for `#2562dd` buttons and high-contrast focus rings. |
 | `colors.primaryLight` | **`#eef3fd`** | *(Part of 70%)* | Active navigation pill background, selected table row highlight, KPI icon containers, and `SUBMITTED` / `MET` badge fills. |
 | `colors.primarySoft` | **`#dbe6fc`** | *(Part of 70%)* | Subtle `1px` borders on active cards, role switcher pills, and callout banners. |
@@ -69,7 +69,7 @@ All color tokens are shared verbatim with `qualifil-mobile/src/theme/tokens.ts` 
 When a Barangay worker or LGU officer opens `qualifil-web` in a mobile browser:
 1. **Navigation Shell:**
    - The `260px` left sidebar unmounts completely.
-   - `MobileTopHeader` renders at the top with the `38px` circular `"logo"`, current scope label (e.g., `Brgy. Hawaiian` or `CSWDO Silay`), and a compact **Role Switcher Pill** (`ADMIN` / `BARANGAY` / `LGU`) so switching views works on mobile browsers too.
+   - `MobileTopHeader` renders at the top with the `37px` circular logo mark (`assets/logo.png`), current scope label (e.g., `Brgy. Hawaiian` or `CSWDO Silay`), and a compact **Role Switcher Pill** (`ADMIN` / `BARANGAY` / `LGU`) so switching views works on mobile browsers too.
    - `MobileFloatingNav` floats at `bottom: 20` (`left: 24`, `right: 24`, `borderRadius: 33`) with 4 primary destinations per role:
      - **Barangay Tabs:** `Overview` (`/brgy/dashboard`), `Residency` (`/brgy/residents`), `Applications` (`/brgy/applications`), `Walk-In` (`/brgy/assist`).
      - **LGU Tabs:** `Overview` (`/lgu/dashboard`), `Programs` (`/lgu/programs`), `Applicants` (`/lgu/applicants`), `More` (opens sheet for `Distributions` `/lgu/distributions` & `Audit Log` `/lgu/audit`).
@@ -120,7 +120,8 @@ When a Barangay worker or LGU officer opens `qualifil-web` in a mobile browser:
 ## 5. Core Component Specifications
 
 ### 5.1 Circular Brand Emblem (`LogoCircle`)
-* Identical to `qualifil-mobile`: geometric circle (`borderRadius: 999`), `#2562dd` fill, `#f8ba09` border, centered white bold `"logo"` label (`68px` on `/login`, `38px` in `DesktopSidebar` and `MobileTopHeader`).
+* Renders the official logo image `assets/logo.png` (600 × 600 RGBA) clipped into a perfect circle (`borderRadius: size / 2`, `overflow: hidden`) with a thin white ring (`max(1, size * 0.04)`), used at `61px` / `71px` on `/login`, `38px` in `DesktopSidebar`, and `37px` in `MobileTopHeader`.
+* Never substitute a text `"logo"` placeholder — the bitmap mark is the only sanctioned brand emblem.
 
 ### 5.2 Persistent Role Switcher (`RoleSwitcherPill`)
 * Rendered in `TopUtilityBar` (desktop/tablet) and `MobileTopHeader` (mobile).
